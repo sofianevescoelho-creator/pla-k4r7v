@@ -49,6 +49,32 @@
   li.guia {
     margin-bottom: 1.6rem;
   }
+  li.a2 {
+    margin-top: 1.6rem;
+  }
+  span.pasta {
+    display: block;
+    position: relative;
+    padding: 0.9rem 2.8rem 0.9rem 1.2rem;
+    background: #f7f6f2;
+    border: 1px dashed #d8d2c2;
+    border-radius: 6px;
+    color: #808080;
+    font-size: 1.1rem;
+    cursor: default;
+  }
+  span.pasta .frase {
+    display: inline-block;
+  }
+  span.pasta .cadeado {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    filter: grayscale(1);
+    opacity: 0.7;
+  }
 </style>
 </head>
 <body>
@@ -60,9 +86,9 @@
   <li><a class="pasta" href="UFCD_6452/"><span class="frase">UFCD 6452 —</span> <span class="frase">Eu e a minha rotina diária</span></a></li>
   <li><a class="pasta" href="UFCD_6453/"><span class="frase">UFCD 6453 —</span> <span class="frase">Hábitos alimentares, cultura e lazer</span></a></li>
   <li><a class="pasta" href="UFCD_6454/"><span class="frase">UFCD 6454 —</span> <span class="frase">O corpo humano, saúde e serviços</span></a></li>
-  <li><a class="pasta" href="UFCD_6455/"><span class="frase">UFCD 6455 —</span> <span class="frase">Eu e o mundo do trabalho</span></a></li>
-  <li><a class="pasta" href="UFCD_6456/"><span class="frase">UFCD 6456 —</span> <span class="frase">O meu passado e o meu presente</span></a></li>
-  <li><a class="pasta" href="UFCD_6457/"><span class="frase">UFCD 6457 —</span> <span class="frase">Comunicação e vida em sociedade</span></a></li>
+  <li class="a2"><a class="pasta" href="UFCD_6455/"><span class="frase">UFCD 6455 —</span> <span class="frase">Eu e o mundo do trabalho</span></a></li>
+  <li><span class="pasta" aria-disabled="true"><span class="frase">UFCD 6456 —</span> <span class="frase">O meu passado e o meu presente</span><span class="cadeado" aria-hidden="true">🔒</span></span></li>
+  <li><span class="pasta" aria-disabled="true"><span class="frase">UFCD 6457 —</span> <span class="frase">Comunicação e vida em sociedade</span><span class="cadeado" aria-hidden="true">🔒</span></span></li>
 </ul>
 
 <footer class="rodape-direitos" style="margin:32px auto 0;padding:0 16px 20px;text-align:center;font-size:13.5px;line-height:1.4;font-family:inherit;color:#6b6b6b;background:none;border:0">© 2026 Sofia Ribeiro Coelho. Todos os direitos reservados.</footer>
