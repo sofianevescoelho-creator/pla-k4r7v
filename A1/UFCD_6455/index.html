@@ -1,71 +1,307 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-PT" translate="no">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UFCD 6455 — exercícios</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>UFCD 6455 — Eu e o mundo do trabalho</title>
 <style>
-  :root { font-size: 16px; }
+  :root {
+    font-size: 16px;
+    --bg: #f9fafb;
+    --card: #eef3f6;
+    --card-border: #cbd9e2;
+    --card-hover: #e1e9ef;
+    --text: #2b2b2b;
+    --accent: #3d6b8a;
+  }
   body {
     font-family: Calibri, Arial, sans-serif;
     max-width: 40rem;
-    margin: 3rem auto;
-    padding: 0 1.5rem;
-    color: #2b2b2b;
-    line-height: 1.6;
+    margin: 2rem auto;
+    padding: 0 1.25rem 2rem;
+    color: var(--text);
+    line-height: 1.5;
+    background: var(--bg);
   }
   h1 {
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     font-weight: 600;
+    margin: 0 0 1.4rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--card-border);
   }
-  p.subtitulo {
+  section.secao {
+    margin-top: 2rem;
+  }
+  section.secao:first-of-type {
+    margin-top: 0;
+  }
+  h2.secao-titulo {
     font-size: 1rem;
-    color: #666;
-    margin-top: -0.3rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 0.5rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--card-border);
+    text-wrap: balance;
   }
   ul {
     list-style: none;
     padding: 0;
+    margin: 0;
   }
   li {
-    margin: 0.6rem 0;
+    margin: 0.65rem 0;
   }
   a.exercicio {
-    display: block;
-    padding: 0.9rem 1.2rem;
-    background: #f4f0e6;
-    border: 1px solid #ddd3ba;
-    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 3.4rem;
+    box-sizing: border-box;
+    padding: 0.8rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
     text-decoration: none;
-    color: #3a3a3a;
-    font-size: 1.1rem;
-    transition: background 0.15s ease;
+    color: var(--text);
+    font-size: 1.15rem;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
   }
-  a.exercicio:hover {
-    background: #ece4cf;
+  a.exercicio:hover, a.exercicio:active {
+    background: var(--card-hover);
+    box-shadow: 0 2px 6px rgba(61, 107, 138, 0.15);
+  }
+  a.exercicio:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .label {
+    flex: 1 1 auto;
+    text-wrap: balance;
+  }
+  .frase {
+    display: inline-block;
+  }
+  .chev {
+    flex: 0 0 auto;
+    color: var(--accent);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .busca-campo {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 1.6rem;
+    padding: 0.8rem 1.1rem;
+    font: inherit;
+    font-size: 1.15rem;
+    color: var(--text);
+    background: #fff;
+    border: 2px solid var(--card-border);
+    border-radius: 8px;
+  }
+  .busca-campo::placeholder { color: #63737e; }
+  .busca-campo:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-color: var(--accent);
+  }
+  li.escondido, section.secao.escondida { display: none; }
+  .vazio {
+    display: none;
+    margin: 1.5rem 0;
+    font-size: 1.15rem;
   }
   a.voltar {
     display: inline-block;
     margin-top: 2rem;
     font-size: 1rem;
-    color: #7a5c22;
+    color: var(--accent);
   }
+  h1 .frase { text-wrap: balance; }
+  @media (max-width: 380px) {
+    h1 { font-size: 1.45rem; }
+  }
+
+  /* ===== «Outros exercícios para ouvir» (linha que abre e fecha) ===== */
+  details.mais > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 3.4rem;
+    box-sizing: border-box;
+    padding: 0.8rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 1.15rem;
+    cursor: pointer;
+    list-style: none;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+  }
+  details.mais > summary::-webkit-details-marker { display: none; }
+  details.mais > summary:hover { background: var(--card-hover); box-shadow: 0 2px 6px rgba(61, 107, 138, 0.15); }
+  details.mais > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  details.mais > summary .chev { transition: transform 0.15s ease; }
+  details.mais[open] > summary .chev { transform: rotate(90deg); }
+  .mais-n-f { white-space: nowrap; font-size: 0.95rem; color: #486070; }
+  .mais-lista {
+    margin: 0.35rem 0 0 0.5rem;
+    border-left: 3px solid var(--card-border);
+    padding-left: 0.35rem;
+  }
+  a.mais-a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    min-height: 2.9rem;
+    box-sizing: border-box;
+    padding: 0.5rem 0.7rem;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--card-border);
+  }
+  a.mais-a:last-child { border-bottom: 0; }
+  a.mais-a:hover, a.mais-a:active { background: var(--card-hover); }
+  a.mais-a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .mais-txt { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+  .mais-n { font-size: 1.05rem; line-height: 1.3; }
+  .mais-aba { font-size: 0.92rem; line-height: 1.35; color: #486070; }
+
+  /* ===== Blocos fechados: o aluno vê só os títulos e abre o que procura ===== */
+  section.secao { margin-top: 0.8rem; }
+  details.bloco > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    min-height: 3.4rem;
+    box-sizing: border-box;
+    padding: 0.6rem 1.1rem;
+    background: #fff;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    cursor: pointer;
+    list-style: none;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+  }
+  details.bloco > summary::-webkit-details-marker { display: none; }
+  details.bloco > summary:hover { background: var(--card); box-shadow: 0 2px 6px rgba(61, 107, 138, 0.15); }
+  details.bloco > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  details.bloco > summary .chev { font-size: 1.7rem; transition: transform 0.15s ease; }
+  details.bloco[open] > summary .chev { transform: rotate(90deg); }
+  details.bloco > summary h2.secao-titulo {
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  details.bloco > ul { margin-top: 0.6rem; }
 </style>
 </head>
-<body>
+<body class="notranslate">
 
-<h1>UFCD 6455</h1>
-<p class="subtitulo">Eu e o mundo do trabalho — escolha um exercício</p>
+<h1><span class="frase">UFCD 6455 —</span> <span class="frase">Eu e o mundo do trabalho</span></h1>
 
-<ul>
-  <li><a class="exercicio" href="8.%206455_Desde%20vs.%20h%C3%A1.html">Desde vs. há — praticar</a></li>
-  <li><a class="exercicio" href="8.1%206455_Verbos%20poder%2C%20conseguir%2C%20saber%2C%20conhecer.html">Poder e conseguir · Saber e conhecer — praticar</a></li>
-  <li><a class="exercicio" href="8.2.1%206455_Pronomes%20pessoais_s%C3%ADntese.html">Pronomes pessoais — síntese</a></li>
-  <li><a class="exercicio" href="8.2.1.1%206455_Pronomes%20pessoais_praticar.html">Pronomes pessoais — praticar</a></li>
-  <li><a class="exercicio" href="8.2.2%206455_Preposi%C3%A7%C3%B5es%20e%20reg%C3%AAncias%20verbais.html">Preposições e regências verbais</a></li>
-</ul>
+<input type="search" id="busca" class="busca-campo" placeholder="Procurar um exercício…" aria-label="Procurar um exercício" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto">
+<p class="vazio" id="semResultados">Nenhum exercício encontrado.</p>
+
+<div id="secoes">
+
+<section class="secao">
+  <details class="bloco">
+  <summary><h2 class="secao-titulo">Falar do trabalho</h2><span class="chev" aria-hidden="true">&rsaquo;</span></summary>
+  <ul>
+    <li data-alt="trabalho emprego profissão profissões área de trabalho cozinheiro cozinheira ajudante de cozinha copeiro empregado de mesa empregado de balcão empregado de andares pedreiro servente canalizador eletricista pintor mecânico motorista estafeta tratorista empregado de limpeza cuidador de idosos ama cabeleireiro barbeiro operador de caixa repositor segurança enfermeiro médico professor formador administrativo rececionista contabilista técnico de informática tradutor operário fabril embalador operador de armazém trabalhador agrícola work job jobs profession professions occupation cook kitchen assistant waiter cleaner carer nanny hairdresser barber plumber electrician builder bricklayer painter mechanic driver courier nurse doctor teacher trainer receptionist cashier security guard warehouse factory farm worker translator accountant trabajo empleo profesión profesiones oficio cocinero camarero limpieza peluquero fontanero electricista albañil conductor repartidor enfermero médico profesor travail emploi métier métiers profession cuisinier serveur ménage coiffeur plombier électricien maçon chauffeur livreur infirmier médecin professeur Arbeit Beruf Berufe iş meslek meslekler робота професія професії работа профессия профессии কাজ পেশা চাকরি کام پیشہ نوکری काम पेशा नौकरी जागिर 工作 职业 công việc nghề nghiệp عمل مهنة وظيفة"><a class="exercicio" href="1.%206455_Profiss%C3%B5es%20e%20%C3%A1reas%20de%20trabalho.html"><span class="label">Profissões e áreas de trabalho</span><span class="chev">&rsaquo;</span></a></li>
+  </ul>
+  </details>
+</section>
+
+</div>
 
 <a class="voltar" href="../">&larr; voltar à página principal</a>
 
+<script>
+(function () {
+  var campo = document.getElementById('busca');
+  var secoes = Array.prototype.slice.call(document.querySelectorAll('#secoes .secao'));
+  var blocos = secoes.map(function (s) { return s.querySelector('details.bloco'); });
+  var aviso = document.getElementById('semResultados');
+  var CHAVE = 'ufcd6455-blocos-abertos';
+  var antes = null; /* blocos abertos antes de começar a pesquisa */
+
+  function normalizar(txt) {
+    return txt.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  }
+
+  /* Procura a consulta só no início das palavras (assim «ler» não encontra «alergia»).
+     Em chinês, japonês, coreano e tailandês, que não separam as palavras, procura em qualquer sítio. */
+  var SEM_ESPACOS = /[぀-ヿ㐀-鿿豈-﫿가-힯฀-๿]/;
+  var LETRA = null;
+  try { LETRA = new RegExp('[\\p{L}\\p{M}\\p{N}]', 'u'); } catch (e) {}
+  function encontra(texto, consulta) {
+    if (!LETRA || SEM_ESPACOS.test(consulta)) return texto.indexOf(consulta) !== -1;
+    var i = texto.indexOf(consulta);
+    while (i !== -1) {
+      if (i === 0 || !LETRA.test(texto.charAt(i - 1))) return true;
+      i = texto.indexOf(consulta, i + 1);
+    }
+    return false;
+  }
+
+  function abertos() {
+    return blocos.map(function (d) { return d.open ? '1' : '0'; }).join('');
+  }
+  function repor(estado) {
+    blocos.forEach(function (d, i) { d.open = estado.charAt(i) === '1'; });
+  }
+  function guardar() {
+    if (campo.value.trim() !== '') return;
+    try { sessionStorage.setItem(CHAVE, abertos()); } catch (e) {}
+  }
+
+  function filtrar() {
+    var consulta = normalizar(campo.value.trim());
+    var total = 0;
+    if (consulta !== '' && antes === null) antes = abertos();
+    secoes.forEach(function (secao, i) {
+      var visiveis = 0;
+      Array.prototype.slice.call(secao.querySelectorAll('li')).forEach(function (li) {
+        var texto = normalizar(li.querySelector('.label').textContent + ' ' + (li.getAttribute('data-alt') || ''));
+        var corresponde = consulta === '' || encontra(texto, consulta);
+        li.classList.toggle('escondido', !corresponde);
+        if (corresponde) visiveis++;
+      });
+      secao.classList.toggle('escondida', consulta !== '' && visiveis === 0);
+      if (consulta !== '' && visiveis > 0) blocos[i].open = true;
+      total += visiveis;
+    });
+    if (consulta === '' && antes !== null) { repor(antes); antes = null; }
+    aviso.style.display = total === 0 ? 'block' : 'none';
+  }
+
+  try {
+    var e = sessionStorage.getItem(CHAVE);
+    if (e && e.length === blocos.length) repor(e);
+  } catch (x) {}
+
+  blocos.forEach(function (d) { d.addEventListener('toggle', guardar); });
+  campo.addEventListener('input', filtrar);
+  campo.addEventListener('search', filtrar);
+})();
+</script>
+
+<footer class="rodape-direitos" style="margin:32px auto 0;padding:0 16px 20px;text-align:center;font-size:13.5px;line-height:1.4;font-family:inherit;color:#6b6b6b;background:none;border:0">© 2026 Sofia Ribeiro Coelho. Todos os direitos reservados.</footer>
 </body>
 </html>
