@@ -2319,7 +2319,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   var escolha = { n: null, papel: null };
   function papelA(c, sec) {
     sec.appendChild(caixa(['1. Faça três perguntas ao colega:<ul class="cx-lista"><li>o que fez no sábado</li><li>o que fez no domingo</li><li>como foi o fim de semana</li></ul>', 'Não sabe fazer as perguntas? Toque em «Ver uma ajuda».',
-      '2. Leia as oito frases em baixo. Depois, faça mais perguntas: Onde? Com quem? A que horas?', '3. Diga ao colega o que percebeu. Por exemplo: «Então, no sábado, foste ao cinema?» O colega responde.', '4. Toque nas quatro frases verdadeiras sobre o fim de semana do colega. Depois, toque em «Verificar».',
+      '2. Leia as oito frases em baixo. Depois, faça mais perguntas: <b>Onde? Com quem? A que horas?</b>', '3. Pergunte outra vez, para ter a certeza. Por exemplo: «Então, no sábado, foste ao cinema?» O colega responde: «Sim, fui.» ou «Não, não fui.»', '4. Toque nas quatro frases verdadeiras sobre o fim de semana do colega. Depois, toque em «Verificar».',
       'Não mostre o telemóvel ao colega.']));
     sec.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', linhas(D.perg.concat(['Onde?', 'Com quem?', 'A que horas?', 'Podias repetir, por favor?']).map(function (p) { return '— ' + p; }))));
     var box = el('div', 'sin-ops fds-ops');
@@ -2365,7 +2365,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   /* Sozinho(a): a ficha do B com as perguntas do A no lugar dos rótulos, pela ordem do diálogo; o formando lê cada pergunta
      e responde em voz alta; depois vê o diálogo */
   function papelS(c, sec) {
-    sec.appendChild(caixa(['Imagine que fez estas coisas no fim de semana.', 'Leia cada pergunta em voz alta e responda com uma frase completa, com o verbo no passado. Por exemplo: «No sábado, fui ao centro comercial.», e não só «Ao centro comercial.».', 'Depois, veja o diálogo.']));
+    sec.appendChild(caixa(['Imagine que fez estas coisas no fim de semana.', 'Leia cada pergunta em voz alta e responda com uma <b>frase completa, com o verbo</b> no passado. Por exemplo: «<b>Fui</b> ao centro comercial.», e não só «Ao centro comercial.».', 'Depois, veja o diálogo.']));
     var pares = [];
     D.perg.forEach(function (p, i) { pares.push([p, c.ficha[i]]); if (c.extra && c.extra.apos === i) pares.push(c.extra.ficha); });
     sec.appendChild(fichaLista(pares));
@@ -2374,7 +2374,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     sec.appendChild(aj);
   }
   function papelB(c, sec) {
-    sec.appendChild(caixa(['Imagine que fez estas coisas no fim de semana.', 'Responda às perguntas do colega com frases completas, com o verbo no passado. Por exemplo: «No sábado, fui ao centro comercial.», e não só «Ao centro comercial.». Não mostre o telemóvel ao colega.', 'A última linha da lista é uma pergunta do colega e a resposta. Para outras perguntas, invente a resposta.']));
+    sec.appendChild(caixa(['Imagine que fez estas coisas no fim de semana.', 'Responda às perguntas do colega com <b>frases completas, com o verbo</b> no passado. Por exemplo: «<b>Fui</b> ao centro comercial.», e não só «Ao centro comercial.». Não mostre o telemóvel ao colega.', 'A última linha da lista é uma pergunta do colega e a resposta. Para outras perguntas, invente a resposta.']));
     sec.appendChild(fichaLista([['Sábado', c.ficha[0]], ['Domingo', c.ficha[1]], ['Como foi?', c.ficha[2]]].concat(c.extra ? [c.extra.ficha] : [])));
     var aj = el('div', 'ajudas');
     var lb = []; c.falas.forEach(function (t, i) { lb.push('— ' + t); if (c.extra && c.extra.apos === i) lb.push('— <i>(' + c.extra.q + ')</i> ' + c.extra.r); });
