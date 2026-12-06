@@ -1519,6 +1519,15 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
 })();
 </script>
 <script>
+/* Escolher: depois de «Mostrar soluções», «Verificar» fica bloqueado até «Limpar» (como nas «Outras histórias de vida») */
+(function () {
+  [].forEach.call(document.querySelectorAll('.ex-esc .parte'), function (pt) {
+    var bV = pt.querySelector('.verificar'), bM = pt.querySelector('.mostrar'), bL = pt.querySelector('.limpar');
+    if (!bV || !bM || !bL) return;
+    bM.addEventListener('click', function () { bV.disabled = true; bM.disabled = true; });
+    bL.addEventListener('click', function () { bV.disabled = false; bM.disabled = false; });
+  });
+})();
 /* Modo leitura (6 dez. 2026): no telemóvel, os exercícios de ler (dentro de .split-ex) fazem-se num ecrã inteiro,
    com o texto em cima e uma pergunta de cada vez em baixo. O próprio exercício e o próprio texto mudam-se para o ecrã
    (os botões e o som continuam a funcionar com o código da página) e voltam ao sítio ao fechar. */
