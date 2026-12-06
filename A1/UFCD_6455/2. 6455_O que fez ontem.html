@@ -1379,6 +1379,15 @@ p.instrucao,.instrucao{font-size:1.05rem;}
 .inp-w.com-suf{margin-right:0;}
 .sit-dlg p.ex-rot,.ajuda-c p.ex-rot{font-weight:700;margin:16px 0 4px;}
 .sit-dlg p.ex-rot:first-child,.ajuda-c p.ex-rot:first-child{margin-top:0;}
+
+/* Situações: aviso quando falta o número ou o papel */
+#painel-sit .sit-aviso{margin:10px 0 0;}
+#painel-sit .sit-aviso:empty{display:none;}
+/* a 320 px, os seis números cabem numa linha */
+@media (max-width:359px){#painel-sit .sit-num{gap:4px;} #painel-sit .sit-num button{padding:8px 6px;min-width:44px;}}
+
+/* papel «Sozinho(a)» na linha de baixo, a toda a largura */
+#painel-sit .sit-papel button[data-papel="s"]{grid-column:1 / -1;}
 </style>
 </head>
 <body class="notranslate">
@@ -1397,7 +1406,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
 <div class="tab-panel" id="painel-jogar" role="tabpanel" aria-labelledby="tab-jogar">
 <section class="bloco" id="jogo-pag"><div id="jg-inicio"><p class="instrucao">Cinco perguntas em cada nível. Escolha a resposta correta. Faça o máximo de pontos.</p><div class="botoes"><button type="button" id="jg-comecar">Começar</button></div></div><div id="jg-corpo" data-nivel="1" hidden><div class="jg-barra"><div class="jg-linha"><span class="jg-esq"><span class="tag-reg" id="jg-nivel">Nível 1 de 3</span></span><span class="jg-pontos" id="jg-pontos">0 pontos</span></div><div class="progresso"><div class="prog"><span class="prog-fill" id="jg-fill"></span></div><span class="contagem" id="jg-prog">1 / 5</span></div></div><p id="jg-instr"></p><div id="jg-itens"></div><div class="jg-fim" id="jg-fim" role="status" aria-live="polite" hidden></div></div></section>
 </div>
-<div class="tab-panel" id="painel-sit" role="tabpanel" aria-labelledby="tab-sit"><section class="bloco" id="sit1"><span class="sit-pil">Situação 1</span><p class="instrucao">Trabalhe com um colega. Escolham o mesmo número. O Formando A pergunta o que o colega fez no fim de semana. O Formando B responde.</p><p class="sozinho">Sozinho(a)? Escolha «Formando B: respondo», diga as frases em voz alta e veja o diálogo.</p><div class="glossario gl-ex"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>a aula de condução</b><span class="gl-en" hidden><i lang="en">driving lesson</i></span></span></span><span class="gl"><span class="gl-w"><b>almoçar fora</b><span class="gl-en" hidden><i lang="en">to have lunch out, to eat out</i></span></span></span><span class="gl"><span class="gl-w"><b>o casamento</b><span class="gl-en" hidden><i lang="en">wedding</i></span></span></span><span class="gl"><span class="gl-w"><b>passear</b><span class="gl-en" hidden><i lang="en">to walk around, to go out for a walk</i></span></span></span><span class="gl"><span class="gl-w"><b>cansativo</b><span class="gl-en" hidden><i lang="en">tiring</i></span></span></span><span class="gl"><span class="gl-w"><b>calmo</b><span class="gl-en" hidden><i lang="en">quiet, calm</i></span></span></span></div></div><div class="sit-ajuda sit-exemplo"></div><div class="sit-num seis"><button type="button" data-n="0" aria-pressed="false">1</button><button type="button" data-n="1" aria-pressed="false">2</button><button type="button" data-n="2" aria-pressed="false">3</button><button type="button" data-n="3" aria-pressed="false">4</button><button type="button" data-n="4" aria-pressed="false">5</button><button type="button" data-n="5" aria-pressed="false">6</button></div><div class="sit-papel"><button type="button" data-papel="a" aria-pressed="false">Formando A: pergunto</button><button type="button" data-papel="b" aria-pressed="false">Formando B: respondo</button></div></section><div class="sit-conteudo" id="sit1-cont" hidden></div><section class="bloco" id="sit2"><span class="sit-pil">Situação 2</span><p class="instrucao">Faça as perguntas a um colega. Depois, escreva sobre o colega.</p><p class="sozinho">Sozinho(a)? Responda às perguntas por escrito, sobre si. (No sábado, trabalhei…)</p><div class="sit-ajuda sit-exemplo"></div><div class="ajudas"></div><textarea class="sit3-txt" rows="6" aria-label="Texto sobre o colega" spellcheck="false"></textarea><div class="botoes"><button type="button" class="verificar sit3-copiar">Copiar o texto</button></div><p class="qp-res sit3-res" role="status" aria-live="polite"></p></section></div>
+<div class="tab-panel" id="painel-sit" role="tabpanel" aria-labelledby="tab-sit"><section class="bloco" id="sit1"><span class="sit-pil">Situação 1</span><p class="instrucao">Trabalhe com um colega. Escolham o mesmo número. O Formando A pergunta o que o colega fez no fim de semana. O Formando B responde.</p><div class="glossario gl-ex"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>a aula de condução</b><span class="gl-en" hidden><i lang="en">driving lesson</i></span></span></span><span class="gl"><span class="gl-w"><b>almoçar fora</b><span class="gl-en" hidden><i lang="en">to have lunch out, to eat out</i></span></span></span><span class="gl"><span class="gl-w"><b>o casamento</b><span class="gl-en" hidden><i lang="en">wedding</i></span></span></span><span class="gl"><span class="gl-w"><b>passear</b><span class="gl-en" hidden><i lang="en">to walk around, to go out for a walk</i></span></span></span><span class="gl"><span class="gl-w"><b>cansativo</b><span class="gl-en" hidden><i lang="en">tiring</i></span></span></span><span class="gl"><span class="gl-w"><b>calmo</b><span class="gl-en" hidden><i lang="en">quiet, calm</i></span></span></span></div></div><div class="sit-ajuda sit-exemplo"></div><div class="sit-num seis"><button type="button" data-n="0" aria-pressed="false">1</button><button type="button" data-n="1" aria-pressed="false">2</button><button type="button" data-n="2" aria-pressed="false">3</button><button type="button" data-n="3" aria-pressed="false">4</button><button type="button" data-n="4" aria-pressed="false">5</button><button type="button" data-n="5" aria-pressed="false">6</button></div><div class="sit-papel"><button type="button" data-papel="a" aria-pressed="false">Formando A: pergunto</button><button type="button" data-papel="b" aria-pressed="false">Formando B: respondo</button><button type="button" data-papel="s" aria-pressed="false">Sozinho(a): pergunto e respondo</button></div><p class="qp-res sit-aviso" id="sit1-aviso" role="status" aria-live="polite"></p></section><div class="sit-conteudo" id="sit1-cont" hidden></div><section class="bloco" id="sit2"><span class="sit-pil">Situação 2</span><p class="instrucao">Faça as perguntas a um colega. Depois, escreva sobre o colega.</p><p class="sozinho">Sozinho(a)? Responda às perguntas por escrito, sobre si. (No sábado, trabalhei…)</p><div class="sit-ajuda sit-exemplo"></div><div class="ajudas"></div><textarea class="sit3-txt" rows="6" aria-label="Texto sobre o colega" spellcheck="false"></textarea><div class="botoes"><button type="button" class="verificar sit3-copiar">Copiar o texto</button></div><p class="qp-res sit3-res" role="status" aria-live="polite"></p></section></div>
 <div class="tab-panel" id="painel-sin" role="tabpanel" aria-labelledby="tab-sin">
 <section class="bloco"><h2 class="tit-bloco">1. Falar do fim de semana</h2><ul class="fr-l"><li>O que fizeste no sábado?<ul><li>No sábado, trabalhei de manhã.</li><li>À tarde, fui à praia com a minha filha.</li></ul></li><li>E no domingo?<ul><li>No domingo, tive folga.</li><li>Dormi até ao <span class="nw">meio-dia</span> e liguei à minha mãe.</li></ul></li><li>Como foi o fim de semana?<ul><li>Foi muito bom.</li><li>Foi calmo.</li><li>Foi cansativo, mas foi bom.</li></ul></li><li>Onde foste?<ul><li>Fui ao Porto de comboio.</li></ul></li><li>Com quem?<ul><li>Com uns amigos.</li></ul></li><li>A que horas chegaste a casa?<ul><li>Cheguei a casa às 20h00.</li></ul></li><li class="sin-q">Podias repetir, por favor?</li></ul></section><section class="bloco"><h2 class="tit-bloco">2. O fim de semana de um colega</h2><ul class="fr-l"><li>No sábado, o Tariq trabalhou no restaurante.</li><li>No domingo, teve folga: dormiu até ao <span class="nw">meio-dia</span> e viu um jogo de futebol.</li><li>O fim de semana foi bom.</li></ul></section><section class="bloco"><h2 class="tit-bloco">3. Ontem, hoje e amanhã</h2><ul class="fr-l"><li><b>Ontem</b> trabalhei até às 18h00.</li><li><b>Hoje</b> trabalho até às 18h00.</li><li><b>Amanhã</b> vou trabalhar até às 18h00.</li></ul><div class="sin-tempo"><p class="sin-tempo-t">Expressões de tempo com o PPS</p><ul class="fr-l"><li>há bocado</li><li>ontem</li><li>anteontem</li><li>no domingo passado</li><li>no fim de semana passado</li><li>na semana passada / há uma semana</li><li>há quinze dias / há duas semanas</li><li>no mês passado / há um mês</li><li>no ano passado / há um ano</li></ul></div></section><section class="bloco sin-nos"><h2 class="tit-bloco">4. Atenção à 1.ª pessoa do plural</h2><table class="sin-tab"><thead><tr><th></th><th>presente</th><th>PPS</th></tr></thead><tbody><tr><th><i>-ar</i></th><td>Hoje <span data-g="ar" class="fv">trabalh<span class="tc">amos</span></span> até às 18h00.</td><td>Ontem <span data-g="ar" class="fv">trabalh<span class="tc">ámos</span></span> até às 20h00.</td></tr><tr><th><i>-er</i></th><td>Normalmente, <span data-g="er" class="fv">com<span class="tc">emos</span></span> em casa.</td><td>Ontem <span data-g="er" class="fv">com<span class="tc">emos</span></span> num restaurante.</td></tr><tr><th><i>-ir</i></th><td>Agora <span data-g="ir" class="fv">abr<span class="tc">imos</span></span> o restaurante às 10h00.</td><td>Ontem <span data-g="ir" class="fv">abr<span class="tc">imos</span></span> o restaurante às 12h00.</td></tr></tbody></table></section><section class="bloco"><h2 class="tit-bloco">5. Com particularidades</h2><ul class="fr-l"><li><i>chegar</i> → <b class="sin-irr">Cheguei</b> atrasado ao trabalho.</li><li><i>ficar</i> → No domingo, <b class="sin-irr">fiquei</b> em casa.</li><li><i>começar</i> → <b class="sin-irr">Comecei</b> a trabalhar às 7h00.</li><li><i>almoçar</i> → <b class="sin-irr">Almocei</b> às 14h30.</li><li><i>sair</i> → <b class="sin-irr">Saí</b> do trabalho às 17h30.</li></ul></section><section class="bloco"><h2 class="tit-bloco">6. Verbos irregulares</h2><ul class="fr-l"><li>O fim de semana <b class="sin-irr">foi</b> ótimo. (<i>ser</i>)</li><li>No meu país, <b class="sin-irr">fui</b> professora. (<i>ser</i>)</li><li><b class="sin-irr">Fui</b> ao supermercado. (<i>ir</i>)</li><li><b class="sin-irr">Fui</b> lá no sábado. (<i>ir</i>)</li><li><b class="sin-irr">Fui</b> de autocarro. (<i>ir</i>)</li><li><b class="sin-irr">Fui</b> fazer compras. (<i>ir</i>)</li><li>Ontem <b class="sin-irr">estive</b> em casa.</li><li>No sábado, <b class="sin-irr">tive</b> uma aula de condução.</li><li>Ontem <b class="sin-irr">fiz</b> compras no supermercado.</li><li><b class="sin-irr">Vi</b> um filme.</li><li><b class="sin-irr">Vim</b> para Portugal em 2021.</li><li><b class="sin-irr">Trouxe</b> o almoço de casa.</li><li><b class="sin-irr">Pus</b> a mesa para o jantar.</li><li>O chefe <b class="sin-irr">disse</b> que sim.</li><li>Não <b class="sin-irr">pude</b> ir à aula.</li><li><b class="sin-irr">Soube</b> que tenho uma entrevista.</li><li>O cliente <b class="sin-irr">deu</b>-me uma gorjeta.</li><li>Ontem <b class="sin-irr">houve</b> uma reunião no trabalho.</li><li>O meu filho não <b class="sin-irr">quis</b> jantar.</li></ul></section>
 </div>
@@ -2278,7 +2287,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(arrancar); else arrancar();
 })();
 </script>
-<script>window.SIT_FDS = {"ctx": "Segunda-feira, na aula. Dois colegas falam do fim de semana.", "perg": ["O que fizeste no sábado?", "E no domingo?", "Como foi o fim de semana?"], "exemplo": [["Formando A", "O que fizeste no sábado?"], ["Formando B", "No sábado, fui ao centro comercial e comprei um casaco."], ["Formando A", "Com quem?"], ["Formando B", "Com a minha mulher."], ["Formando A", "E no domingo?"], ["Formando B", "No domingo, fiz o almoço para a família e vi um jogo de futebol."], ["Formando A", "Como foi o fim de semana?"], ["Formando B", "Foi muito bom."]], "casos": [{"ficha": ["trabalhar até às 16h00; fazer compras no supermercado", "dormir até ao meio-⁠dia; ir ao jardim com os filhos", "ótimo"], "falas": ["No sábado, trabalhei até às 16h00. Depois, fiz compras no supermercado.", "No domingo, dormi até ao meio-⁠dia. À tarde, fui ao jardim com os meus filhos.", "Foi ótimo."], "ops": [["Trabalhou até às 16h00.", true], ["Foi à praia com os filhos.", false], ["Trabalhou até às 20h00.", false], ["Dormiu até ao meio-⁠dia.", true], ["Fez compras com a mãe.", false], ["Dormiu até às 9h00.", false], ["Fez compras com a irmã.", true], ["Foi ao jardim com os filhos.", true]], "extra": {"apos": 0, "q": "Com quem?", "r": "Com a minha irmã.", "ficha": ["Com quem fizeste compras?", "com a irmã"]}}, {"ficha": ["ir à praia de Carcavelos; comer sardinhas", "estar em casa; ver um filme", "muito bom"], "falas": ["No sábado, fui à praia de Carcavelos e comi sardinhas.", "No domingo, estive em casa e vi um filme.", "Foi muito bom."], "ops": [["Comeu sardinhas.", true], ["Esteve no café.", false], ["Comeu frango.", false], ["Foi à praia com uns colegas.", true], ["Viu um jogo de futebol.", false], ["Esteve em casa.", true], ["Foi à praia com a família.", false], ["Viu um filme.", true]], "extra": {"apos": 0, "q": "Com quem?", "r": "Com uns colegas do trabalho.", "ficha": ["Com quem foste à praia?", "com uns colegas do trabalho"]}}, {"ficha": ["ter uma aula de condução; almoçar fora", "trabalhar no restaurante; sair do trabalho às 23h00", "cansativo, mas bom"], "falas": ["No sábado de manhã, tive uma aula de condução. Depois, almocei fora.", "No domingo, trabalhei no restaurante e só saí do trabalho às 23h00.", "Foi cansativo, mas foi bom."], "ops": [["Saiu do trabalho às 23h00.", true], ["Teve uma aula de condução.", true], ["Trabalhou no hotel.", false], ["Almoçou com um amigo.", true], ["Saiu do trabalho às 18h00.", false], ["Teve uma aula de português.", false], ["Almoçou com a irmã.", false], ["Trabalhou no restaurante.", true]], "extra": {"apos": 0, "q": "Com quem?", "r": "Com um amigo.", "ficha": ["Com quem almoçaste?", "com um amigo"]}}, {"ficha": ["limpar a casa; lavar a roupa", "ir ao casamento de um primo; dançar muito", "muito divertido"], "falas": ["No sábado, limpei a casa e lavei a roupa.", "No domingo, fui ao casamento de um primo e dancei muito.", "Foi muito divertido."], "ops": [["Lavou o carro.", false], ["Chegou a casa às 3h00 da manhã.", true], ["Dançou muito.", true], ["Lavou a roupa.", true], ["Foi ao casamento de um primo.", true], ["Cantou muito.", false], ["Foi ao casamento de uma amiga.", false], ["Chegou a casa à meia-noite.", false]], "extra": {"apos": 1, "q": "A que horas chegaste a casa?", "r": "Às 3h00 da manhã!", "ficha": ["A que horas chegaste a casa?", "às 3h00 da manhã"]}}, {"ficha": ["fazer horas extras; chegar a casa às 20h00", "ligar à família; fazer um bolo", "calmo"], "falas": ["No sábado, fiz horas extras e só cheguei a casa às 20h00.", "No domingo, liguei à minha família e fiz um bolo.", "Foi calmo."], "ops": [["Fez uma sopa.", false], ["Chegou a casa às 18h00.", false], ["Ligou à família.", true], ["Começou a trabalhar às 9h00.", false], ["Ligou ao chefe.", false], ["Fez um bolo.", true], ["Chegou a casa às 20h00.", true], ["Começou a trabalhar às 7h00.", true]], "extra": {"apos": 0, "q": "A que horas começaste a trabalhar?", "r": "Comecei às 7h00.", "ficha": ["A que horas começaste a trabalhar?", "às 7h00"]}}, {"ficha": ["ir ao Porto de comboio; passear muito", "voltar a Lisboa; descansar", "muito bom, o Porto é lindo"], "falas": ["No sábado, fui ao Porto de comboio e passeei muito.", "No domingo, voltei a Lisboa e descansei.", "Foi muito bom. O Porto é lindo!"], "ops": [["Descansou.", true], ["Foi ao Porto com uns amigos.", true], ["Trabalhou muito.", false], ["Foi ao Porto com a família.", false], ["Voltou a Lisboa no domingo.", true], ["Passeou muito.", true], ["Voltou a Lisboa no sábado.", false], ["Foi ao Porto de autocarro.", false]], "extra": {"apos": 0, "q": "Com quem?", "r": "Com uns amigos.", "ficha": ["Com quem foste ao Porto?", "com uns amigos"]}}], "s2ajuda": ["Trabalhaste no fim de semana?", "O que fizeste no sábado?", "E no domingo?", "Onde foste?", "Com quem?", "Como foi o fim de semana?"], "s2exemplo": ["§Sobre o colega:", "No sábado, o Kiran trabalhou até às 18h00.", "À noite, foi ao cinema com a mulher.", "No domingo, ficou em casa: cozinhou arroz com frango, viu televisão e estudou português.", "O fim de semana foi calmo.", "§Sobre si:", "No sábado, trabalhei até às 18h00.", "À noite, fui ao cinema com a minha mulher.", "No domingo, fiquei em casa: cozinhei arroz com frango, vi televisão e estudei português.", "O fim de semana foi calmo."]};</script>
+<script>window.SIT_FDS = {"ctx": "Segunda-feira, na aula. Dois colegas falam do fim de semana.", "perg": ["O que fizeste no sábado?", "E no domingo?", "Como foi o fim de semana?"], "exemplo": [["Formando A", "O que fizeste no sábado?"], ["Formando B", "No sábado, fui ao centro comercial e comprei um casaco."], ["Formando A", "Com quem?"], ["Formando B", "Fui com a minha mulher."], ["Formando A", "E no domingo?"], ["Formando B", "No domingo, fiz o almoço para a família e vi um jogo de futebol."], ["Formando A", "Como foi o fim de semana?"], ["Formando B", "Foi muito bom."]], "casos": [{"ficha": ["trabalhar até às 16h00; fazer compras no supermercado", "dormir até ao meio-⁠dia; ir ao jardim com os filhos", "ótimo"], "falas": ["No sábado, trabalhei até às 16h00. Depois, fiz compras no supermercado.", "No domingo, dormi até ao meio-⁠dia. À tarde, fui ao jardim com os meus filhos.", "Foi ótimo."], "ops": [["Trabalhou até às 16h00.", true], ["Foi à praia com os filhos.", false], ["Trabalhou até às 20h00.", false], ["Dormiu até ao meio-⁠dia.", true], ["Fez compras com a mãe.", false], ["Dormiu até às 9h00.", false], ["Fez compras com a irmã.", true], ["Foi ao jardim com os filhos.", true]], "extra": {"apos": 0, "q": "Com quem?", "r": "Fiz compras com a minha irmã.", "ficha": ["Com quem fizeste compras?", "com a irmã"]}}, {"ficha": ["ir à praia de Carcavelos; comer sardinhas", "estar em casa; ver um filme", "muito bom"], "falas": ["No sábado, fui à praia de Carcavelos e comi sardinhas.", "No domingo, estive em casa e vi um filme.", "Foi muito bom."], "ops": [["Comeu sardinhas.", true], ["Esteve no café.", false], ["Comeu frango.", false], ["Foi à praia com uns colegas.", true], ["Viu um jogo de futebol.", false], ["Esteve em casa.", true], ["Foi à praia com a família.", false], ["Viu um filme.", true]], "extra": {"apos": 0, "q": "Com quem?", "r": "Fui com uns colegas do trabalho.", "ficha": ["Com quem foste à praia?", "com uns colegas do trabalho"]}}, {"ficha": ["ter uma aula de condução; almoçar fora", "trabalhar no restaurante; sair do trabalho às 23h00", "cansativo, mas bom"], "falas": ["No sábado de manhã, tive uma aula de condução. Depois, almocei fora.", "No domingo, trabalhei no restaurante e só saí do trabalho às 23h00.", "Foi cansativo, mas foi bom."], "ops": [["Saiu do trabalho às 23h00.", true], ["Teve uma aula de condução.", true], ["Trabalhou no hotel.", false], ["Almoçou com um amigo.", true], ["Saiu do trabalho às 18h00.", false], ["Teve uma aula de português.", false], ["Almoçou com a irmã.", false], ["Trabalhou no restaurante.", true]], "extra": {"apos": 0, "q": "Com quem?", "r": "Almocei com um amigo.", "ficha": ["Com quem almoçaste?", "com um amigo"]}}, {"ficha": ["limpar a casa; lavar a roupa", "ir ao casamento de um primo; dançar muito", "muito divertido"], "falas": ["No sábado, limpei a casa e lavei a roupa.", "No domingo, fui ao casamento de um primo e dancei muito.", "Foi muito divertido."], "ops": [["Lavou o carro.", false], ["Chegou a casa às 3h00 da manhã.", true], ["Dançou muito.", true], ["Lavou a roupa.", true], ["Foi ao casamento de um primo.", true], ["Cantou muito.", false], ["Foi ao casamento de uma amiga.", false], ["Chegou a casa à meia-noite.", false]], "extra": {"apos": 1, "q": "A que horas chegaste a casa?", "r": "Cheguei às 3h00 da manhã!", "ficha": ["A que horas chegaste a casa?", "às 3h00 da manhã"]}}, {"ficha": ["fazer horas extras; chegar a casa às 20h00", "ligar à família; fazer um bolo", "calmo"], "falas": ["No sábado, fiz horas extras e só cheguei a casa às 20h00.", "No domingo, liguei à minha família e fiz um bolo.", "Foi calmo."], "ops": [["Fez uma sopa.", false], ["Chegou a casa às 18h00.", false], ["Ligou à família.", true], ["Começou a trabalhar às 9h00.", false], ["Ligou ao chefe.", false], ["Fez um bolo.", true], ["Chegou a casa às 20h00.", true], ["Começou a trabalhar às 7h00.", true]], "extra": {"apos": 0, "q": "A que horas começaste a trabalhar?", "r": "Comecei às 7h00.", "ficha": ["A que horas começaste a trabalhar?", "às 7h00"]}}, {"ficha": ["ir ao Porto de comboio; passear muito", "voltar a Lisboa; descansar", "muito bom, o Porto é lindo"], "falas": ["No sábado, fui ao Porto de comboio e passeei muito.", "No domingo, voltei a Lisboa e descansei.", "Foi muito bom. O Porto é lindo!"], "ops": [["Descansou.", true], ["Foi ao Porto com uns amigos.", true], ["Trabalhou muito.", false], ["Foi ao Porto com a família.", false], ["Voltou a Lisboa no domingo.", true], ["Passeou muito.", true], ["Voltou a Lisboa no sábado.", false], ["Foi ao Porto de autocarro.", false]], "extra": {"apos": 0, "q": "Com quem?", "r": "Fui com uns amigos.", "ficha": ["Com quem foste ao Porto?", "com uns amigos"]}}], "s2ajuda": ["Trabalhaste no fim de semana?", "O que fizeste no sábado?", "E no domingo?", "Onde foste?", "Com quem?", "Como foi o fim de semana?"], "s2exemplo": ["§Sobre o colega:", "No sábado, o Kiran trabalhou até às 18h00.", "À noite, foi ao cinema com a mulher.", "No domingo, ficou em casa: cozinhou arroz com frango, viu televisão e estudou português.", "O fim de semana foi calmo.", "§Sobre si:", "No sábado, trabalhei até às 18h00.", "À noite, fui ao cinema com a minha mulher.", "No domingo, fiquei em casa: cozinhei arroz com frango, vi televisão e estudei português.", "O fim de semana foi calmo."]};</script>
 <script>
 (function () {
   'use strict';
@@ -2304,14 +2313,14 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   function dialogo(c) { var l = []; D.perg.forEach(function (p, i) { l.push(['Formando A', p]); l.push(['Formando B', c.falas[i]]); if (c.extra && c.extra.apos === i) { l.push(['Formando A', c.extra.q]); l.push(['Formando B', c.extra.r]); } }); return l; }
 
   /* ===== Situação 1 ===== */
-  var raiz = document.getElementById('sit1'), conteudo = document.getElementById('sit1-cont');
+  var raiz = document.getElementById('sit1'), conteudo = document.getElementById('sit1-cont'), aviso = document.getElementById('sit1-aviso');
   var w = raiz.querySelector('.sit-exemplo'), a = ajuda('Ver um exemplo', 'Esconder o exemplo', falasC(D.exemplo, D.ctx));
   while (a.firstChild) w.appendChild(a.firstChild);
   var escolha = { n: null, papel: null };
   function papelA(c, sec) {
-    sec.appendChild(caixa(['1. Faça três perguntas ao colega:<ul class="cx-lista"><li>o que fez no sábado</li><li>o que fez no domingo</li><li>como foi o fim de semana</li></ul>',
-      '2. Faça mais perguntas: Onde? Com quem? A que horas?', '3. Diga ao colega o que percebeu. Por exemplo: «Então, no sábado, foste ao cinema?» O colega responde.', '4. Toque nas quatro frases sobre o fim de semana do colega. Depois, toque em «Verificar».',
-      'Não sabe fazer as perguntas? Toque em «Ver uma ajuda».', 'Não mostre o telemóvel ao colega.']));
+    sec.appendChild(caixa(['1. Faça três perguntas ao colega:<ul class="cx-lista"><li>o que fez no sábado</li><li>o que fez no domingo</li><li>como foi o fim de semana</li></ul>', 'Não sabe fazer as perguntas? Toque em «Ver uma ajuda».',
+      '2. Leia as oito frases em baixo. Depois, faça mais perguntas: Onde? Com quem? A que horas?', '3. Diga ao colega o que percebeu. Por exemplo: «Então, no sábado, foste ao cinema?» O colega responde.', '4. Toque nas quatro frases verdadeiras sobre o fim de semana do colega. Depois, toque em «Verificar».',
+      'Não mostre o telemóvel ao colega.']));
     sec.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', linhas(D.perg.concat(['Onde?', 'Com quem?', 'A que horas?', 'Podias repetir, por favor?']).map(function (p) { return '— ' + p; }))));
     var box = el('div', 'sin-ops fds-ops');
     c.ops.forEach(function (o, i) {
@@ -2330,43 +2339,61 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite'); sec.appendChild(res); sec.appendChild(fim);
     function poeDlg() { if (!dlg) { dlg = ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(dialogo(c), D.ctx), 'depois'); fim.appendChild(dlg); } }
     function verRes() { var r = res.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) res.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    var ultimo = null;
     bV.addEventListener('click', function () {
       var bs = [].slice.call(box.querySelectorAll('button')), sel = bs.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
       bs.forEach(function (b) { b.classList.remove('mal'); });
-      if (!sel.length) { res.className = 'qp-res vazio'; res.textContent = 'Ainda faltam respostas.'; verRes(); return; }
-      var mal = 0, falta = 0;
-      bs.forEach(function (b) {
-        var certa = c.ops[+b.getAttribute('data-i')][1], on = b.getAttribute('aria-pressed') === 'true';
-        if (on && !certa) { b.classList.add('mal'); mal++; }
-        if (!on && certa) falta++;   /* as que faltam não se marcam: marcá-las dava a resposta */
-      });
-      if (!mal && !falta) {
+      if (!sel.length) { res.className = 'qp-res vazio'; res.textContent = 'Toque em quatro frases.'; verRes(); return; }
+      if (sel.length > 4) { res.className = 'qp-res vazio'; res.textContent = 'Toque só em quatro frases.'; verRes(); return; }
+      /* com menos de quatro, não se avalia: senão, frase a frase, o formando sabia quais são verdadeiras sem ouvir o colega */
+      if (sel.length < 4) { res.className = 'qp-res vazio'; res.textContent = 'Faltam frases: toque em quatro frases.'; verRes(); return; }
+      var mal = 0;
+      bs.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true' && !c.ops[+b.getAttribute('data-i')][1]) mal++; });
+      if (!mal) {
         box.classList.add('fechado'); bs.forEach(function (b) { b.disabled = true; if (b.getAttribute('aria-pressed') === 'true') b.classList.add('certa'); });
         bV.disabled = true; res.className = 'qp-res certa'; res.textContent = '✓ Muito bem!';
         poeDlg(); fimTroca(fim);
       } else {
-        res.className = 'qp-res errada'; res.textContent = '✗ Ainda não. Pergunte outra vez ao colega.';
-        if (mexeu) { erros++; mexeu = false; } if (erros >= 2) poeDlg();
+        res.className = 'qp-res errada'; res.textContent = '✗ Há ' + mal + (mal === 1 ? ' frase errada' : ' frases erradas') + '. Pergunte outra vez ao colega.';
+        /* só conta como nova tentativa quando as quatro frases são outras: desligar e voltar a ligar a mesma frase não conta */
+        var k = sel.map(function (b) { return b.getAttribute('data-i'); }).sort().join(',');
+        if (k !== ultimo) { erros++; ultimo = k; } if (erros >= 2) poeDlg();
       }
       verRes();
     });
   }
+  /* Sozinho(a): a ficha do B com as perguntas do A no lugar dos rótulos, pela ordem do diálogo; o formando lê cada pergunta
+     e responde em voz alta; depois vê o diálogo */
+  function papelS(c, sec) {
+    sec.appendChild(caixa(['Imagine que fez estas coisas no fim de semana.', 'Leia cada pergunta em voz alta e responda com uma frase completa, com o verbo no passado. Por exemplo: «No sábado, fui ao centro comercial.», e não só «Ao centro comercial.».', 'Depois, veja o diálogo.']));
+    var pares = [];
+    D.perg.forEach(function (p, i) { pares.push([p, c.ficha[i]]); if (c.extra && c.extra.apos === i) pares.push(c.extra.ficha); });
+    sec.appendChild(fichaLista(pares));
+    var aj = el('div', 'ajudas');
+    aj.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(dialogo(c), D.ctx)));
+    sec.appendChild(aj);
+  }
   function papelB(c, sec) {
-    sec.appendChild(caixa(['Imagine que fez estas coisas no fim de semana.', 'Responda às perguntas do colega com frases no passado. Não mostre o telemóvel ao colega.', 'Para as outras perguntas do colega, invente a resposta.']));
+    sec.appendChild(caixa(['Imagine que fez estas coisas no fim de semana.', 'Responda às perguntas do colega com frases completas, com o verbo no passado. Por exemplo: «No sábado, fui ao centro comercial.», e não só «Ao centro comercial.». Não mostre o telemóvel ao colega.', 'A última linha da lista é uma pergunta do colega e a resposta. Para outras perguntas, invente a resposta.']));
     sec.appendChild(fichaLista([['Sábado', c.ficha[0]], ['Domingo', c.ficha[1]], ['Como foi?', c.ficha[2]]].concat(c.extra ? [c.extra.ficha] : [])));
     var aj = el('div', 'ajudas');
     var lb = []; c.falas.forEach(function (t, i) { lb.push('— ' + t); if (c.extra && c.extra.apos === i) lb.push('— <i>(' + c.extra.q + ')</i> ' + c.extra.r); });
     aj.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', linhas(lb)));
     aj.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(dialogo(c), D.ctx)));
     sec.appendChild(aj);
-    fimTroca(sec);
   }
   function mostrar() {
     conteudo.innerHTML = '';
-    if (escolha.n === null || !escolha.papel) { conteudo.hidden = true; return; }
+    aviso.className = 'qp-res sit-aviso'; aviso.textContent = '';
+    if (escolha.n === null && !escolha.papel) { conteudo.hidden = true; return; }
+    if (escolha.n === null || !escolha.papel) {
+      conteudo.hidden = true; aviso.className = 'qp-res sit-aviso vazio';
+      aviso.textContent = escolha.n === null ? 'Escolha também um número.' : 'Escolha também: Formando A, Formando B ou Sozinho(a).';
+      return;
+    }
     conteudo.hidden = false;
     var sec = el('section', 'bloco');
-    (escolha.papel === 'a' ? papelA : papelB)(D.casos[escolha.n], sec);
+    ({ a: papelA, b: papelB, s: papelS })[escolha.papel](D.casos[escolha.n], sec);
     conteudo.appendChild(sec);
   }
   ['.sit-num', '.sit-papel'].forEach(function (sel) {
@@ -2374,10 +2401,11 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     bts.forEach(function (b) {
       b.addEventListener('click', function () {
         var chave = sel === '.sit-num' ? 'n' : 'papel', v = sel === '.sit-num' ? +b.getAttribute('data-n') : b.getAttribute('data-papel');
-        var mudou = escolha[chave] !== v; escolha[chave] = v;
+        if (escolha[chave] === v) return;   /* tocar outra vez no que já está escolhido não apaga o trabalho */
+        escolha[chave] = v;
         bts.forEach(function (x) { var on = x === b; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         mostrar();
-        if (mudou && !conteudo.hidden) conteudo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!conteudo.hidden) conteudo.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
   });
@@ -2388,7 +2416,12 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   while (a2.firstChild) w2.appendChild(a2.firstChild);
   r2.querySelector('.ajudas').appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', linhas(D.s2ajuda.map(function (p) { return '— ' + p; }))));
   var ta = r2.querySelector('.sit3-txt'), res2 = r2.querySelector('.sit3-res');
-  ta.addEventListener('input', function () { res2.className = 'qp-res sit3-res'; res2.textContent = ''; ta.classList.remove('ce-vazio-in'); });
+  var CHAVE = 'pla-6455-o-que-fez-ontem-sit2';
+  try { var g = localStorage.getItem(CHAVE); if (g) ta.value = g; } catch (e) {}
+  ta.addEventListener('input', function () {
+    res2.className = 'qp-res sit3-res'; res2.textContent = ''; ta.classList.remove('ce-vazio-in');
+    try { localStorage.setItem(CHAVE, ta.value); } catch (e) {}
+  });
   r2.querySelector('.sit3-copiar').addEventListener('click', function () {
     var t = ta.value.trim();
     if (!t) { ta.classList.add('ce-vazio-in'); res2.className = 'qp-res sit3-res vazio'; res2.textContent = 'Escreva primeiro o texto.'; return; }
@@ -2712,6 +2745,24 @@ p.instrucao,.instrucao{font-size:1.05rem;}
 })();
 
 
+</script>
+<script>
+/* Correções (6 dez. 2026, como no «O dia de ontem em imagens»): «Verificar» bloqueado depois de «Mostrar soluções» até «Limpar»;
+   o resultado apaga-se quando o formando muda uma resposta */
+(function () {
+  'use strict';
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  $$('.ex-esc .parte, .ex-w .parte, .ex-cls .parte').forEach(function (pt) {
+    var bV = pt.querySelector('.verificar'), res = pt.querySelector('.resultado'), bM = pt.querySelector('.mostrar'), bL = pt.querySelector('.limpar');
+    if (!bV || !res || !bM || !bL) return;
+    function apaga() { if (!bV.disabled && res.textContent !== 'Soluções mostradas.') { res.className = 'resultado'; res.textContent = ''; } }
+    bM.addEventListener('click', function () { bV.disabled = true; });
+    bL.addEventListener('click', function () { bV.disabled = false; });
+    $$('.btn-op', pt).forEach(function (b) { b.addEventListener('click', apaga); });
+    $$('.inp', pt).forEach(function (i) { i.addEventListener('input', apaga); });
+    if (window.MutationObserver) $$('.alvo-l, .banco-f', pt).forEach(function (a) { new MutationObserver(apaga).observe(a, { childList: true }); });
+  });
+})();
 </script>
 </body>
 </html>
