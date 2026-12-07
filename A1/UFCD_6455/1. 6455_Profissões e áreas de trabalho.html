@@ -1001,6 +1001,12 @@ p.instrucao,.instrucao{font-size:1.05rem;}
 #painel-sit .sit-num button{flex:0 0 auto;min-width:48px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--accent);font-weight:700;font-size:1rem;}
 #painel-p1 .opcoes .btn-op,#painel-p2 .opcoes .btn-op{border-radius:10px;}
 .btn-som.rot{border-color:var(--accent);}
+/* áudio com pausa (7 dez. 2026) */
+.som-ctl{display:flex;align-items:center;gap:10px;flex:0 0 100%;width:100%;max-width:480px;margin:10px 0 0;}
+.som-rec{flex:0 0 auto;min-width:64px;height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--accent);background:var(--paper);color:var(--accent-dark);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.som-rec:active{background:var(--bank-bg);}
+.som-bar{flex:1 1 auto;min-width:0;height:44px;margin:0;accent-color:var(--accent);cursor:pointer;}
+.som-tempo{flex:0 0 auto;font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
 /* 8. «Esconder os nomes»: no lugar do nome, uma linha pontilhada curta */
 #painel-prof.sem-nomes .cv:not(.revela) .cv-txt{visibility:visible;position:relative;}
 #painel-prof.sem-nomes .cv:not(.revela) .cv-txt > *{visibility:hidden;}
@@ -1307,6 +1313,31 @@ window.SIT3 = {"perg": ["Qual é a tua profissão?", "Onde é que trabalhas?", "
     el.textContent = msg; el.style.display = 'block';
     clearTimeout(avisoT); avisoT = setTimeout(function () { el.style.display = 'none'; }, 5000);
   }
+  /* Pausa e continuar (7 dez. 2026): tocar no botão pausa; tocar outra vez continua do mesmo sítio;
+     «↺ 5 s» recua; a barra mostra onde vai o áudio e deixa voltar atrás. Mudar de aba ou de pessoa só pausa. */
+  var ROT_OUVIR = '<span aria-hidden="true">🔊</span> Ouvir', ROT_PAUSA = '<span aria-hidden="true">⏸</span> Pausa', ROT_CONT = '<span aria-hidden="true">▶</span> Continuar';
+  function mmss(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  function rotulo(btn, html) { if (btn.classList.contains('rot')) btn.innerHTML = html; }
+  function atual(btn) {
+    var x = btn.__a, k = btn.__ctl; if (!x || !k) return;
+    var d = isFinite(x.duration) ? x.duration : 0;
+    if (!k.arrasta) k.bar.value = d ? (x.currentTime / d * 1000) : 0;
+    k.tm.textContent = mmss(x.currentTime) + ' / ' + mmss(d);
+  }
+  function controlos(btn) {
+    if (btn.__ctl) return;
+    var c = document.createElement('div'); c.className = 'som-ctl';
+    var r = document.createElement('button'); r.type = 'button'; r.className = 'som-rec'; r.innerHTML = '<span aria-hidden="true">↺</span> 5 s'; r.setAttribute('aria-label', 'Recuar 5 segundos');
+    var bar = document.createElement('input'); bar.type = 'range'; bar.className = 'som-bar'; bar.min = '0'; bar.max = '1000'; bar.step = '1'; bar.value = '0'; bar.setAttribute('aria-label', 'Posição do áudio');
+    var tm = document.createElement('span'); tm.className = 'som-tempo'; tm.textContent = '0:00 / 0:00';
+    c.appendChild(r); c.appendChild(bar); c.appendChild(tm);
+    btn.insertAdjacentElement('afterend', c);
+    var pai = c.parentElement; if (pai && /flex/.test(getComputedStyle(pai).display)) pai.style.flexWrap = 'wrap';   /* os controlos ficam numa linha própria */
+    var k = btn.__ctl = { bar: bar, tm: tm, arrasta: false };
+    r.addEventListener('click', function () { var x = btn.__a; if (!x) return; x.currentTime = Math.max(0, x.currentTime - 5); atual(btn); });
+    bar.addEventListener('input', function () { var x = btn.__a; k.arrasta = true; if (x && isFinite(x.duration)) { x.currentTime = bar.value / 1000 * x.duration; k.tm.textContent = mmss(x.currentTime) + ' / ' + mmss(x.duration); } });
+    bar.addEventListener('change', function () { k.arrasta = false; atual(btn); });
+  }
   function pararClips() {
     if (audioAtivo) { try { audioAtivo.pause(); } catch (e) {} audioAtivo = null; }
     if (srcAtivo) { try { srcAtivo.onended = null; srcAtivo.stop(); } catch (e) {} srcAtivo = null; }
@@ -1338,19 +1369,32 @@ window.SIT3 = {"perg": ["Qual é a tua profissão?", "Onde é que trabalhas?", "
   }
   function dizer(texto, btn) {
     if (!texto) return;
+    var a = btn.__a;
+    if (a) {
+      if (!a.paused) { a.pause(); return; }                      /* a tocar: pausa */
+      pararClips();                                              /* pausado: continua do mesmo sítio */
+      audioAtivo = a; btnAtivo = btn; btn.classList.add('toca');
+      var p0 = a.play(); if (p0 && p0.catch) p0.catch(function () {});
+      return;
+    }
     if (btnAtivo === btn) { pararClips(); return; }
     var clip = window.CLIPS_VOZ && window.CLIPS_VOZ[texto.normalize('NFC')];
     if (!clip) { aviso('Áudio ainda não disponível.'); return; }
     pararClips();
-    var a = new Audio(clip);
+    a = btn.__a = new Audio(clip);
     audioAtivo = a; btnAtivo = btn; btn.classList.add('toca');
     var fim = function () { btn.classList.remove('toca'); if (audioAtivo === a) { audioAtivo = null; btnAtivo = null; } };
     var recuar = function () {
       if (a.__recuou) return; a.__recuou = true;
-      fim();
+      fim(); btn.__a = null; rotulo(btn, ROT_OUVIR);
+      if (btn.__ctl) { btn.nextElementSibling.remove(); btn.__ctl = null; }
       tocarWeb(texto.normalize('NFC'), btn, function () { aviso('Não foi possível tocar o áudio neste visualizador.'); });
     };
-    a.addEventListener('ended', fim);
+    a.addEventListener('playing', function () { if (a.__recuou) return; controlos(btn); rotulo(btn, ROT_PAUSA); btn.classList.add('toca'); atual(btn); });
+    a.addEventListener('pause', function () { if (a.__recuou) return; fim(); if (!a.ended) rotulo(btn, ROT_CONT); });
+    a.addEventListener('ended', function () { if (a.__recuou) return; fim(); rotulo(btn, ROT_OUVIR); a.currentTime = 0; atual(btn); });
+    a.addEventListener('timeupdate', function () { atual(btn); });
+    a.addEventListener('loadedmetadata', function () { atual(btn); });
     a.addEventListener('error', recuar);
     var pr = a.play();
     if (pr && pr.catch) pr.catch(recuar);
