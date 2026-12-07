@@ -818,6 +818,7 @@ p.instrucao.jg-nota-ini{font-size:.88rem;margin:-6px 0 0;}
 .qp-resp .q{display:block;color:var(--muted);font-size:.98rem;line-height:1.4;}
 .qp-resp .r{display:block;font-weight:700;font-size:1.12rem;line-height:1.4;}
 .qp-resp .r.sim{color:var(--accent-dark);}
+.qp-resp li.extra{padding-left:12px;border-left:3px solid var(--accent);}
 /* quem pergunta */
 .qp-lista{list-style:none;margin:0 0 24px;padding:0;max-width:480px;}
 .qp-lista li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);}
@@ -2306,7 +2307,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   function linhas(lista) { return lista.map(function (t) { return el('p', '', t); }); }
   function fichaLista(pares) {
     var ul = el('ul', 'qp-resp');
-    pares.forEach(function (x) { var li = el('li'); li.appendChild(el('span', 'q', x[0])); li.appendChild(el('span', 'r sim', x[1])); ul.appendChild(li); });
+    pares.forEach(function (x) { var li = el('li', x[2] || ''); li.appendChild(el('span', 'q', x[0])); li.appendChild(el('span', 'r sim', x[1])); ul.appendChild(li); });
     return ul;
   }
   function fimTroca(sec) { sec.appendChild(el('p', 'sit-fim', 'Troquem de papel e escolham outro número.')); }
@@ -2318,8 +2319,8 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   while (a.firstChild) w.appendChild(a.firstChild);
   var escolha = { n: null, papel: null };
   function papelA(c, sec) {
-    sec.appendChild(caixa(['1. Faça três perguntas ao colega:<ul class="cx-lista"><li>o que fez no sábado</li><li>o que fez no domingo</li><li>como foi o fim de semana</li></ul>', 'Não sabe fazer as perguntas? Toque em «Ver uma ajuda».',
-      '2. Leia as oito frases em baixo. Depois, faça mais perguntas: <b>Onde? Com quem? A que horas?</b>', '3. Pergunte outra vez, para ter a certeza. Por exemplo: «Então, no sábado, foste ao cinema?» O colega responde: «Sim, fui.» ou «Não, não fui.»', '4. Toque nas quatro frases verdadeiras sobre o fim de semana do colega. Depois, toque em «Verificar».',
+    sec.appendChild(caixa(['1. Leia as oito frases em baixo.', '2. Faça três perguntas ao colega:<ul class="cx-lista"><li>o que fez no sábado</li><li>o que fez no domingo</li><li>como foi o fim de semana</li></ul>', 'Não sabe fazer as perguntas? Toque em «Ver uma ajuda».',
+      '3. Durante a conversa, faça mais perguntas. Por exemplo: <b>Onde? Com quem? A que horas?</b>', '4. Pergunte outra vez, para ter a certeza. Por exemplo: «Então, no sábado, foste ao cinema?» O colega responde: «Sim, fui.» ou «Não, não fui.»', '5. Toque nas quatro frases verdadeiras sobre o fim de semana do colega. Depois, toque em «Verificar».',
       'Não mostre o telemóvel ao colega.']));
     sec.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', linhas(D.perg.concat(['Onde?', 'Com quem?', 'A que horas?', 'Podias repetir, por favor?']).map(function (p) { return '— ' + p; }))));
     var box = el('div', 'sin-ops fds-ops');
@@ -2374,8 +2375,10 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     sec.appendChild(aj);
   }
   function papelB(c, sec) {
-    sec.appendChild(caixa(['Imagine que fez estas coisas no fim de semana.', 'Responda às perguntas do colega com <b>frases completas, com o verbo</b> no passado. Por exemplo: «<b>Fui</b> ao centro comercial.», e não só «Ao centro comercial.». Não mostre o telemóvel ao colega.', 'A última linha da lista é uma pergunta do colega e a resposta. Para outras perguntas, invente a resposta.']));
-    sec.appendChild(fichaLista([['Sábado', c.ficha[0]], ['Domingo', c.ficha[1]], ['Como foi?', c.ficha[2]]].concat(c.extra ? [c.extra.ficha] : [])));
+    sec.appendChild(caixa(['Imagine que fez estas coisas no fim de semana.', 'Responda às perguntas do colega com <b>frases completas, com o verbo</b> no passado. Por exemplo: «<b>Fui</b> ao centro comercial.», e não só «Ao centro comercial.». Não mostre o telemóvel ao colega.', 'Uma linha da lista é uma pergunta do colega, com a resposta. Para outras perguntas, invente a resposta.']));
+    /* a linha extra logo a seguir à linha a que pertence, pela ordem do diálogo («sim» da Sofia, 7 dez., 12h37) */
+    var pares = []; ['Sábado', 'Domingo', 'Como foi?'].forEach(function (r, i) { pares.push([r, c.ficha[i]]); if (c.extra && c.extra.apos === i) pares.push([c.extra.ficha[0], c.extra.ficha[1], 'extra']); });
+    sec.appendChild(fichaLista(pares));
     var aj = el('div', 'ajudas');
     var lb = []; c.falas.forEach(function (t, i) { lb.push('— ' + t); if (c.extra && c.extra.apos === i) lb.push('— <i>(' + c.extra.q + ')</i> ' + c.extra.r); });
     aj.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', linhas(lb)));
