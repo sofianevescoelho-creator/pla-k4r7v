@@ -327,6 +327,100 @@
   @media (min-width:600px){ .cartoes.c3{grid-template-columns:repeat(3,1fr);} .itens-f1{grid-template-columns:1fr 1fr;align-items:start;} .exp-grid{grid-template-columns:1fr 1fr;align-items:start;} }
   @media (min-width:900px){ .cartoes.c4{grid-template-columns:repeat(4,1fr);} .itens-peca{grid-template-columns:1fr 1fr;align-items:start;} }
 </style>
+<style>
+/* áudio com pausa (7 dez. 2026) */
+.som-ctl{display:flex;align-items:center;gap:10px;flex:0 0 100%;width:100%;max-width:480px;margin:10px 0 0;box-sizing:border-box;}
+.som-rec{flex:0 0 auto;min-width:64px;height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--accent,#3d6b8a);background:var(--paper,#fff);color:var(--accent-dark,#1f3b4f);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.som-rec:active{background:var(--bank-bg,#e7eef3);}
+.som-bar{flex:1 1 auto;min-width:0;height:44px;margin:0;accent-color:var(--accent,#3d6b8a);cursor:pointer;}
+.som-tempo{flex:0 0 auto;font-size:.95rem;color:var(--muted,#6b6558);font-variant-numeric:tabular-nums;white-space:nowrap;}
+</style>
+<script>
+/* Áudio com pausa (7 dez. 2026). Tocar no 🔊 a tocar pausa; tocar outra vez continua do mesmo sítio; no fim, recomeça.
+   Nos áudios com mais de 15 s aparecem, por baixo do botão, «↺ 5 s» (recua 5 segundos), uma barra e o tempo.
+   Funciona por cima do motor de som da página: não muda o que o motor faz no primeiro toque. */
+(function () {
+  'use strict';
+  var P = HTMLMediaElement.prototype, playOrig = P.play, SEL = '.btn-som, button.som, .som-par', FORA = '.lg-it, .btn-op';
+  var pend = null, mapa = {}, todos = [];
+  function chave(b) { return b.getAttribute('data-say') || b.getAttribute('data-som') || b.getAttribute('data-clip') || b.getAttribute('data-grupo') || b.getAttribute('aria-label') || null; }
+  function botoes(a) {
+    var r = [], k = a.__k;
+    if (k) Array.prototype.forEach.call(document.querySelectorAll(SEL), function (x) { if (chave(x) === k) r.push(x); });
+    if (a.__b && r.indexOf(a.__b) < 0 && a.__b.isConnected) r.push(a.__b);
+    return r;
+  }
+  function mmss(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  function longo(a) { return isFinite(a.duration) && a.duration > 15; }
+  function soTexto(b) { return b.childNodes.length === 1 && b.firstChild.nodeType === 3; }
+  function soSpan(b) { return b.children.length === 1 && b.children[0].tagName === 'SPAN' && b.textContent.trim() === b.children[0].textContent.trim(); }
+  function rot(b, estado, a) {
+    if (b.__orig == null) b.__orig = b.innerHTML;
+    if (b.classList.contains('rot')) {
+      b.innerHTML = estado === 'toca' ? '<span aria-hidden="true">⏸</span> Pausa' : estado === 'pausa' ? '<span aria-hidden="true">▶</span> Continuar' : b.__orig;
+    } else if (longo(a) && (soTexto(b) || b.__icone)) {
+      b.__icone = true; b.textContent = estado === 'toca' ? '⏸' : estado === 'pausa' ? '▶' : '🔊';
+    } else if (longo(a) && soSpan(b)) {
+      /* botões com o ícone num <span> (parágrafos): o motor da página põe ⏹/🔊; aqui fica ⏸ a tocar e ▶ em pausa */
+      setTimeout(function () { var sp = b.children[0]; if (sp) sp.textContent = estado === 'toca' ? '⏸' : estado === 'pausa' ? '▶' : '🔊'; }, 0);
+    }
+    b.classList.toggle('toca', estado === 'toca'); b.classList.toggle('a-tocar', estado === 'toca' && b.classList.contains('som'));
+  }
+  function atual(a) {
+    botoes(a).forEach(function (b) {
+      var k = b.__ctl; if (!k) return;
+      var d = isFinite(a.duration) ? a.duration : 0;
+      if (!k.arrasta) k.bar.value = d ? (a.currentTime / d * 1000) : 0;
+      k.tm.textContent = mmss(a.currentTime) + ' / ' + mmss(d);
+    });
+  }
+  function controlos(b, a) {
+    if (b.__ctl) { b.__ctl.a = a; return; }
+    var c = document.createElement('div'); c.className = 'som-ctl';
+    var r = document.createElement('button'); r.type = 'button'; r.className = 'som-rec'; r.innerHTML = '<span aria-hidden="true">↺</span> 5 s'; r.setAttribute('aria-label', 'Recuar 5 segundos');
+    var bar = document.createElement('input'); bar.type = 'range'; bar.className = 'som-bar'; bar.min = '0'; bar.max = '1000'; bar.step = '1'; bar.value = '0'; bar.setAttribute('aria-label', 'Posição do áudio');
+    var tm = document.createElement('span'); tm.className = 'som-tempo'; tm.textContent = '0:00 / ' + mmss(a.duration);
+    c.appendChild(r); c.appendChild(bar); c.appendChild(tm);
+    b.insertAdjacentElement('afterend', c);
+    var pai = c.parentElement; if (pai && /flex/.test(getComputedStyle(pai).display)) pai.style.flexWrap = 'wrap';
+    var k = b.__ctl = { a: a, bar: bar, tm: tm, arrasta: false };
+    r.addEventListener('click', function () { var x = k.a; x.currentTime = Math.max(0, x.currentTime - 5); atual(x); });
+    bar.addEventListener('input', function () { var x = k.a; k.arrasta = true; if (isFinite(x.duration)) { x.currentTime = bar.value / 1000 * x.duration; tm.textContent = mmss(x.currentTime) + ' / ' + mmss(x.duration); } });
+    bar.addEventListener('change', function () { k.arrasta = false; atual(k.a); });
+  }
+  function ligar(a, b, k) {
+    a.__b = b; a.__k = k; a.__src = a.src; if (k) mapa[k] = a; b.__a = a;
+    if (a.__ouve) return; a.__ouve = true;
+    a.addEventListener('playing', function () { botoes(a).forEach(function (x) { rot(x, 'toca', a); if (longo(a)) controlos(x, a); }); atual(a); });
+    a.addEventListener('pause', function () { if (!a.ended) botoes(a).forEach(function (x) { rot(x, 'pausa', a); }); });
+    a.addEventListener('ended', function () {
+      botoes(a).forEach(function (x) { rot(x, 'fim', a); }); atual(a);
+      pend = { b: a.__b, k: a.__k, t: Date.now() + 1500 };   /* páginas que tocam vários clipes seguidos com o mesmo botão */
+    });
+    a.addEventListener('timeupdate', function () { atual(a); });
+    a.addEventListener('loadedmetadata', function () { if (!a.paused && longo(a)) botoes(a).forEach(function (x) { rot(x, 'toca', a); controlos(x, a); }); atual(a); });
+  }
+  P.play = function () {
+    if (todos.indexOf(this) < 0) todos.push(this);
+    if (pend && Date.now() - pend.t < 1500 && this.__b !== pend.b) { ligar(this, pend.b, pend.k); pend = null; }
+    return playOrig.apply(this, arguments);
+  };
+  function pararOutros(a) { todos.forEach(function (x) { if (x !== a && !x.paused) { try { x.pause(); } catch (e) {} } }); }
+  window.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest(SEL);
+    if (!b || b.closest(FORA)) return;
+    var k = chave(b), a = (k && mapa[k]) || b.__a;
+    if (a && a.__src === a.src && !a.ended && (a.currentTime > 0 || !a.paused)) {
+      e.stopImmediatePropagation(); e.preventDefault();
+      if (!a.paused) a.pause();
+      else { pararOutros(a); var p = playOrig.call(a); if (p && p.catch) p.catch(function () {}); }
+      return;
+    }
+    pararOutros(null);
+    pend = { b: b, k: k, t: Date.now() };
+  }, true);
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
