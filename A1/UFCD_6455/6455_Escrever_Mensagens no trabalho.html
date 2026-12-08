@@ -206,6 +206,7 @@
   /* «Verificar» sempre à mão nas conversas longas (Lista antes de entregar, ponto 20) */
   .painel-pess .botoes{position:sticky;bottom:0;z-index:5;margin-top:16px;padding:10px 0;background:var(--bg);border-top:1px solid var(--border);}
 
+.ln.incompleta .slot:not(:has(.chip)){border-color:var(--bad);background:var(--bad-bg);}.ln.incompleta .marca::before{content:"✗";color:var(--bad);}
 </style>
 <style>
 /* áudio com pausa (7 dez. 2026) */
@@ -406,7 +407,7 @@
       ln._banco.classList.toggle('vazio', !$('.chip', ln._banco));
     }
     function tirarMarcas(ln) {
-      ln.classList.remove('certa', 'errada', 'vazia');
+      ln.classList.remove('certa', 'errada', 'vazia', 'incompleta');
       ln._virg = null; render(ln);
     }
     function devolver(c) {
@@ -485,7 +486,7 @@
       var seq = ln._slots.map(function (s) { var c = chipDe(s); return c ? c.getAttribute('data-t') : null; });
       var n = seq.filter(function (x) { return x; }).length;
       if (!n) { ln.classList.add('vazia'); return 'v'; }
-      if (n < seq.length) { ln.classList.add('errada'); return 'e'; }
+      if (n < seq.length) { ln.classList.add('incompleta'); return 'e'; }
       var a = ln._acc.filter(function (o) { return o.s.join('|') === seq.join('|'); })[0];
       if (a) { ln.classList.add('certa'); virgulas(ln, a.v); return 'c'; }
       ln.classList.add('errada'); return 'e';
@@ -734,7 +735,7 @@
       var p = painelDe(b), lns = $$('.ln', p);
       b.classList.remove('certa', 'errada', 'vazia');
       var cert = lns.filter(function (l) { return l.classList.contains('certa'); }).length;
-      var err = lns.filter(function (l) { return l.classList.contains('errada'); }).length;
+      var err = lns.filter(function (l) { return l.classList.contains('errada') || l.classList.contains('incompleta'); }).length;
       var vaz = lns.filter(function (l) { return l.classList.contains('vazia'); }).length;
       if (painelDe(b).classList.contains('bloqueado')) { b.querySelector('.sr-so').textContent = ''; return; }
       if (err) b.classList.add('errada'); else if (vaz) b.classList.add('vazia'); else if (cert && cert === lns.length) b.classList.add('certa');
