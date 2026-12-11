@@ -1354,7 +1354,7 @@ section.exercicio.ml-modo{margin:0 !important;padding:0 !important;border:0 !imp
    Funciona por cima do motor de som da página: não muda o que o motor faz no primeiro toque. */
 (function () {
   'use strict';
-  var P = HTMLMediaElement.prototype, playOrig = P.play, SEL = '.btn-som, button.som, .som-par', FORA = '.lg-it, .btn-op, .btn-som[data-grupo]';
+  var P = HTMLMediaElement.prototype, playOrig = P.play, SEL = '.btn-som, button.som, .som-par', FORA = '.lg-it, .btn-op, .btn-som[data-grupo], .btn-som[data-som="texto"]';
   var pend = null, mapa = {}, todos = [];
   function chave(b) { return b.getAttribute('data-say') || b.getAttribute('data-som') || b.getAttribute('data-clip') || b.getAttribute('data-grupo') || b.getAttribute('aria-label') || null; }
   function botoes(a) {
@@ -1507,7 +1507,7 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
   });
 
   /* ---------- «🔊 Ouvir» passa a «Parar» enquanto toca ---------- */
-  $$('.btn-som.rot:not([data-grupo])').forEach(function (b) {
+  $$('.btn-som.rot:not([data-grupo]):not([data-som="texto"])').forEach(function (b) {
     var l = $('.lbl', b); if (!l || !window.MutationObserver) return;
     new MutationObserver(function () { l.textContent = b.classList.contains('toca') ? 'Parar' : 'Ouvir'; }).observe(b, { attributes: true, attributeFilter: ['class'] });
   });
@@ -1751,7 +1751,7 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
     g.fim = false; g.i = i; g.pend = { t: t, tocar: tocar };
     marca(g.lista[i]);
     if (g.carr === i && g.au.readyState >= 1) aplica(g);
-    else { g.carr = i; g.au.src = A[g.lista[i].getAttribute('data-clip')]; g.au.load(); }
+    else { g.carr = i; g.au.src = g.srcs[i]; g.au.load(); }
     estado(g);
   }
   function aplica(g) {
@@ -1791,12 +1791,13 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
   function grupo(id) {
     if (G[id]) return G[id];
     var lista = $$('p[data-clip]', document.getElementById(id)).filter(function (p) { return A[p.getAttribute('data-clip')]; });
-    var g = G[id] = { id: id, lista: lista, dur: lista.map(function () { return 0; }), i: 0, carr: null, au: new Audio(), timer: null, fim: false, iniciado: false, pend: null, ctl: [] };
+    var srcs = lista.map(function (p) { return A[p.getAttribute('data-clip')]; });
+    var g = G[id] = { id: id, lista: lista, srcs: srcs, dur: lista.map(function () { return 0; }), i: 0, carr: null, au: new Audio(), timer: null, fim: false, iniciado: false, pend: null, ctl: [] };
     g.au.__grp = true; g.au.preload = 'auto';
     lista.forEach(function (p, j) {
       var x = new Audio(); x.preload = 'metadata';
       x.addEventListener('loadedmetadata', function () { g.dur[j] = x.duration; desenha(g); });
-      x.src = A[p.getAttribute('data-clip')];
+      x.src = g.srcs[j];
     });
     g.au.addEventListener('loadedmetadata', function () { if (isFinite(g.au.duration)) g.dur[g.carr] = g.au.duration; aplica(g); });
     g.au.addEventListener('timeupdate', function () { desenha(g); });
