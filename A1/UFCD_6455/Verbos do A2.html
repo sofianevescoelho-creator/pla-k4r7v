@@ -512,9 +512,22 @@
   .nw{white-space:nowrap;}
   @media (max-width:480px){ .tabs.tres .tab-btn{flex:1 1 28%;padding:10px 4px;} }
 </style>
+<style id="volt-css">
+/* Botões para recuar (Regras_PLA_3, secção 11; 11 dez. 2026) */
+.volt-idx{display:inline-flex;align-items:center;min-height:44px;font-family:inherit;color:var(--accent-dark);text-decoration:none;-webkit-tap-highlight-color:transparent;}
+.volt-topo{font-size:.95rem;padding:0 2px;margin:-8px 0 4px;}
+.volt-topo:hover,.volt-topo:focus-visible{text-decoration:underline;}
+.volt-inicio{text-align:center;margin:40px 0 0;}
+.volt-inicio button{font-family:inherit;font-size:.95rem;min-height:44px;padding:9px 18px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent-dark);cursor:pointer;}
+.volt-fim{max-width:900px;margin:28px auto 0;text-align:center;}
+.volt-grande{justify-content:center;font-size:1.05rem;font-weight:700;min-height:48px;padding:10px 24px;border-radius:8px;background:var(--accent);color:#fff;}
+.volt-grande:hover,.volt-grande:focus-visible{opacity:.92;}
+</style>
 </head>
 <body class="notranslate">
 <div class="wrap">
+<a class="volt-idx volt-topo" href="index.html">← Voltar ao índice</a>
+
 <header>
   <h1>Formas verbais irregulares ou com particularidades</h1>
   <p><span class="ha">Níveis A1 e A2</span><span class="hs"> · </span><span class="hb">Formadora: Sofia Coelho</span></p>
@@ -584,6 +597,35 @@
   });
 })();
 </script>
+<div class="volt-fim"><a class="volt-idx volt-grande" href="index.html">← Voltar ao índice</a></div>
 <footer class="rodape-direitos" style="margin:32px auto 0;padding:0 16px 20px;text-align:center;font-size:13.5px;line-height:1.4;font-family:inherit;color:#6b6b6b;background:none;border:0">© 2026 Sofia Ribeiro Coelho. Todos os direitos reservados.</footer>
+<script id="volt-js">
+(function () {
+  'use strict';
+  function subir() {
+    var nav = document.querySelector('nav.tabs');
+    var y = nav ? nav.getBoundingClientRect().top + window.pageYOffset - 12 : 0;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    var ativa = document.querySelector('nav.tabs .tab-btn[aria-selected="true"]');
+    if (ativa) { try { ativa.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function montar() {
+    var paineis = document.querySelectorAll('[role="tabpanel"]');
+    for (var i = 0; i < paineis.length; i++) {
+      if (paineis[i].querySelector(':scope > .volt-inicio')) continue;
+      var d = document.createElement('div');
+      d.className = 'volt-inicio';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = '↑ Voltar ao início';
+      b.addEventListener('click', subir);
+      d.appendChild(b);
+      paineis[i].appendChild(d);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar);
+  else montar();
+})();
+</script>
 </body>
 </html>
