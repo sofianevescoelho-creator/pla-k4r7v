@@ -698,7 +698,7 @@
     el.textContent = msg; el.style.display = 'block';
     clearTimeout(avisoT); avisoT = setTimeout(function () { el.style.display = 'none'; }, 5000);
   }
-  function rotulo(b) { var l = b.querySelector('.lbl'); if (l) l.textContent = b.classList.contains('toca') ? 'Parar' : 'Ouvir'; }
+  function rotulo(b) { var l = b.querySelector('.lbl'); if (l) l.textContent = 'Ouvir'; }
   function liga(b) { b.classList.add('toca'); rotulo(b); }
   function desliga(b) { b.classList.remove('toca'); rotulo(b); }
   function pararClips() {
