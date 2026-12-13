@@ -68,7 +68,7 @@ footer{margin:28px 0 0;text-align:center;font-size:1rem;color:var(--muted);}
 .praticar{margin:32px 0 0;padding-top:24px;border-top:1px solid var(--border);}
 .pp-t{margin:0 0 6px;font-size:1.1rem;color:var(--accent-dark);}
 .praticar p{margin:0;}
-.praticar a{color:var(--accent-dark);font-weight:700;}
+.praticar a{color:var(--accent-dark);font-weight:700;display:inline-flex;align-items:center;min-height:44px;}
 .pt-ex b{font-weight:700;}
 </style>
 </head>
@@ -195,7 +195,7 @@ footer{margin:28px 0 0;text-align:center;font-size:1rem;color:var(--muted);}
 </div></div>
 <div class="gp"><p class="ct-p"><b>por</b></p><div class="pt">
 <div class="pt-linha"><span class="pt-uso"><i>apaixonar-se por</i></span><span class="pt-ex">Estou a apaixonar-me <b>pelo</b> meu vizinho.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>esperar por</i></span><span class="pt-ex">Espero <b>pela</b> minha vez (para ser atendido).</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>esperar por</i></span><span class="pt-ex">Espero <b>pela</b> minha vez.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>estar grato por</i></span><span class="pt-ex">Estou grato <b>pela</b> tua ajuda.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>interessar-se por</i></span><span class="pt-ex">Interesso-me <b>pela</b> língua portuguesa.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>ir por</i></span><span class="pt-ex">Vou <b>pelas</b> escadas.</span></div>
@@ -353,9 +353,9 @@ function esc(t){return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 var pq=document.getElementById('pq');
 pq.addEventListener('input',function(){
  var q0=lw(pq.value),ac=sa(q0)!==q0,q=ac?q0:sa(q0),tot=0,cont={};
- var re=q?new RegExp('(^|[^a-z0-9À-ɏ])'+esc(q)):null;
+ var fim=q.length<=3?'(?=$|[^a-z0-9À-ɏ])':'';var re=q?new RegExp('(^|[^a-z0-9À-ɏ])'+esc(q)+fim):null;
  document.querySelectorAll('.tab-panel').forEach(function(p){var n=0;
-  p.querySelectorAll('.pt-linha,.v').forEach(function(l){var tx=lw(l.textContent);if(!ac)tx=sa(tx);var ok=!q||re.test(tx);l.hidden=!ok;if(ok)n++;});
+  p.querySelectorAll('.pt-linha,.v').forEach(function(l){var tx=lw([].map.call(l.children,function(c){return c.textContent;}).join(' '));if(!ac)tx=sa(tx);var ok=!q||re.test(tx);l.hidden=!ok;if(ok)n++;});
   p.querySelectorAll('.gp').forEach(function(g){g.hidden=!g.querySelector('.pt-linha:not([hidden])');});
   p.querySelectorAll('.grupo').forEach(function(g){g.hidden=!g.querySelector('.gp:not([hidden])');});
   var s=p.querySelector('.sem');if(s)s.hidden=n>0;cont[p.id.replace('painel-','')]=n;tot+=n;});
