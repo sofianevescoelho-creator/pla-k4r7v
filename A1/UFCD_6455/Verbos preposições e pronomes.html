@@ -42,7 +42,7 @@ header p{margin:0;opacity:.92;line-height:1.4;}header .hs{display:none;}header .
 .pt-linha:last-child{border-bottom:0;}
 .pt-uso{color:var(--muted);line-height:1.3;}
 .pt-ex{font-size:1.08rem;line-height:1.45;}
-.leg{margin:0 0 20px;line-height:1.45;}
+.leg{margin:0 0 24px;line-height:1.45;}
 .leg p{margin:0;}.leg p + p{margin-top:8px;}
 .cd{color:var(--cd);font-weight:700;}.ci{color:var(--ci);font-weight:700;}
 .v{padding:10px 0 12px;border-bottom:1px solid #e3e6ea;}
@@ -50,10 +50,9 @@ header p{margin:0;opacity:.92;line-height:1.4;}header .hs{display:none;}header .
 .v-n{margin:0 0 2px;color:var(--muted);}
 .f{margin:0;font-size:1.08rem;line-height:1.45;}
 .f.p{padding-left:1.4em;text-indent:-1.4em;}
-.f.f2{margin-top:8px;}
+.f.f2{margin-top:10px;}
 .seta{display:inline-block;width:1.4em;text-indent:0;color:var(--muted);}
 .sem{color:var(--muted);font-style:italic;}
-.fonte{margin:24px 0 0;font-size:1rem;color:var(--muted);}
 footer{margin:28px 0 0;text-align:center;font-size:1rem;color:var(--muted);}
 @media (min-width:600px){
  body{padding:24px 16px 64px;}
@@ -61,15 +60,42 @@ footer{margin:28px 0 0;text-align:center;font-size:1rem;color:var(--muted);}
  .tab-btn{flex:0 0 auto;padding:10px 18px;}
  .pt-linha{grid-template-columns:13.5rem minmax(0,1fr);column-gap:14px;align-items:baseline;}
  .v{display:grid;grid-template-columns:9rem minmax(0,1fr);column-gap:14px;}
- .v .v-n{grid-row:1 / span 6;margin:0;}
+ .v .v-n{grid-row:1 / span 8;margin:0;}
 }
 
 .nw{white-space:nowrap;}
 .praticar{margin:32px 0 0;padding-top:24px;border-top:1px solid var(--border);}
 .pp-t{margin:0 0 6px;font-size:1.1rem;color:var(--accent-dark);}
 .praticar p{margin:0;}
-.praticar a{color:var(--accent-dark);font-weight:700;display:inline-flex;align-items:center;min-height:44px;}
+.praticar p{line-height:1.6;}
+.praticar a{color:var(--accent-dark);font-weight:700;display:inline-block;padding:11px 0;}
 .pt-ex b{font-weight:700;}
+
+/* Vocabulário (botão fechado no topo de cada aba; caixa do A2: fundo claro, sem borda) */
+.voc{margin:0 0 24px;}
+.voc-btn{font-family:inherit;font-size:1rem;min-height:44px;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--paper);color:var(--accent-dark);cursor:pointer;}
+.voc-btn::after{content:" ▾";}
+.voc-btn[aria-expanded="true"]{background:var(--accent);color:#fff;}
+.voc-btn[aria-expanded="true"]::after{content:" ▴";}
+.glossario.gl-ex{margin:10px 0 0;padding:10px 12px 12px;border:0;border-radius:10px;background:var(--bank-bg);}
+.glossario[hidden]{display:none;}
+.glossario .gl-topo{display:flex;justify-content:flex-end;margin:0 0 4px;}
+.ver-ingles{font-family:inherit;font-size:1rem;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--paper);color:var(--accent-dark);cursor:pointer;}
+.ver-ingles[aria-expanded="true"]{background:var(--accent);color:#fff;}
+.gl-nota{margin:0 0 8px;font-size:.95rem;line-height:1.45;color:var(--muted);}
+.gl-nota a{color:var(--accent-dark);font-size:1rem;padding:12px 4px;}
+.gl-lista{line-height:1.9;font-size:1.05rem;}
+.glossario:not(.aberto) .gl-w{white-space:nowrap;}
+.glossario:not(.aberto) .gl + .gl::before{content:"\00a0· ";color:var(--muted);}
+.glossario.aberto .gl{display:block;padding:5px 0;border-bottom:1px solid #d3dee6;line-height:1.45;}
+.glossario.aberto .gl:last-child{border-bottom:0;}
+.gl-en{color:var(--muted);}
+.glossario.aberto .gl-en::before{content:" — ";white-space:pre;}
+.gl-en[hidden]{display:none;}
+
+[hidden]{display:none !important;}
+.f-rot{margin:10px 0 0;font-size:1rem;line-height:1.3;color:var(--muted);font-style:italic;}
+.f-rot + .f.f2{margin-top:0;}
 </style>
 </head>
 <body class="notranslate">
@@ -79,17 +105,18 @@ footer{margin:28px 0 0;text-align:center;font-size:1rem;color:var(--muted);}
 <div class="pesq" id="topo-abas"><label class="so-leitor" for="pq">Pesquisar</label><input id="pq" type="search" autocomplete="off" placeholder="Pesquisar verbo ou palavra na frase..."></div>
 <nav class="tabs" role="tablist" aria-label="Abas"><button class="tab-btn active" role="tab" aria-selected="true" data-painel="prep" type="button">Verbo + preposição<span class="n"></span></button><button class="tab-btn" role="tab" aria-selected="false" data-painel="cdci" type="button">Verbo + CI/CD<span class="n"></span></button></nav>
 <div class="tab-panel ativo" id="painel-prep" role="tabpanel">
+<div class="voc"><button type="button" class="voc-btn" aria-expanded="false" aria-controls="voc-prep">Vocabulário</button><div class="glossario gl-ex" id="voc-prep" hidden><div class="gl-topo"><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>abraçar-se</b><span class="gl-en" hidden><i lang="en">to hug, to cling to</i> — A menina abraçou-se ao pai. = <i lang="en">The little girl hugged her dad.</i></span></span></span><span class="gl"><span class="gl-w"><b>a beira-rio</b><span class="gl-en" hidden><i lang="en">riverside</i></span></span></span><span class="gl"><span class="gl-w"><b>brindar</b><span class="gl-en" hidden><i lang="en">to drink a toast</i></span></span></span><span class="gl"><span class="gl-w"><b>o cesto</b><span class="gl-en" hidden><i lang="en">basket</i></span></span></span><span class="gl"><span class="gl-w"><b>encaminhar</b><span class="gl-en" hidden><i lang="en">to refer (to a specialist)</i></span></span></span><span class="gl"><span class="gl-w"><b>o espumante</b><span class="gl-en" hidden><i lang="en">sparkling wine</i></span></span></span><span class="gl"><span class="gl-w"><b>o exame de código</b><span class="gl-en" hidden><i lang="en">driving theory test</i></span></span></span><span class="gl"><span class="gl-w"><b>gritar</b><span class="gl-en" hidden><i lang="en">to shout</i> — A mãe grita com o filho. = <i lang="en">The mother shouts at her son.</i></span></span></span><span class="gl"><span class="gl-w"><b>o ladrão</b><span class="gl-en" hidden><i lang="en">thief</i></span></span></span><span class="gl"><span class="gl-w"><b>o quintal</b><span class="gl-en" hidden><i lang="en">back garden</i></span></span></span><span class="gl"><span class="gl-w"><b>simpatizar com</b><span class="gl-en" hidden><i lang="en">to like (someone)</i> — Simpatizo com o João. = <i lang="en">I like João.</i> (em inglês, <i lang="en">to sympathise</i> significa outra coisa)</span></span></span></div></div></div>
 <section class="grupo"><h2 class="tit-bloco">Verbo + preposição + infinitivo</h2>
 <div class="gp"><p class="ct-p"><b>a</b></p><div class="pt">
-<div class="pt-linha"><span class="pt-uso"><i>andar a</i></span><span class="pt-ex">Ando <b>a</b> aprender português.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>andar a</i></span><span class="pt-ex">O meu sobrinho anda <b>a</b> procurar um quarto perto do trabalho.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>começar a</i></span><span class="pt-ex">Começo <b>a</b> trabalhar às nove.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>estar a</i></span><span class="pt-ex">Estou <b>a</b> escrever à Francisca.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>obrigar a</i></span><span class="pt-ex">O regulamento obriga-nos <b>a</b> usar farda.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>obrigar a</i></span><span class="pt-ex">A chuva obrigou-nos <b>a</b> ficar em casa.</span></div>
 </div></div>
 <div class="gp"><p class="ct-p"><b>de</b></p><div class="pt">
-<div class="pt-linha"><span class="pt-uso"><i>acabar de</i></span><span class="pt-ex">Acabo <b>de</b> estudar às dez.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>acabar de</i></span><span class="pt-ex">Ainda não acabaste <b>de</b> comer?</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>deixar de</i></span><span class="pt-ex">Deixo <b>de</b> trabalhar neste restaurante no fim do mês.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>esquecer-se de</i></span><span class="pt-ex">Esqueço-me <b>de</b> beber água frequentemente.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>esquecer-se de</i></span><span class="pt-ex">Esqueci-me <b>de</b> trazer o passe.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>gostar de</i></span><span class="pt-ex">Gosto <b>de</b> fazer ginástica.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>lembrar-se de</i></span><span class="pt-ex">Lembras-te <b>de</b> ir ao banco antes das 15h00?</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>parar de</i></span><span class="pt-ex">Paro <b>de</b> trabalhar às seis.</span></div>
@@ -99,244 +126,244 @@ footer{margin:28px 0 0;text-align:center;font-size:1rem;color:var(--muted);}
 </section>
 <section class="grupo"><h2 class="tit-bloco">Verbo + preposição</h2>
 <div class="gp"><p class="ct-p"><b>a</b></p><div class="pt">
-<div class="pt-linha"><span class="pt-uso"><i>abraçar-se a</i></span><span class="pt-ex">A Rita abraça-se <b>ao</b> Pedro.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>arrendar a</i></span><span class="pt-ex">O proprietário arrenda a casa <b>ao</b> inquilino.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>assistir a</i></span><span class="pt-ex">Vou assistir <b>ao</b> jogo com o Benfica.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>bater a</i></span><span class="pt-ex">Estou <b>a</b> bater <b>à</b> porta, mas ninguém atende.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>abraçar-se a</i></span><span class="pt-ex">A menina abraçou-se <b>ao</b> pai.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>arrendar a</i></span><span class="pt-ex">No verão, a minha sogra arrenda a casa da praia <b>a</b> turistas.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>assistir a</i></span><span class="pt-ex">Vou assistir <b>a</b> um concerto de fado em Alfama.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>bater a</i></span><span class="pt-ex">Bata <b>à</b> porta antes de entrar.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>candidatar-se a</i></span><span class="pt-ex">Candidato-me <b>à</b> vaga de eletricista.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>chegar a</i></span><span class="pt-ex">Chego <b>a</b> Lisboa no sábado.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>corresponder a</i></span><span class="pt-ex">O trabalho corresponde <b>às</b> minhas expectativas.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>dizer a</i></span><span class="pt-ex">Digo <b>aos</b> meus pais que não posso ir.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>chegar a</i></span><span class="pt-ex">Ontem cheguei atrasado <b>ao</b> trabalho.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>dizer a</i></span><span class="pt-ex">Diz obrigado <b>à</b> senhora!</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>emprestar a</i></span><span class="pt-ex">Empresto dinheiro <b>ao</b> meu irmão.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>entregar a</i></span><span class="pt-ex">Ele entrega comida <b>aos</b> clientes.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>enviar a</i></span><span class="pt-ex">Envias um <i>e-mail</i> <b>ao</b> António?</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>escrever a</i></span><span class="pt-ex">Escreves <b>à</b> Filipa?</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>ficar (bem/mal) a</i></span><span class="pt-ex">O vestido fica bem <b>à</b> minha irmã.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>ficar (bem/mal) a</i></span><span class="pt-ex">Este casaco fica bem <b>ao</b> meu pai.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>ir a</i></span><span class="pt-ex">Vou <b>ao</b> supermercado.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>ligar a</i></span><span class="pt-ex">Vou ligar <b>à</b> Ana esta noite.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>oferecer a</i></span><span class="pt-ex">Ofereço um livro <b>ao</b> meu pai.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>preferir a</i></span><span class="pt-ex">Prefiro café <b>a</b> chá.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>ligar a</i></span><span class="pt-ex">Liguei <b>à</b> minha mãe no dia de anos dela.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>oferecer a</i></span><span class="pt-ex">O que é que vais oferecer <b>ao</b> teu namorado no Natal?</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>preferir a</i></span><span class="pt-ex">A minha filha prefere a praia <b>à</b> piscina.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>regressar a</i></span><span class="pt-ex">Regresso <b>a</b> casa às sete.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>responder a</i></span><span class="pt-ex">Respondo <b>à</b> Joana.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>responder a</i></span><span class="pt-ex">Já respondi <b>ao</b> <i>e-mail</i> do centro de emprego.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>servir a</i></span><span class="pt-ex">O casaco serve <b>ao</b> Pedro.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>telefonar a</i></span><span class="pt-ex">Telefonas <b>aos</b> teus pais?</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>vir a</i></span><span class="pt-ex">Ele vem <b>a</b> Lisboa no próximo mês.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>voltar a</i></span><span class="pt-ex">Ele volta <b>a</b> Lisboa na próxima semana.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>vir a</i></span><span class="pt-ex">O técnico da Internet vem cá <b>a</b> casa amanhã.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>voltar a</i></span><span class="pt-ex">Volto <b>ao</b> trabalho na segunda-feira.</span></div>
 </div></div>
 <div class="gp"><p class="ct-p"><b>com</b></p><div class="pt">
-<div class="pt-linha"><span class="pt-uso"><i>brindar com</i></span><span class="pt-ex">Só se pode brindar <b>com</b> vinho.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>casar-se com</i></span><span class="pt-ex">A Ana casou-se <b>com</b> o Zé em 2025.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>brindar com</i></span><span class="pt-ex">Na passagem de ano, brindamos <b>com</b> espumante.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>casar-se com</i></span><span class="pt-ex">A minha prima vai casar-se <b>com</b> um português.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>concordar com</i></span><span class="pt-ex">Concordo <b>com</b> o diretor.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>conversar com</i></span><span class="pt-ex">Converso muito <b>com</b> os meus colegas.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>discutir com</i></span><span class="pt-ex">Discuto muito <b>com</b> a minha mãe.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>encontrar-se com</i></span><span class="pt-ex">Encontro-me <b>com</b> o meu colega às quatro.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>estar com</i></span><span class="pt-ex">Estou <b>com</b> frio.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>falar com</i></span><span class="pt-ex">Falo <b>com</b> o Paulo.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>encontrar-se com</i></span><span class="pt-ex">Vou encontrar-me <b>com</b> uns amigos no Rossio.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>estar com</i></span><span class="pt-ex">Estás <b>com</b> fome?</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>falar com</i></span><span class="pt-ex">Queria falar <b>com</b> a gerente, por favor.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>gritar com</i></span><span class="pt-ex">A mãe grita <b>com</b> o filho.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>ir com</i></span><span class="pt-ex">Vou à Baixa <b>com</b> os meus amigos.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>misturar com</i></span><span class="pt-ex">Mistura o leite <b>com</b> os ovos.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>namorar com</i></span><span class="pt-ex">A Rita namora <b>com</b> o Rui.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>pagar com</i></span><span class="pt-ex">Pago <b>com</b> cartão de crédito.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>preocupar-se com</i></span><span class="pt-ex">Preocupo-me <b>com</b> os meus filhos.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>misturar com</i></span><span class="pt-ex">Não misture medicamentos <b>com</b> álcool.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>namorar com</i></span><span class="pt-ex">Há quanto tempo namoras <b>com</b> o Hugo?</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>pagar com</i></span><span class="pt-ex">Posso pagar <b>com</b> multibanco?</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>preocupar-se com</i></span><span class="pt-ex">Não te preocupes <b>com</b> isso!</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>simpatizar com</i></span><span class="pt-ex">Simpatizo <b>com</b> o João.</span></div>
 </div></div>
 <div class="gp"><p class="ct-p"><b>de</b></p><div class="pt">
-<div class="pt-linha"><span class="pt-uso"><i>achar de</i></span><span class="pt-ex">O que é que achas <b>de</b> Portugal?</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>andar de</i></span><span class="pt-ex">Ando <b>de</b> carro todos os dias.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>cair de</i></span><span class="pt-ex">Caí <b>das</b> escadas.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>achar de</i></span><span class="pt-ex">O que é que achaste <b>do</b> novo horário?</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>andar de</i></span><span class="pt-ex">O meu filho já sabe andar <b>de</b> bicicleta.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>cair de</i></span><span class="pt-ex">O telemóvel caiu-me <b>da</b> mão.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>cuidar de</i></span><span class="pt-ex">Cuido <b>dos</b> meus pais.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>depender de</i></span><span class="pt-ex">O preço depende <b>do</b> tamanho.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>despedir-se de</i></span><span class="pt-ex">Não me despedi <b>de</b> ti ontem.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>depender de</i></span><span class="pt-ex">— Vamos à praia no domingo?<br>— Depende <b>do</b> tempo.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>despedir-se de</i></span><span class="pt-ex">Despedi-me <b>da</b> minha família no aeroporto.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>discordar de</i></span><span class="pt-ex">Discordo <b>da</b> opinião do meu colega.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>divorciar-se de</i></span><span class="pt-ex">A Ana divorcia-se <b>do</b> Pedro.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>esquecer-se de</i></span><span class="pt-ex">Esqueço-me <b>de</b> praticar português.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>estar de</i></span><span class="pt-ex">Estou <b>de</b> calções.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>divorciar-se de</i></span><span class="pt-ex">Divorciei-me <b>do</b> meu marido há dois anos.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>esquecer-se de</i></span><span class="pt-ex">Esqueci-me <b>do</b> guarda-chuva no autocarro.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>estar de</i></span><span class="pt-ex">Hoje estou <b>de</b> folga.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>falar de</i></span><span class="pt-ex">Ele fala <b>das</b> férias no Algarve.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>fugir de</i></span><span class="pt-ex">O Jorge fugiu <b>de</b> casa.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>fugir de</i></span><span class="pt-ex">O ladrão fugiu <b>da</b> polícia.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>gostar de</i></span><span class="pt-ex">Gosto <b>de</b> comida italiana.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>importar-se de</i></span><span class="pt-ex">Importa-se <b>de</b> falar mais baixo?</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>importar-se de</i></span><span class="pt-ex">Importa-se <b>de</b> repetir, por favor?</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>lembrar-se de</i></span><span class="pt-ex">Lembras-te <b>dos</b> verbos irregulares?</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>mudar de</i></span><span class="pt-ex">Mudo <b>de</b> casa em março.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>precisar de</i></span><span class="pt-ex">Preciso <b>de</b> descansar.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>sair de</i></span><span class="pt-ex">Saio <b>de</b> casa às oito.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>precisar de</i></span><span class="pt-ex">Preciso <b>de</b> um atestado médico.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>sair de</i></span><span class="pt-ex">A que horas sais <b>do</b> trabalho?</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>separar-se de</i></span><span class="pt-ex">A Ana separa-se <b>do</b> Pedro.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>ser de</i></span><span class="pt-ex">Sou <b>de</b> Lisboa.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>vir de</i></span><span class="pt-ex">O Tiago vem <b>do</b> Nepal.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>ser de</i></span><span class="pt-ex">O Rashed é <b>do</b> Bangladeche.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>vir de</i></span><span class="pt-ex">Venho agora <b>do</b> médico.</span></div>
 </div></div>
 <div class="gp"><p class="ct-p"><b>em</b></p><div class="pt">
-<div class="pt-linha"><span class="pt-uso"><i>andar em</i></span><span class="pt-ex">Ando <b>no</b> autocarro 3650 todos os dias.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>cair em</i></span><span class="pt-ex">O prato cai <b>no</b> chão.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>carregar em</i></span><span class="pt-ex">Carrega <b>na</b> tecla «Enter».</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>chumbar em</i></span><span class="pt-ex">Chumbei <b>no</b> exame.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>andar em</i></span><span class="pt-ex">Já andaste <b>no</b> elétrico 28?</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>cair em</i></span><span class="pt-ex">A bola caiu <b>no</b> quintal do vizinho.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>carregar em</i></span><span class="pt-ex">No multibanco, carregue <b>na</b> tecla verde.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>chumbar em</i></span><span class="pt-ex">O meu cunhado chumbou <b>no</b> exame de código.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>entrar em</i></span><span class="pt-ex">Podemos entrar <b>na</b> sala?</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>especializar-se em</i></span><span class="pt-ex">Especializei-me <b>em</b> traduções técnicas.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>estar em</i></span><span class="pt-ex">Estou <b>em</b> Portugal.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>exagerar em</i></span><span class="pt-ex">Não exageres <b>no</b> sal!</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>estar em</i></span><span class="pt-ex">Estou <b>na</b> estação de Santa Apolónia.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>exagerar em</i></span><span class="pt-ex">No Natal exagero sempre <b>nos</b> doces.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>inscrever-se em</i></span><span class="pt-ex">Inscrevo-me <b>num</b> curso de português.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>integrar-se em</i></span><span class="pt-ex">É importante integrar-se bem <b>na</b> sociedade portuguesa.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>morar/viver/residir em</i></span><span class="pt-ex">Moro/vivo/resido <b>em</b> Portugal.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>pegar em</i></span><span class="pt-ex">Pega <b>na</b> tua mochila.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>pensar em</i></span><span class="pt-ex">Penso muito <b>em</b> ti.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>integrar-se em</i></span><span class="pt-ex">Os meus filhos integraram-se bem <b>na</b> escola.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>morar/viver/residir em</i></span><span class="pt-ex">Os meus pais moram/vivem/residem <b>no</b> Porto.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>pegar em</i></span><span class="pt-ex">Pegue <b>num</b> cesto à entrada.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>pensar em</i></span><span class="pt-ex">O Sr. Nuno está a pensar <b>em</b> abrir outro restaurante.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>ser/ficar em</i></span><span class="pt-ex">Alcântara é/fica <b>em</b> Lisboa.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>virar em</i></span><span class="pt-ex">Vire <b>na</b> primeira rua à direita.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>virar em</i></span><span class="pt-ex">Vire <b>na</b> rua da farmácia.</span></div>
 </div></div>
 <div class="gp"><p class="ct-p"><b>para</b></p><div class="pt">
-<div class="pt-linha"><span class="pt-uso"><i>encaminhar para</i></span><span class="pt-ex">O CNAIM encaminha os migrantes <b>para</b> os serviços certos.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>ir para</i></span><span class="pt-ex">Vou trabalhar <b>para</b> a China.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>ligar para</i></span><span class="pt-ex">Vou ligar <b>para</b> a escola do meu filho.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>mudar(-se) para</i></span><span class="pt-ex">Mudo-me <b>para</b> uma nova casa em abril.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>olhar para</i></span><span class="pt-ex">O Rui olha <b>para</b> a Ana apaixonadamente.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>partir para</i></span><span class="pt-ex">A Inês partiu <b>para</b> os EUA em 2025.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>telefonar para</i></span><span class="pt-ex">Vou telefonar <b>para</b> a escola do meu filho.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>trabalhar para</i></span><span class="pt-ex">Trabalho <b>para</b> o pai da Ana.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>encaminhar para</i></span><span class="pt-ex">O médico de família encaminhou-me <b>para</b> um especialista.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>ir para</i></span><span class="pt-ex">Depois do curso, vou <b>para</b> casa.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>ligar para</i></span><span class="pt-ex">Liga <b>para</b> o 112!</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>mudar(-se) para</i></span><span class="pt-ex">Os meus vizinhos mudaram-se <b>para</b> o Algarve.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>olhar para</i></span><span class="pt-ex">Olhe <b>para</b> a câmara, por favor.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>partir para</i></span><span class="pt-ex">Muitos portugueses partiram <b>para</b> França nos anos 60.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>telefonar para</i></span><span class="pt-ex">Telefonei <b>para</b> as Finanças.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>trabalhar para</i></span><span class="pt-ex">Trabalho <b>para</b> uma empresa de transportes.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>transferir para</i></span><span class="pt-ex">Transfiro dinheiro <b>para</b> a tua conta.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>vir para</i></span><span class="pt-ex">Ele vem <b>para</b> Portugal no próximo ano.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>voltar para</i></span><span class="pt-ex">Ele voltou <b>para</b> esta empresa em 2024.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>vir para</i></span><span class="pt-ex">Vim <b>para</b> Portugal em 2019.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>voltar para</i></span><span class="pt-ex">A minha tia voltou <b>para</b> Cabo Verde.</span></div>
 </div></div>
 <div class="gp"><p class="ct-p"><b>por</b></p><div class="pt">
 <div class="pt-linha"><span class="pt-uso"><i>apaixonar-se por</i></span><span class="pt-ex">Estou a apaixonar-me <b>pelo</b> meu vizinho.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>esperar por</i></span><span class="pt-ex">Espero <b>pela</b> minha vez.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>estar grato por</i></span><span class="pt-ex">Estou grato <b>pela</b> tua ajuda.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>interessar-se por</i></span><span class="pt-ex">Interesso-me <b>pela</b> língua portuguesa.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>ir por</i></span><span class="pt-ex">Vou <b>pelas</b> escadas.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>passar por</i></span><span class="pt-ex">O autocarro passa <b>pelo</b> Hospital Santa Maria?</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>passear por</i></span><span class="pt-ex">Gosto de passear <b>por</b> Lisboa.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>seguir por</i></span><span class="pt-ex">Siga <b>por</b> esta rua e vire à direita.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>passar por</i></span><span class="pt-ex">Amanhã passo <b>pelos</b> correios.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>passear por</i></span><span class="pt-ex">Ao domingo, passeamos <b>pelo</b> Jardim da Estrela.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>seguir por</i></span><span class="pt-ex">Seguimos <b>pela</b> beira-rio até Belém.</span></div>
 </div></div>
 <div class="gp"><p class="ct-p"><b>sobre</b></p><div class="pt">
-<div class="pt-linha"><span class="pt-uso"><i>aconselhar sobre</i></span><span class="pt-ex">Os técnicos aconselham os migrantes <b>sobre</b> os seus direitos.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>discutir sobre</i></span><span class="pt-ex">Discuti com a Ana <b>sobre</b> o filme.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>aconselhar sobre</i></span><span class="pt-ex">Uma advogada aconselhou-me <b>sobre</b> o contrato de trabalho.</span></div>
+<div class="pt-linha"><span class="pt-uso"><i>discutir sobre</i></span><span class="pt-ex">Discutimos muito <b>sobre</b> futebol.</span></div>
 <div class="pt-linha"><span class="pt-uso"><i>falar sobre</i></span><span class="pt-ex">Ela fala muito <b>sobre</b> política.</span></div>
-<div class="pt-linha"><span class="pt-uso"><i>pensar sobre</i></span><span class="pt-ex">Já pensei <b>sobre</b> isso.</span></div>
 </div></div>
 </section>
 <p class="sem" hidden>Nenhum verbo encontrado.</p>
 <div class="volt-inicio"><button type="button" class="b-ini">↑ Voltar ao início</button></div>
 </div>
 <div class="tab-panel" id="painel-cdci" role="tabpanel">
+<div class="voc"><button type="button" class="voc-btn" aria-expanded="false" aria-controls="voc-cd">Vocabulário</button><div class="glossario gl-ex" id="voc-cd" hidden><div class="gl-topo"><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>antigo</b><span class="gl-en" hidden><i lang="en">former</i> — um antigo colega = <i lang="en">a former colleague</i></span></span></span><span class="gl"><span class="gl-w"><b>o armazém</b><span class="gl-en" hidden><i lang="en">warehouse, stockroom</i></span></span></span><span class="gl"><span class="gl-w"><b>atender</b><span class="gl-en" hidden><i lang="en">to serve</i> — A rececionista atende as pessoas pela ordem das senhas. = <i lang="en">The receptionist serves people in ticket order.</i> (em inglês, <i lang="en">to attend</i> significa outra coisa)</span></span></span><span class="gl"><span class="gl-w"><b>a caução</b><span class="gl-en" hidden><i lang="en">deposit (when you rent a home)</i></span></span></span><span class="gl"><span class="gl-w"><b>contornar</b><span class="gl-en" hidden><i lang="en">to go round</i> — Contornei as obras. = <i lang="en">I went round the roadworks.</i></span></span></span><span class="gl"><span class="gl-w"><b>cumprimentar</b><span class="gl-en" hidden><i lang="en">to greet, to say hello to</i> (em inglês, <i lang="en">to compliment</i> significa outra coisa)</span></span></span><span class="gl"><span class="gl-w"><b>os estores</b><span class="gl-en" hidden><i lang="en">roller shutters</i></span></span></span><span class="gl"><span class="gl-w"><b>as gorjetas</b><span class="gl-en" hidden><i lang="en">tips</i></span></span></span><span class="gl"><span class="gl-w"><b>a horta</b><span class="gl-en" hidden><i lang="en">vegetable garden</i></span></span></span><span class="gl"><span class="gl-w"><b>a marmita</b><span class="gl-en" hidden><i lang="en">packed lunch (in a lunch box)</i></span></span></span><span class="gl"><span class="gl-w"><b>o passeio</b><span class="gl-en" hidden><i lang="en">pavement</i> — Estacionei a mota no passeio. = <i lang="en">I parked the motorbike on the pavement.</i></span></span></span><span class="gl"><span class="gl-w"><b>à saída de</b><span class="gl-en" hidden><i lang="en">when (someone) leaves</i> — Espero a minha mulher à saída do trabalho. = <i lang="en">I wait for my wife when she leaves work.</i></span></span></span><span class="gl"><span class="gl-w"><b>o subsídio de Natal</b><span class="gl-en" hidden><i lang="en">Christmas bonus (an extra month’s pay)</i></span></span></span></div></div></div>
 <div class="leg"><p><span class="ci">CI</span> (complemento indireto): <span class="nw"><i>me</i>, <i>te</i>, <i>lhe</i>,</span> <span class="nw"><i>nos</i>, <i>vos</i>, <i>lhes</i></span></p><p><span class="cd">CD</span> (complemento direto): <span class="nw"><i>me</i>, <i>te</i>, <i>o</i> / <i>a</i>,</span> <span class="nw"><i>nos</i>, <i>vos</i>, <i>os</i> / <i>as</i></span></p></div>
 <div class="vr">
-<div class="v"><p class="v-n"><i>abrir</i></p><p class="f">Abri <span class="cd">a porta</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Abri-<span class="cd">a</span>.</p></div>
-<div class="v"><p class="v-n"><i>acabar</i></p><p class="f">Acabei <span class="cd">o livro</span> ontem.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Acabei-<span class="cd">o</span> ontem.</p></div>
-<div class="v"><p class="v-n"><i>acender</i></p><p class="f">Acendo <span class="cd">as luzes</span> à noite.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Acendo-<span class="cd">as</span> à noite.</p></div>
-<div class="v"><p class="v-n"><i>acontecer</i></p><p class="f">O que é que aconteceu <span class="ci">à Ana</span>?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>O que é que <span class="ci">lhe</span> aconteceu?</p></div>
+<section class="grupo"><h2 class="tit-bloco">Pessoa → <i class="cd">o</i>, <i class="cd">a</i>, <i class="cd">os</i>, <i class="cd">as</i></h2>
 <div class="v"><p class="v-n"><i>acordar</i></p><p class="f">Acordo <span class="cd">os meus filhos</span> e faço o pequeno-almoço.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Acordo-<span class="cd">os</span> e faço o pequeno-almoço.</p></div>
-<div class="v"><p class="v-n"><i>adorar</i></p><p class="f">Adoro <span class="cd">este livro</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Adoro-<span class="cd">o</span>!</p></div>
+<div class="v"><p class="v-n"><i>adorar</i></p><p class="f">Adoro <span class="cd">os meus netos</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Adoro-<span class="cd">os</span>.</p></div>
 <div class="v"><p class="v-n"><i>ajudar</i></p><p class="f">Ajudo <span class="cd">a minha mãe</span> em casa ao fim de semana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ajudo-<span class="cd">a</span> em casa ao fim de semana.</p></div>
-<div class="v"><p class="v-n"><i>alterar</i></p><p class="f">Alterei <span class="cd">a reserva</span> ontem.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Alterei-<span class="cd">a</span> ontem.</p></div>
-<div class="v"><p class="v-n"><i>alugar</i></p><p class="f">Aluguei <span class="cd">a casa</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Aluguei-<span class="cd">a</span> à Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Aluguei-<span class="ci">lhe</span> a casa.</p></div>
-<div class="v"><p class="v-n"><i>amar</i></p><p class="f">Amo <span class="cd">a Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Amo-<span class="cd">a</span>.</p></div>
-<div class="v"><p class="v-n"><i>apagar</i></p><p class="f">Apaga <span class="cd">as luzes</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Apaga-<span class="cd">as</span>!</p></div>
-<div class="v"><p class="v-n"><i>apanhar</i></p><p class="f">Apanhei <span class="cd">o avião</span> em Lisboa.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Apanhei-<span class="cd">o</span> em Lisboa.</p></div>
-<div class="v"><p class="v-n"><i>apetecer</i></p><p class="f">Apetece um gelado <span class="ci">à Ana</span>?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Apetece-<span class="ci">lhe</span> um gelado?</p></div>
-<div class="v"><p class="v-n"><i>apresentar</i></p><p class="f">Apresentei <span class="cd">a Ana</span> <span class="ci">à Sofia</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Apresentei-<span class="cd">a</span> à Sofia.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Apresentei-<span class="ci">lhe</span> a Ana.</p></div>
-<div class="v"><p class="v-n"><i>arrumar</i></p><p class="f">Arrumo <span class="cd">a casa</span> de manhã.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Arrumo-<span class="cd">a</span> de manhã.</p></div>
-<div class="v"><p class="v-n"><i>aspirar</i></p><p class="f">Aspiro <span class="cd">a casa</span> ao sábado.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Aspiro-<span class="cd">a</span> ao sábado.</p></div>
 <div class="v"><p class="v-n"><i>atender</i></p><p class="f">A rececionista atende <span class="cd">as pessoas</span> pela ordem das senhas.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>A rececionista atende-<span class="cd">as</span> pela ordem das senhas.</p></div>
-<div class="v"><p class="v-n"><i>atravessar</i></p><p class="f">Atravesso <span class="cd">a ponte</span> todas as manhãs.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Atravesso-<span class="cd">a</span> todas as manhãs.</p></div>
 <div class="v"><p class="v-n"><i>avisar</i></p><p class="f">Avisei <span class="cd">a minha chefe</span>: amanhã não vou trabalhar.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Avisei-<span class="cd">a</span>: amanhã não vou trabalhar.</p></div>
-<div class="v"><p class="v-n"><i>beber</i></p><p class="f">Bebe <span class="cd">a água</span> toda!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Bebe-<span class="cd">a</span> toda!</p></div>
-<div class="v"><p class="v-n"><i>calçar</i></p><p class="f">Calça <span class="cd">os sapatos</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Calça-<span class="cd">os</span>!</p></div>
-<div class="v"><p class="v-n"><i>cancelar</i></p><p class="f">Cancelei <span class="cd">a reserva</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Cancelei-<span class="cd">a</span>.</p></div>
-<div class="v"><p class="v-n"><i>cantar</i></p><p class="f">Ela canta <span class="cd">as canções</span> bem.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ela canta-<span class="cd">as</span> bem.</p></div>
 <div class="v"><p class="v-n"><i>chamar</i></p><p class="f">A enfermeira chamou <span class="cd">o médico</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>A enfermeira chamou-<span class="cd">o</span>.</p></div>
-<div class="v"><p class="v-n"><i>colocar</i></p><p class="f">Coloca <span class="cd">o prato</span> no forno agora.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Coloca-<span class="cd">o</span> no forno agora.</p></div>
-<div class="v"><p class="v-n"><i>comer</i></p><p class="f">Comi <span class="cd">a sopa</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Comi-<span class="cd">a</span>.</p></div>
-<div class="v"><p class="v-n"><i>comprar</i></p><p class="f">Comprei <span class="cd">o livro</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Comprei-<span class="cd">o</span>.</p><p class="f f2">Comprei <span class="cd">o livro</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Comprei-<span class="cd">o</span> à Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Comprei-<span class="ci">lhe</span> o livro.</p></div>
 <div class="v"><p class="v-n"><i>conhecer</i></p><p class="f">Conheço bem <span class="cd">o teu chefe</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Conheço-<span class="cd">o</span> bem.</p></div>
 <div class="v"><p class="v-n"><i>contactar</i></p><p class="f">Contacte <span class="cd">o seu médico de família</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Contacte-<span class="cd">o</span>.</p></div>
-<div class="v"><p class="v-n"><i>contar</i></p><p class="f">Contei <span class="cd">a minha viagem</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Contei-<span class="cd">a</span> à Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Contei-<span class="ci">lhe</span> a minha viagem.</p></div>
-<div class="v"><p class="v-n"><i>contornar</i></p><p class="f">Contorne <span class="cd">a rotunda</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Contorne-<span class="cd">a</span>.</p></div>
 <div class="v"><p class="v-n"><i>convidar</i></p><p class="f">O meu chefe convidou <span class="cd">os colegas</span> para o jantar de Natal.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>O meu chefe convidou-<span class="cd">os</span> para o jantar de Natal.</p></div>
-<div class="v"><p class="v-n"><i>cozer</i></p><p class="f">Cozi <span class="cd">as batatas</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Cozi-<span class="cd">as</span>.</p></div>
 <div class="v"><p class="v-n"><i>cumprimentar</i></p><p class="f">Cumprimentei <span class="cd">os vizinhos</span> no elevador.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Cumprimentei-<span class="cd">os</span> no elevador.</p></div>
-<div class="v"><p class="v-n"><i>dar</i></p><p class="f">Dei <span class="cd">o livro</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Dei-<span class="cd">o</span> à Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Dei-<span class="ci">lhe</span> o livro.</p></div>
-<div class="v"><p class="v-n"><i>decorar</i></p><p class="f">Decorei <span class="cd">a sala</span> ontem.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Decorei-<span class="cd">a</span> ontem.</p></div>
-<div class="v"><p class="v-n"><i>deixar</i></p><p class="f">Deixei <span class="cd">a Ana</span> ir ao cinema.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Deixei-<span class="cd">a</span> ir ao cinema.</p><p class="f f2">Deixei <span class="cd">a mensagem</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Deixei-<span class="cd">a</span> à Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Deixei-<span class="ci">lhe</span> a mensagem.</p></div>
-<div class="v"><p class="v-n"><i>depositar</i></p><p class="f">Depositei <span class="cd">o dinheiro</span> no banco.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Depositei-<span class="cd">o</span> no banco.</p></div>
-<div class="v"><p class="v-n"><i>descer</i></p><p class="f">Desci <span class="cd">as escadas</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Desci-<span class="cd">as</span>.</p></div>
-<div class="v"><p class="v-n"><i>desligar</i></p><p class="f">Desliguei <span class="cd">o telemóvel</span> no cinema.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Desliguei-<span class="cd">o</span> no cinema.</p></div>
-<div class="v"><p class="v-n"><i>despir</i></p><p class="f">Despe <span class="cd">o casaco</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Despe-<span class="cd">o</span>!</p></div>
-<div class="v"><p class="v-n"><i>detestar</i></p><p class="f">Detesto <span class="cd">este livro</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Detesto-<span class="cd">o</span>.</p></div>
-<div class="v"><p class="v-n"><i>devolver</i></p><p class="f">Devolve <span class="cd">o livro</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Devolve-<span class="cd">o</span> à Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Devolve-<span class="ci">lhe</span> o livro.</p></div>
-<div class="v"><p class="v-n"><i>dizer</i></p><p class="f">Vou dizer <span class="ci">à Ana</span> que estás aqui.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Vou dizer-<span class="ci">lhe</span> que estás aqui.</p></div>
-<div class="v"><p class="v-n"><i>doer</i></p><p class="f">Dói a cabeça <span class="ci">ao Tiago</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Dói-<span class="ci">lhe</span> a cabeça.</p></div>
-<div class="v"><p class="v-n"><i>emprestar</i></p><p class="f">Emprestei <span class="cd">o livro</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Emprestei-<span class="cd">o</span> à Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Emprestei-<span class="ci">lhe</span> o livro.</p></div>
-<div class="v"><p class="v-n"><i>encomendar</i></p><p class="f">Encomendei <span class="cd">o livro</span> <span class="ci">ao Pedro</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Encomendei-<span class="cd">o</span> ao Pedro.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Encomendei-<span class="ci">lhe</span> o livro.</p></div>
+<div class="v"><p class="v-n"><i>detestar</i></p><p class="f">Detesto <span class="cd">aquele apresentador da televisão</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Detesto-<span class="cd">o</span>.</p></div>
 <div class="v"><p class="v-n"><i>encontrar</i></p><p class="f">Encontrei <span class="cd">um antigo colega</span> no metro.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Encontrei-<span class="cd">o</span> no metro.</p></div>
-<div class="v"><p class="v-n"><i>ensinar</i></p><p class="f">Ensino <span class="cd">chinês</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ensino-<span class="ci">lhe</span> chinês.</p></div>
-<div class="v"><p class="v-n"><i>enviar</i></p><p class="f">Enviei <span class="cd">a carta</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Enviei-<span class="cd">a</span> à Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Enviei-<span class="ci">lhe</span> a carta.</p></div>
-<div class="v"><p class="v-n"><i>escolher</i></p><p class="f">Escolhi <span class="cd">o livro</span> para a Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Escolhi-<span class="cd">o</span> para a Ana.</p></div>
-<div class="v"><p class="v-n"><i>escrever</i></p><p class="f">Escrevi <span class="cd">a mensagem</span> <span class="ci">ao João</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Escrevi-<span class="cd">a</span> ao João.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Escrevi-<span class="ci">lhe</span> a mensagem.</p></div>
 <div class="v"><p class="v-n"><i>esperar</i></p><p class="f">Espero <span class="cd">a minha mulher</span> à saída do trabalho.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Espero-<span class="cd">a</span> à saída do trabalho.</p><p class="f f2">Espero <b>pela</b> minha mulher à saída do trabalho.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Espero <b>por</b> ela à saída do trabalho.</p></div>
-<div class="v"><p class="v-n"><i>estacionar</i></p><p class="f">Estacionei <span class="cd">o carro</span> em frente de casa.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Estacionei-<span class="cd">o</span> em frente de casa.</p></div>
-<div class="v"><p class="v-n"><i>estragar</i></p><p class="f">O gato estragou <span class="cd">o sofá</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>O gato estragou-<span class="cd">o</span>.</p></div>
-<div class="v"><p class="v-n"><i>experimentar</i></p><p class="f">Experimentaste <span class="cd">esta saia</span>?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Experimentaste-<span class="cd">a</span>?</p></div>
-<div class="v"><p class="v-n"><i>explorar</i></p><p class="f">Explorei <span class="cd">a cidade</span> a pé.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Explorei-<span class="cd">a</span> a pé.</p></div>
-<div class="v"><p class="v-n"><i>falar</i></p><p class="f">Falei <span class="ci">à mãe</span> sobre ti.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Falei-<span class="ci">lhe</span> sobre ti.</p></div>
-<div class="v"><p class="v-n"><i>fazer</i></p><p class="f">Fizeste <span class="cd">um café</span> <span class="ci">à Ana</span>?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Fizeste-<span class="cd">o</span> à Ana?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Fizeste-<span class="ci">lhe</span> um café?</p></div>
-<div class="v"><p class="v-n"><i>fechar</i></p><p class="f">Fecha <span class="cd">a porta</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Fecha-<span class="cd">a</span>.</p></div>
-<div class="v"><p class="v-n"><i>ficar</i></p><p class="f">Esta saia fica bem <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Esta saia fica-<span class="ci">lhe</span> bem.</p></div>
-<div class="v"><p class="v-n"><i>fumar</i></p><p class="f">Fumaste <span class="cd">o cigarro</span>?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Fumaste-<span class="cd">o</span>?</p></div>
-<div class="v"><p class="v-n"><i>gastar</i></p><p class="f">Gastei <span class="cd">todo o dinheiro</span> ontem.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Gastei-<span class="cd">o</span> ontem.</p></div>
-<div class="v"><p class="v-n"><i>gravar</i></p><p class="f">Ela gravou <span class="cd">um disco</span> no ano passado.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ela gravou-<span class="cd">o</span> no ano passado.</p></div>
-<div class="v"><p class="v-n"><i>guardar</i></p><p class="f">Guarda <span class="cd">o dinheiro</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Guarda-<span class="cd">o</span>!</p></div>
-<div class="v"><p class="v-n"><i>imprimir</i></p><p class="f">Imprimiste <span class="cd">o cartão de embarque</span>?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Imprimiste-<span class="cd">o</span>?</p></div>
 <div class="v"><p class="v-n"><i>informar</i></p><p class="f">A Segurança Social informou <span class="cd">o meu marido</span> da decisão por carta.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>A Segurança Social informou-<span class="cd">o</span> da decisão por carta.</p></div>
-<div class="v"><p class="v-n"><i>juntar</i></p><p class="f">Junta <span class="cd">as natas</span> <span class="ci">à sopa</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Junta-<span class="cd">as</span> à sopa!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Junta-<span class="ci">lhe</span> as natas!</p></div>
-<div class="v"><p class="v-n"><i>lavar</i></p><p class="f">Lava <span class="cd">as mãos</span> já!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Lava-<span class="cd">as</span> já!</p></div>
-<div class="v"><p class="v-n"><i>ler</i></p><p class="f">Li <span class="cd">este livro</span> na semana passada.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Li-<span class="cd">o</span> na semana passada.</p></div>
-<div class="v"><p class="v-n"><i>levantar</i></p><p class="f">Levantei <span class="cd">este dinheiro</span> ontem.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Levantei-<span class="cd">o</span> ontem.</p></div>
-<div class="v"><p class="v-n"><i>levar</i></p><p class="f">Levei <span class="cd">aquele bolo</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Levei-<span class="cd">o</span> à Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Levei-<span class="ci">lhe</span> aquele bolo.</p></div>
-<div class="v"><p class="v-n"><i>ligar</i></p><p class="f">Vou ligar <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Vou ligar-<span class="ci">lhe</span>.</p><p class="f f2">Liga <span class="cd">o telemóvel</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Liga-<span class="cd">o</span>.</p></div>
-<div class="v"><p class="v-n"><i>limpar</i></p><p class="f">Limpa <span class="cd">a casa</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Limpa-<span class="cd">a</span>.</p></div>
-<div class="v"><p class="v-n"><i>mandar</i></p><p class="f">Manda <span class="cd">a mensagem</span> <span class="ci">ao Pedro</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Manda-<span class="cd">a</span> ao Pedro.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Manda-<span class="ci">lhe</span> a mensagem.</p></div>
-<div class="v"><p class="v-n"><i>marcar</i></p><p class="f">Marcaste <span class="cd">a consulta</span>?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Marcaste-<span class="cd">a</span>?</p></div>
-<div class="v"><p class="v-n"><i>misturar</i></p><p class="f">Mistura <span class="cd">as natas</span> com os ovos.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Mistura-<span class="cd">as</span> com os ovos.</p></div>
-<div class="v"><p class="v-n"><i>mostrar</i></p><p class="f">Mostra <span class="cd">o livro</span> <span class="ci">ao João</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Mostra-<span class="cd">o</span> ao João.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Mostra-<span class="ci">lhe</span> o livro.</p></div>
-<div class="v"><p class="v-n"><i>oferecer</i></p><p class="f">Ofereci <span class="cd">esse livro</span> <span class="ci">ao João</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ofereci-<span class="cd">o</span> ao João.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ofereci-<span class="ci">lhe</span> esse livro.</p></div>
-<div class="v"><p class="v-n"><i>ouvir</i></p><p class="f">Ouviste <span class="cd">essa canção</span>?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ouviste-<span class="cd">a</span>?</p></div>
-<div class="v"><p class="v-n"><i>pagar</i></p><p class="f">Paguei <span class="cd">o livro</span> com cartão.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Paguei-<span class="cd">o</span> com cartão.</p></div>
-<div class="v"><p class="v-n"><i>parecer</i></p><p class="f">Esta casa parece grande <span class="ci">à Ana</span>?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Esta casa parece-<span class="ci">lhe</span> grande?</p></div>
-<div class="v"><p class="v-n"><i>partir</i></p><p class="f">O João partiu <span class="cd">a perna</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>O João partiu-<span class="cd">a</span>.</p></div>
-<div class="v"><p class="v-n"><i>passar</i></p><p class="f">Passei <span class="cd">as férias do Natal</span> no campo.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Passei-<span class="cd">as</span> no campo.</p></div>
-<div class="v"><p class="v-n"><i>pedir</i></p><p class="f">Pedi <span class="cd">um café</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Pedi-<span class="cd">o</span> à Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Pedi-<span class="ci">lhe</span> um café.</p></div>
 <div class="v"><p class="v-n"><i>perceber</i></p><p class="f">Percebo bem <span class="cd">a minha professora</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Percebo-<span class="cd">a</span> bem.</p></div>
-<div class="v"><p class="v-n"><i>perder</i></p><p class="f">Perdi <span class="cd">o livro</span> no metro.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Perdi-<span class="cd">o</span> no metro.</p></div>
-<div class="v"><p class="v-n"><i>perguntar</i></p><p class="f">Pergunta <span class="ci">à Ana</span> o que se passa aí.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Pergunta-<span class="ci">lhe</span> o que se passa aí.</p></div>
-<div class="v"><p class="v-n"><i>pesar</i></p><p class="f">Pesei <span class="cd">a mala</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Pesei-<span class="cd">a</span>.</p></div>
-<div class="v"><p class="v-n"><i>pintar</i></p><p class="f">Pintei <span class="cd">o cabelo</span> no mês passado.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Pintei-<span class="cd">o</span> no mês passado.</p></div>
-<div class="v"><p class="v-n"><i>pôr</i></p><p class="f">Puseste <span class="cd">o livro</span> na mala?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Puseste-<span class="cd">o</span> na mala?</p></div>
-<div class="v"><p class="v-n"><i>preencher</i></p><p class="f">Preencha <span class="cd">este impresso</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Preencha-<span class="cd">o</span>.</p></div>
-<div class="v"><p class="v-n"><i>preparar</i></p><p class="f">Preparei <span class="cd">o almoço</span> cedo.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Preparei-<span class="cd">o</span> cedo.</p></div>
-<div class="v"><p class="v-n"><i>procurar</i></p><p class="f">Procura <span class="cd">o livro</span> no quarto.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Procura-<span class="cd">o</span> no quarto.</p></div>
-<div class="v"><p class="v-n"><i>provar</i></p><p class="f">Prova <span class="cd">a sopa</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Prova-<span class="cd">a</span>!</p></div>
-<div class="v"><p class="v-n"><i>querer</i></p><p class="f">Quero <span class="cd">este livro</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Quero-<span class="cd">o</span>.</p></div>
-<div class="v"><p class="v-n"><i>receber</i></p><p class="f">Recebi <span class="cd">a mensagem</span> da Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Recebi-<span class="cd">a</span> da Ana.</p></div>
-<div class="v"><p class="v-n"><i>recomendar</i></p><p class="f">Recomendei <span class="cd">este hotel</span> <span class="ci">à Ana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Recomendei-<span class="cd">o</span> à Ana.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Recomendei-<span class="ci">lhe</span> este hotel.</p></div>
-<div class="v"><p class="v-n"><i>regar</i></p><p class="f">Rega <span class="cd">as plantas</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Rega-<span class="cd">as</span>!</p></div>
-<div class="v"><p class="v-n"><i>repetir</i></p><p class="f">Repete <span class="cd">essa palavra</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Repete-<span class="cd">a</span>!</p></div>
-<div class="v"><p class="v-n"><i>reservar</i></p><p class="f">Reservei <span class="cd">a mesa</span> para as 20h00.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Reservei-<span class="cd">a</span> para as 20h00.</p></div>
-<div class="v"><p class="v-n"><i>responder</i></p><p class="f">Respondeste <span class="ci">ao João</span>?</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Respondeste-<span class="ci">lhe</span>?</p></div>
-<div class="v"><p class="v-n"><i>roubar</i></p><p class="f">Ela roubou <span class="cd">o dinheiro</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ela roubou-<span class="cd">o</span>.</p></div>
-<div class="v"><p class="v-n"><i>servir</i></p><p class="f">Serve <span class="cd">a sopa</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Serve-<span class="cd">a</span>!</p></div>
-<div class="v"><p class="v-n"><i>subir</i></p><p class="f">Subi <span class="cd">as escadas</span> a correr.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Subi-<span class="cd">as</span> a correr.</p></div>
-<div class="v"><p class="v-n"><i>tapar</i></p><p class="f">Tapa <span class="cd">a panela</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Tapa-<span class="cd">a</span>!</p></div>
-<div class="v"><p class="v-n"><i>telefonar</i></p><p class="f">Telefona <span class="ci">à Joana</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Telefona-<span class="ci">lhe</span>.</p></div>
-<div class="v"><p class="v-n"><i>ter</i></p><p class="f">Tenho <span class="cd">este carro</span> há dois anos.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Tenho-<span class="cd">o</span> há dois anos.</p></div>
-<div class="v"><p class="v-n"><i>tirar</i></p><p class="f">Tirei <span class="cd">o livro</span> da pasta.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Tirei-<span class="cd">o</span> da pasta.</p></div>
-<div class="v"><p class="v-n"><i>tocar</i></p><p class="f">Toco <span class="cd">essa música</span> no piano.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Toco-<span class="cd">a</span> no piano.</p></div>
-<div class="v"><p class="v-n"><i>tomar</i></p><p class="f">Tomo <span class="cd">o pequeno-almoço</span> cedo.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Tomo-<span class="cd">o</span> cedo.</p></div>
-<div class="v"><p class="v-n"><i>trocar</i></p><p class="f">Troquei <span class="cd">o dinheiro</span> ali.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Troquei-<span class="cd">o</span> ali.</p></div>
-<div class="v"><p class="v-n"><i>usar</i></p><p class="f">Uso <span class="cd">o computador</span> todos os dias.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Uso-<span class="cd">o</span> todos os dias.</p></div>
-<div class="v"><p class="v-n"><i>vender</i></p><p class="f">Vendi <span class="cd">este carro</span> <span class="ci">ao João</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Vendi-<span class="cd">o</span> ao João.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Vendi-<span class="ci">lhe</span> este carro.</p></div>
 <div class="v"><p class="v-n"><i>ver</i></p><p class="f">Vejo <span class="cd">os meus colegas</span> todos os dias.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Vejo-<span class="cd">os</span> todos os dias.</p></div>
-<div class="v"><p class="v-n"><i>vestir</i></p><p class="f">Veste <span class="cd">o casaco</span>!</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Veste-<span class="cd">o</span>!</p></div>
-<div class="v"><p class="v-n"><i>visitar</i></p><p class="f">Visito <span class="cd">a minha tia</span> todos os domingos.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Visito-<span class="cd">a</span> todos os domingos.</p></div>
+<div class="v"><p class="v-n"><i>visitar</i></p><p class="f">Visito <span class="cd">a minha tia</span> todos os domingos.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Visito-<span class="cd">a</span> todos os domingos.</p></div></section>
+<section class="grupo"><h2 class="tit-bloco">Só pessoa → <i class="ci">lhe</i>, <i class="ci">lhes</i></h2>
+<div class="v"><p class="v-n"><i>acontecer</i></p><p class="f">Aconteceu o mesmo <span class="ci">ao meu irmão</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Aconteceu-<span class="ci">lhe</span> o mesmo.</p></div>
+<div class="v"><p class="v-n"><i>apetecer</i></p><p class="f"><span class="ci">Aos portugueses</span> apetece-<span class="ci">lhes</span> sempre um café depois do almoço.</p></div>
+<div class="v"><p class="v-n"><i>doer</i></p><p class="f">Dói o ouvido <span class="ci">ao bebé</span> desde ontem.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Dói-<span class="ci">lhe</span> o ouvido desde ontem.</p></div>
+<div class="v"><p class="v-n"><i>faltar</i></p><p class="f">Falta uma UFCD <span class="ci">à Hanna</span> para terminar o A1/A2.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Falta-<span class="ci">lhe</span> uma UFCD para terminar o A1/A2.</p></div>
+<div class="v"><p class="v-n"><i>ficar bem</i></p><p class="f">O azul fica bem <span class="ci">à tua filha</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>O azul fica-<span class="ci">lhe</span> bem.</p></div>
+<div class="v"><p class="v-n"><i>ligar</i></p><p class="f">Ligo <span class="ci">à minha família</span> todas as noites.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ligo-<span class="ci">lhe</span> todas as noites.</p><p class="f-rot">(coisa)</p><p class="f f2">Liga <span class="cd">a luz</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Liga-<span class="cd">a</span>.</p></div>
+<div class="v"><p class="v-n"><i>parecer</i></p><p class="f">O teste pareceu fácil <span class="ci">aos alunos</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>O teste pareceu-<span class="ci">lhes</span> fácil.</p></div>
+<div class="v"><p class="v-n"><i>servir</i></p><p class="f">As calças servem <span class="ci">ao meu filho</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>As calças servem-<span class="ci">lhe</span>.</p></div>
+<div class="v"><p class="v-n"><i>telefonar</i></p><p class="f">Telefonei <span class="ci">ao senhorio</span> por causa do esquentador.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Telefonei-<span class="ci">lhe</span> por causa do esquentador.</p></div></section>
+<section class="grupo"><h2 class="tit-bloco">Coisa → <i class="cd">o</i>, <i class="cd">a</i>, <i class="cd">os</i>, <i class="cd">as</i> · pessoa → <i class="ci">lhe</i>, <i class="ci">lhes</i></h2>
+<div class="v"><p class="v-n"><i>agradecer</i></p><p class="f">Agradeci <span class="cd">a ajuda</span> <span class="ci">à enfermeira</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Agradeci-<span class="ci">lhe</span> a ajuda.</p></div>
+<div class="v"><p class="v-n"><i>apresentar</i></p><p class="f">Apresentei <span class="cd">os documentos</span> <span class="ci">à funcionária da AIMA</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Apresentei-<span class="cd">os</span> à funcionária da AIMA.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Apresentei-<span class="ci">lhe</span> os documentos.</p></div>
+<div class="v"><p class="v-n"><i>arrendar</i></p><p class="f">A D. Rosa arrendou <span class="cd">o quarto</span> <span class="ci">a uma estudante</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>A D. Rosa arrendou-<span class="cd">o</span> a uma estudante.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>A D. Rosa arrendou-<span class="ci">lhe</span> o quarto.</p></div>
+<div class="v"><p class="v-n"><i>contar</i></p><p class="f">Contei <span class="cd">a novidade</span> <span class="ci">à minha melhor amiga</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Contei-<span class="cd">a</span> à minha melhor amiga.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Contei-<span class="ci">lhe</span> a novidade.</p></div>
+<div class="v"><p class="v-n"><i>dar</i></p><p class="f">Dei <span class="cd">o meu número de telemóvel</span> <span class="ci">à rececionista</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Dei-<span class="cd">o</span> à rececionista.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Dei-<span class="ci">lhe</span> o meu número de telemóvel.</p></div>
+<div class="v"><p class="v-n"><i>deixar</i></p><p class="f">Deixei <span class="cd">as chaves</span> <span class="ci">à minha irmã</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Deixei-<span class="cd">as</span> à minha irmã.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Deixei-<span class="ci">lhe</span> as chaves.</p><p class="f-rot">(pessoa)</p><p class="f f2">Deixo <span class="cd">a minha filha</span> na creche às 8h00.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Deixo-<span class="cd">a</span> na creche às 8h00.</p></div>
+<div class="v"><p class="v-n"><i>devolver</i></p><p class="f">Devolvi <span class="cd">o dinheiro</span> <span class="ci">ao meu colega</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Devolvi-<span class="cd">o</span> ao meu colega.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Devolvi-<span class="ci">lhe</span> o dinheiro.</p></div>
+<div class="v"><p class="v-n"><i>emprestar</i></p><p class="f">Emprestei <span class="cd">a bicicleta</span> <span class="ci">ao meu primo</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Emprestei-<span class="cd">a</span> ao meu primo.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Emprestei-<span class="ci">lhe</span> a bicicleta.</p></div>
+<div class="v"><p class="v-n"><i>ensinar</i></p><p class="f">A cozinheira ensinou <span class="cd">a receita</span> <span class="ci">ao colega novo</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>A cozinheira ensinou-<span class="cd">a</span> ao colega novo.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>A cozinheira ensinou-<span class="ci">lhe</span> a receita.</p></div>
+<div class="v"><p class="v-n"><i>entregar</i></p><p class="f">Entreguei <span class="cd">o atestado médico</span> <span class="ci">ao meu supervisor</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Entreguei-<span class="cd">o</span> ao meu supervisor.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Entreguei-<span class="ci">lhe</span> o atestado médico.</p></div>
+<div class="v"><p class="v-n"><i>enviar</i></p><p class="f">Enviei <span class="cd">o currículo</span> <span class="ci">à responsável da loja</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Enviei-<span class="cd">o</span> à responsável da loja.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Enviei-<span class="ci">lhe</span> o currículo.</p></div>
+<div class="v"><p class="v-n"><i>escrever</i></p><p class="f">Escrevi <span class="cd">um <i>e-mail</i></span> <span class="ci">à diretora de turma</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Escrevi-<span class="ci">lhe</span> um <i>e-mail</i>.</p></div>
+<div class="v"><p class="v-n"><i>levar</i></p><p class="f">Levei <span class="cd">os medicamentos</span> <span class="ci">à minha sogra</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Levei-<span class="cd">os</span> à minha sogra.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Levei-<span class="ci">lhe</span> os medicamentos.</p><p class="f-rot">(pessoa)</p><p class="f f2">Levo <span class="cd">os miúdos</span> à escola.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Levo-<span class="cd">os</span> à escola.</p></div>
+<div class="v"><p class="v-n"><i>mandar</i></p><p class="f">Mandei <span class="cd">a localização</span> <span class="ci">ao meu amigo</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Mandei-<span class="cd">a</span> ao meu amigo.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Mandei-<span class="ci">lhe</span> a localização.</p></div>
+<div class="v"><p class="v-n"><i>mostrar</i></p><p class="f">Mostrei <span class="cd">o passaporte</span> <span class="ci">ao polícia</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Mostrei-<span class="cd">o</span> ao polícia.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Mostrei-<span class="ci">lhe</span> o passaporte.</p></div>
+<div class="v"><p class="v-n"><i>oferecer</i></p><p class="f">Ofereci <span class="cd">este perfume</span> <span class="ci">à minha namorada</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ofereci-<span class="cd">o</span> à minha namorada.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ofereci-<span class="ci">lhe</span> este perfume.</p></div>
+<div class="v"><p class="v-n"><i>pagar</i></p><p class="f">Paguei <span class="cd">a conta</span> <span class="ci">ao empregado</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Paguei-<span class="cd">a</span> ao empregado.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Paguei-<span class="ci">lhe</span> a conta.</p></div>
+<div class="v"><p class="v-n"><i>passar</i></p><p class="f">A médica passou <span class="cd">uma receita</span> <span class="ci">ao meu pai</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>A médica passou-<span class="ci">lhe</span> uma receita.</p></div>
+<div class="v"><p class="v-n"><i>recomendar</i></p><p class="f">Recomendei <span class="cd">o curso de português</span> <span class="ci">à minha cunhada</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Recomendei-<span class="cd">o</span> à minha cunhada.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Recomendei-<span class="ci">lhe</span> o curso de português.</p></div>
+<div class="v"><p class="v-n"><i>roubar</i></p><p class="f">Roubaram <span class="cd">o telemóvel</span> <span class="ci">ao meu tio</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Roubaram-<span class="ci">lhe</span> o telemóvel.</p></div>
+<div class="v"><p class="v-n"><i>trazer</i></p><p class="f">O empregado trouxe <span class="cd">a ementa</span> <span class="ci">à cliente</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>O empregado trouxe-<span class="cd">a</span> à cliente.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>O empregado trouxe-<span class="ci">lhe</span> a ementa.</p></div>
+<div class="v"><p class="v-n"><i>vender</i></p><p class="f">Vendi <span class="cd">o carro</span> <span class="ci">a um colega</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Vendi-<span class="cd">o</span> a um colega.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Vendi-<span class="ci">lhe</span> o carro.</p></div></section>
+<section class="grupo"><h2 class="tit-bloco"><i>Dizer</i>, <i>explicar</i>, <i>pedir</i>, <i>perguntar</i>, <i>responder</i>: pessoa → <i class="ci">lhe</i>, <i class="ci">lhes</i></h2>
+<div class="v"><p class="v-n"><i>dizer</i></p><p class="f">Disse <span class="ci">ao meu patrão</span> que amanhã não posso ir trabalhar.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Disse-<span class="ci">lhe</span> que amanhã não posso ir trabalhar.</p></div>
+<div class="v"><p class="v-n"><i>explicar</i></p><p class="f">Expliquei o problema <span class="ci">ao técnico</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Expliquei-<span class="ci">lhe</span> o problema.</p></div>
+<div class="v"><p class="v-n"><i>pedir</i></p><p class="f">Pedi <span class="ci">à Camila</span> para trocar de folga comigo.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Pedi-<span class="ci">lhe</span> para trocar de folga comigo.</p></div>
+<div class="v"><p class="v-n"><i>perguntar</i></p><p class="f">Pergunta <span class="ci">ao farmacêutico</span> se há genérico.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Pergunta-<span class="ci">lhe</span> se há genérico.</p></div>
+<div class="v"><p class="v-n"><i>responder</i></p><p class="f">Respondi <span class="ci">à educadora da creche</span> que vou à reunião.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Respondi-<span class="ci">lhe</span> que vou à reunião.</p></div></section>
+<section class="grupo"><h2 class="tit-bloco">Coisa → <i class="cd">o</i>, <i class="cd">a</i>, <i class="cd">os</i>, <i class="cd">as</i></h2>
+<div class="v"><p class="v-n"><i>abrir</i></p><p class="f">Abro <span class="cd">a loja</span> às 9h00.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Abro-<span class="cd">a</span> às 9h00.</p></div>
+<div class="v"><p class="v-n"><i>acabar</i></p><p class="f">Acabei <span class="cd">as limpezas</span> antes do almoço.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Acabei-<span class="cd">as</span> antes do almoço.</p></div>
+<div class="v"><p class="v-n"><i>acender</i></p><p class="f">Acendo <span class="cd">o esquentador</span> antes de tomar banho.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Acendo-<span class="cd">o</span> antes de tomar banho.</p></div>
+<div class="v"><p class="v-n"><i>alterar</i></p><p class="f">Alterei <span class="cd">a morada</span> nas Finanças.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Alterei-<span class="cd">a</span> nas Finanças.</p></div>
+<div class="v"><p class="v-n"><i>apagar</i></p><p class="f">Apaguei <span class="cd">a mensagem</span> sem querer.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Apaguei-<span class="cd">a</span> sem querer.</p></div>
+<div class="v"><p class="v-n"><i>apanhar</i></p><p class="f">Apanho <span class="cd">o metro</span> todos os dias.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Apanho-<span class="cd">o</span> todos os dias.</p></div>
+<div class="v"><p class="v-n"><i>arrumar</i></p><p class="f">Arrumo <span class="cd">as caixas</span> no armazém.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Arrumo-<span class="cd">as</span> no armazém.</p></div>
+<div class="v"><p class="v-n"><i>aspirar</i></p><p class="f">Aspiro <span class="cd">os quartos do hotel</span> de manhã.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Aspiro-<span class="cd">os</span> de manhã.</p></div>
+<div class="v"><p class="v-n"><i>atravessar</i></p><p class="f">Atravesso <span class="cd">o Tejo</span> de barco.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Atravesso-<span class="cd">o</span> de barco.</p></div>
+<div class="v"><p class="v-n"><i>beber</i></p><p class="f">Bebo <span class="cd">o café</span> sem açúcar.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Bebo-<span class="cd">o</span> sem açúcar.</p></div>
+<div class="v"><p class="v-n"><i>calçar</i></p><p class="f">Calço <span class="cd">as botas de segurança</span> na obra.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Calço-<span class="cd">as</span> na obra.</p></div>
+<div class="v"><p class="v-n"><i>cancelar</i></p><p class="f">Cancelei <span class="cd">a consulta</span> por telefone.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Cancelei-<span class="cd">a</span> por telefone.</p></div>
+<div class="v"><p class="v-n"><i>colocar</i></p><p class="f">Coloquei <span class="cd">os produtos</span> na prateleira.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Coloquei-<span class="cd">os</span> na prateleira.</p></div>
+<div class="v"><p class="v-n"><i>comer</i></p><p class="f">Comi <span class="cd">o arroz</span> ao almoço.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Comi-<span class="cd">o</span> ao almoço.</p></div>
+<div class="v"><p class="v-n"><i>comprar</i></p><p class="f">Comprei <span class="cd">o passe</span> no multibanco.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Comprei-<span class="cd">o</span> no multibanco.</p></div>
+<div class="v"><p class="v-n"><i>contornar</i></p><p class="f">Contornei <span class="cd">as obras</span> pela rua de trás.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Contornei-<span class="cd">as</span> pela rua de trás.</p></div>
+<div class="v"><p class="v-n"><i>cozer</i></p><p class="f">Cozo <span class="cd">os ovos</span> durante dez minutos.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Cozo-<span class="cd">os</span> durante dez minutos.</p></div>
+<div class="v"><p class="v-n"><i>decorar</i> (= <i>memorizar</i>)</p><p class="f">Decorei <span class="cd">os verbos irregulares</span> para o teste.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Decorei-<span class="cd">os</span> para o teste.</p></div>
+<div class="v"><p class="v-n"><i>depositar</i></p><p class="f">Deposito <span class="cd">as gorjetas</span> ao fim do mês.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Deposito-<span class="cd">as</span> ao fim do mês.</p></div>
+<div class="v"><p class="v-n"><i>descer</i></p><p class="f">A minha avó desce <span class="cd">as escadas</span> devagar.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>A minha avó desce-<span class="cd">as</span> devagar.</p></div>
+<div class="v"><p class="v-n"><i>desligar</i></p><p class="f">Desligo <span class="cd">o computador</span> antes de sair.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Desligo-<span class="cd">o</span> antes de sair.</p></div>
+<div class="v"><p class="v-n"><i>despir</i></p><p class="f">Despi <span class="cd">a farda</span> no balneário.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Despi-<span class="cd">a</span> no balneário.</p></div>
+<div class="v"><p class="v-n"><i>encomendar</i></p><p class="f">Encomendei <span class="cd">o sofá</span> pela Internet.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Encomendei-<span class="cd">o</span> pela Internet.</p></div>
+<div class="v"><p class="v-n"><i>escolher</i></p><p class="f">Escolhi <span class="cd">o turno da manhã</span> outra vez.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Escolhi-<span class="cd">o</span> outra vez.</p></div>
+<div class="v"><p class="v-n"><i>estacionar</i></p><p class="f">Estacionei <span class="cd">a mota</span> no passeio.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Estacionei-<span class="cd">a</span> no passeio.</p></div>
+<div class="v"><p class="v-n"><i>estragar</i></p><p class="f">Estraguei <span class="cd">a camisola</span> na máquina de lavar.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Estraguei-<span class="cd">a</span> na máquina de lavar.</p></div>
+<div class="v"><p class="v-n"><i>experimentar</i></p><p class="f">Experimentei <span class="cd">o bacalhau à Brás</span> pela primeira vez.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Experimentei-<span class="cd">o</span> pela primeira vez.</p></div>
+<div class="v"><p class="v-n"><i>fazer</i></p><p class="f">Faço <span class="cd">a sopa</span> ao domingo.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Faço-<span class="cd">a</span> ao domingo.</p></div>
+<div class="v"><p class="v-n"><i>fechar</i></p><p class="f">Fecho <span class="cd">o portão</span> às 20h00.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Fecho-<span class="cd">o</span> às 20h00.</p></div>
+<div class="v"><p class="v-n"><i>gastar</i></p><p class="f">Gastei <span class="cd">o subsídio de Natal</span> em presentes.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Gastei-<span class="cd">o</span> em presentes.</p></div>
+<div class="v"><p class="v-n"><i>guardar</i></p><p class="f">Guardo <span class="cd">os documentos importantes</span> numa pasta.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Guardo-<span class="cd">os</span> numa pasta.</p></div>
+<div class="v"><p class="v-n"><i>imprimir</i></p><p class="f">Imprimi <span class="cd">os recibos de vencimento</span> na papelaria.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Imprimi-<span class="cd">os</span> na papelaria.</p></div>
+<div class="v"><p class="v-n"><i>juntar</i></p><p class="f">Juntei <span class="cd">o dinheiro da caução</span> em três meses.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Juntei-<span class="cd">o</span> em três meses.</p></div>
+<div class="v"><p class="v-n"><i>lavar</i></p><p class="f">Lavo <span class="cd">a roupa de trabalho</span> à parte.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Lavo-<span class="cd">a</span> à parte.</p></div>
+<div class="v"><p class="v-n"><i>ler</i></p><p class="f">Li <span class="cd">o contrato</span> com atenção.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Li-<span class="cd">o</span> com atenção.</p></div>
+<div class="v"><p class="v-n"><i>levantar</i></p><p class="f">Levantei <span class="cd">a encomenda</span> nos correios.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Levantei-<span class="cd">a</span> nos correios.</p></div>
+<div class="v"><p class="v-n"><i>limpar</i></p><p class="f">Limpo <span class="cd">as mesas da esplanada</span> de manhã cedo.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Limpo-<span class="cd">as</span> de manhã cedo.</p></div>
+<div class="v"><p class="v-n"><i>marcar</i></p><p class="f">Marquei <span class="cd">as férias</span> para agosto.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Marquei-<span class="cd">as</span> para agosto.</p></div>
+<div class="v"><p class="v-n"><i>ouvir</i></p><p class="f">Oiço <span class="cd">as notícias</span> no carro.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Oiço-<span class="cd">as</span> no carro.</p></div>
+<div class="v"><p class="v-n"><i>partir</i></p><p class="f">Ontem parti <span class="cd">o ecrã do telemóvel</span>.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ontem parti-<span class="cd">o</span>.</p></div>
+<div class="v"><p class="v-n"><i>perder</i></p><p class="f">Perdi <span class="cd">o comboio</span> por um minuto.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Perdi-<span class="cd">o</span> por um minuto.</p></div>
+<div class="v"><p class="v-n"><i>pesar</i></p><p class="f">Peso <span class="cd">a farinha</span> numa balança de cozinha.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Peso-<span class="cd">a</span> numa balança de cozinha.</p></div>
+<div class="v"><p class="v-n"><i>pintar</i></p><p class="f">Pintei <span class="cd">a sala</span> de branco.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Pintei-<span class="cd">a</span> de branco.</p></div>
+<div class="v"><p class="v-n"><i>pôr</i></p><p class="f">Ponho <span class="cd">o telemóvel</span> a carregar.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Ponho-<span class="cd">o</span> a carregar.</p></div>
+<div class="v"><p class="v-n"><i>preencher</i></p><p class="f">Preenchi <span class="cd">o formulário</span> no centro de emprego.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Preenchi-<span class="cd">o</span> no centro de emprego.</p></div>
+<div class="v"><p class="v-n"><i>preparar</i></p><p class="f">Preparo <span class="cd">a marmita</span> à noite.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Preparo-<span class="cd">a</span> à noite.</p></div>
+<div class="v"><p class="v-n"><i>procurar</i></p><p class="f">Procurei <span class="cd">a farmácia de serviço</span> na Internet.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Procurei-<span class="cd">a</span> na Internet.</p></div>
+<div class="v"><p class="v-n"><i>provar</i></p><p class="f">Provei <span class="cd">o bolo-rei</span> no Natal.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Provei-<span class="cd">o</span> no Natal.</p></div>
+<div class="v"><p class="v-n"><i>querer</i></p><p class="f">Quero <span class="cd">o bife</span> bem passado, por favor.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Quero-<span class="cd">o</span> bem passado, por favor.</p></div>
+<div class="v"><p class="v-n"><i>receber</i></p><p class="f">Recebi <span class="cd">o ordenado</span> no dia 25.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Recebi-<span class="cd">o</span> no dia 25.</p></div>
+<div class="v"><p class="v-n"><i>regar</i></p><p class="f">Rego <span class="cd">a horta</span> ao fim da tarde.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Rego-<span class="cd">a</span> ao fim da tarde.</p></div>
+<div class="v"><p class="v-n"><i>repetir</i></p><p class="f">Repeti <span class="cd">as análises</span> um mês depois.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Repeti-<span class="cd">as</span> um mês depois.</p></div>
+<div class="v"><p class="v-n"><i>reservar</i></p><p class="f">Reservei <span class="cd">o campo de futebol</span> para sábado à tarde.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Reservei-<span class="cd">o</span> para sábado à tarde.</p></div>
+<div class="v"><p class="v-n"><i>subir</i></p><p class="f">Subo <span class="cd">os estores</span> logo de manhã.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Subo-<span class="cd">os</span> logo de manhã.</p></div>
+<div class="v"><p class="v-n"><i>tapar</i></p><p class="f">Tapei <span class="cd">a ferida</span> com um penso.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Tapei-<span class="cd">a</span> com um penso.</p></div>
+<div class="v"><p class="v-n"><i>ter</i></p><p class="f">Tenho <span class="cd">a autorização de residência</span> desde março.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Tenho-<span class="cd">a</span> desde março.</p></div>
+<div class="v"><p class="v-n"><i>tirar</i></p><p class="f">Tirei <span class="cd">a carta de condução</span> em Portugal.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Tirei-<span class="cd">a</span> em Portugal.</p></div>
+<div class="v"><p class="v-n"><i>tocar</i></p><p class="f">Toco <span class="cd">a guitarra do meu avô</span> nas festas.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Toco-<span class="cd">a</span> nas festas.</p></div>
+<div class="v"><p class="v-n"><i>tomar</i></p><p class="f">Tomo <span class="cd">o pequeno-almoço</span> no café.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Tomo-<span class="cd">o</span> no café.</p></div>
+<div class="v"><p class="v-n"><i>trocar</i></p><p class="f">Troquei <span class="cd">as calças</span> por um tamanho maior.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Troquei-<span class="cd">as</span> por um tamanho maior.</p></div>
+<div class="v"><p class="v-n"><i>usar</i></p><p class="f">Uso <span class="cd">o tradutor do telemóvel</span> nas consultas.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Uso-<span class="cd">o</span> nas consultas.</p></div>
+<div class="v"><p class="v-n"><i>vestir</i></p><p class="f">Visto <span class="cd">o fato</span> nos casamentos.</p><p class="f p"><span class="seta" aria-hidden="true">→</span>Visto-<span class="cd">o</span> nos casamentos.</p></div></section>
 </div>
 <p class="sem" hidden>Nenhum verbo encontrado.</p>
 <section class="praticar"><h2 class="pp-t">Para praticar, ver</h2><p><a href="4.1%206455_Me%2C%20te%2C%20o.a%2C%20nos%2C%20vos%2C%20os.as.html"><i>Me</i>, <i>te</i>, <i>o</i> / <i>a</i>, <i>nos</i>, <i>vos</i>, <i>os</i> / <i>as</i> (CD)</a>: aba «Praticar 2», Exercício 4.</p></section>
-<p class="fonte">Adaptado de Robert Kuzka e José Pascoal, <i>Passaporte para Português A1/A2</i>, Lisboa, Lidel, 2015.</p>
 <div class="volt-inicio"><button type="button" class="b-ini">↑ Voltar ao início</button></div>
 </div>
 <a class="volt-idx volt-grande" href="index.html">← Voltar ao índice</a>
@@ -357,11 +384,14 @@ pq.addEventListener('input',function(){
  document.querySelectorAll('.tab-panel').forEach(function(p){var n=0;
   p.querySelectorAll('.pt-linha,.v').forEach(function(l){var tx=lw([].map.call(l.children,function(c){return c.textContent;}).join(' '));if(!ac)tx=sa(tx);var ok=!q||re.test(tx);l.hidden=!ok;if(ok)n++;});
   p.querySelectorAll('.gp').forEach(function(g){g.hidden=!g.querySelector('.pt-linha:not([hidden])');});
-  p.querySelectorAll('.grupo').forEach(function(g){g.hidden=!g.querySelector('.gp:not([hidden])');});
+  p.querySelectorAll('.grupo').forEach(function(g){g.hidden=!g.querySelector('.gp:not([hidden]),.v:not([hidden])');});
   var s=p.querySelector('.sem');if(s)s.hidden=n>0;cont[p.id.replace('painel-','')]=n;tot+=n;});
  tabs.forEach(function(b){b.querySelector('.n').textContent=q?'('+cont[b.dataset.painel]+')':'';});
  if(q){var a=document.querySelector('.tab-btn.active').dataset.painel;if(cont[a]===0){for(var k in cont){if(cont[k]>0){mostrar(k);break;}}}}
 });
+/* Vocabulário: o botão abre e fecha a caixa; «Mostrar inglês» mostra as traduções */
+document.querySelectorAll('.voc-btn').forEach(function(b){b.addEventListener('click',function(){var g=document.getElementById(b.getAttribute('aria-controls')),abrir=g.hidden;g.hidden=!abrir;b.setAttribute('aria-expanded',abrir?'true':'false');});});
+document.querySelectorAll('.ver-ingles').forEach(function(b){b.addEventListener('click',function(){var g=b.closest('.glossario'),abrir=!g.classList.contains('aberto');g.classList.toggle('aberto',abrir);g.querySelectorAll('.gl-en').forEach(function(e){e.hidden=!abrir;});b.setAttribute('aria-expanded',abrir?'true':'false');b.textContent=abrir?b.getAttribute('data-fechar'):b.getAttribute('data-abrir');});});
 document.querySelectorAll('.b-ini').forEach(function(b){b.addEventListener('click',function(){document.getElementById('topo-abas').scrollIntoView({behavior:'smooth',block:'start'});});});
 })();
 </script>
