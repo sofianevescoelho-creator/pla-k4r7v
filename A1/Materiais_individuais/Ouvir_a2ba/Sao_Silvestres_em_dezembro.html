@@ -269,7 +269,7 @@
   'use strict';
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function textoResultado(c, t) { var e = t - c; return (c === 1 ? '1 palavra certa' : c + ' palavras certas') + ' em ' + t + ' (' + (e === 1 ? '1 errada' : e + ' erradas') + ').'; }
+  function textoResultado(c, t) { var e = t - c, p = t ? Math.round(100 * c / t) : 0; return p + ' % de palavras certas (' + c + ' em ' + t + '; ' + (e === 1 ? '1 errada' : e + ' erradas') + ').'; }
 
   /* ---------- normalização (maiúsculas, acentos, números por extenso) ---------- */
   var UNI = ['zero', 'um', 'dois', 'tres', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'catorze', 'quinze', 'dezasseis', 'dezassete', 'dezoito', 'dezanove'];
