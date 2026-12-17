@@ -1552,12 +1552,15 @@ section.exercicio.ml-modo{margin:0 !important;padding:0 !important;border:0 !imp
   #painel-dlg .tel-parte.sem-foto .tel-txt{margin-left:328px;}
   .tel-foto{margin:0;}
 }
-.pl{font:inherit;color:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit;margin:0;padding:0;border:0;border-bottom:2px dotted var(--accent);border-radius:0;background:none;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent;}
+.pl{font:inherit;color:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit;margin:0;padding:0;border:0;text-decoration:underline dotted #9fb4c3;text-decoration-thickness:1px;text-underline-offset:4px;border-radius:0;background:none;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent;}
 .pl[aria-expanded="true"]{background:#d6e4ee;}
+/* linha B (16 dez.): pontilhado fino e claro; fica azul ao passar o rato ou ao abrir */
+.pl:hover,.pl[aria-expanded="true"]{text-decoration-color:var(--accent);text-decoration-style:solid;}
+
 .pl-bal{position:absolute;z-index:60;max-width:min(320px,calc(100vw - 24px));padding:8px 12px;border-radius:8px;background:var(--accent-dark);color:#fff;font-family:'Carlito',Calibri,sans-serif;font-size:1rem;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.2);}
 .pl-bal[hidden]{display:none;}
 .pl-dica{margin:18px 0 0;font-size:.95rem;color:var(--muted);}
-.pl-dica::before{content:"";display:inline-block;width:22px;margin:0 6px 3px 0;border-bottom:2px dotted var(--accent);vertical-align:middle;}
+.pl-dica::before{content:"";display:inline-block;width:22px;margin:0 6px 3px 0;border-bottom:1px dotted #9fb4c3;vertical-align:middle;}
 </style>
 </head>
 <body class="notranslate">

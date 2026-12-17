@@ -50,8 +50,11 @@ a.video{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0
 .glossario.aberto .gl-en::before{content:" — ";white-space:pre;}
 
 /* palavras marcadas na letra: tocar (ou passar o rato) mostra o inglês */
-.pl{font:inherit;color:inherit;line-height:inherit;margin:0;padding:0;border:0;border-bottom:2px dotted var(--accent);border-radius:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.pl{font:inherit;color:inherit;line-height:inherit;margin:0;padding:0;border:0;text-decoration:underline dotted #9fb4c3;text-decoration-thickness:1px;text-underline-offset:4px;border-radius:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .pl[aria-expanded="true"]{background:#d6e4ee;}
+/* linha B (16 dez.): pontilhado fino e claro; fica azul ao passar o rato ou ao abrir */
+.pl:hover,.pl[aria-expanded="true"]{text-decoration-color:var(--accent);text-decoration-style:solid;}
+
 .balao{position:absolute;z-index:50;max-width:min(320px,calc(100vw - 24px));padding:8px 12px;border-radius:8px;background:var(--accent-dark);color:#fff;font-size:1rem;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.2);}
 .balao[hidden]{display:none;}
 .balao b{font-weight:700;}
