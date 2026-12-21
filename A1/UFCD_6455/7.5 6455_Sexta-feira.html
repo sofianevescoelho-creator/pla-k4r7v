@@ -191,9 +191,14 @@ Tem de ser bom<!-- ===== FIM DA LETRA (por cima desta linha) ===== -->
     var p = P[+el.getAttribute('data-k')];
     balao.innerHTML = '<b>' + p[1] + '</b> — <i lang="en">' + p[2] + '</i>';
     balao.hidden = false; atual = el; el.setAttribute('aria-expanded', 'true');
+    balao.style.left = '0px';   /* mede o balão sempre a partir da margem */
     var r = el.getBoundingClientRect(), w = balao.offsetWidth, vw = document.documentElement.clientWidth;
     var x = Math.max(12, Math.min(r.left + window.scrollX, vw - w - 12 + window.scrollX));
-    balao.style.left = x + 'px'; balao.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    balao.style.left = x + 'px';
+    /* abre por baixo; por cima quando não cabe em baixo */
+    var h = balao.offsetHeight, t = r.bottom + 6;
+    if (t + h > window.innerHeight && r.top - h - 6 >= 0) t = r.top - h - 6;
+    balao.style.top = (t + window.scrollY) + 'px';
   }
   var rato = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   l.addEventListener('click', function (e) {
