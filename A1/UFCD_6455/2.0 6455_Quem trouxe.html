@@ -218,9 +218,14 @@ h2.tit-cur{margin:0 0 10px;font-size:1.3rem;color:var(--accent-dark);border-bott
     var p = P[+el.getAttribute('data-k')];
     balao.innerHTML = '<b>' + p[1] + '</b> — <i lang="en">' + p[2] + '</i>';
     balao.hidden = false; atual = el; el.setAttribute('aria-expanded', 'true');
+    balao.style.left = '0px';   /* mede o balão sempre a partir da margem */
     var r = el.getBoundingClientRect(), w = balao.offsetWidth, vw = document.documentElement.clientWidth;
     var x = Math.max(12, Math.min(r.left + window.scrollX, vw - w - 12 + window.scrollX));
-    balao.style.left = x + 'px'; balao.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    balao.style.left = x + 'px';
+    /* abre por baixo; por cima quando não cabe em baixo */
+    var h = balao.offsetHeight, t = r.bottom + 6;
+    if (t + h > window.innerHeight && r.top - h - 6 >= 0) t = r.top - h - 6;
+    balao.style.top = (t + window.scrollY) + 'px';
   }
   var rato = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   l.addEventListener('click', function (e) {
@@ -301,6 +306,26 @@ h2.tit-cur{margin:0 0 10px;font-size:1.3rem;color:var(--accent-dark);border-bott
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar);
   else montar();
+})();
+</script>
+<script>
+/* Resultado de «Verificar» e «Mostrar soluções» sempre à vista: se ficar fora do ecrã, a página desliza até ele */
+(function () {
+  'use strict';
+  var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.verificar, .mostrar');
+    if (!b || b.closest('.ml')) return;   /* em «Ler e responder» já se vê sempre */
+    var cx = b.closest('.botoes'), res = cx && cx.nextElementSibling;
+    if (!res) return;
+    function ver() {
+      if (!res.textContent) return false;
+      var r = res.getBoundingClientRect();
+      if (r.height && (r.top < 0 || r.bottom > window.innerHeight)) res.scrollIntoView({ behavior: reduzido.matches ? 'auto' : 'smooth', block: 'center' });
+      return true;
+    }
+    requestAnimationFrame(function () { if (!ver()) setTimeout(ver, 250); });   /* «Texto copiado.» aparece um pouco depois do toque */
+  }, true);
 })();
 </script>
 </body>

@@ -1428,6 +1428,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
 .sols .sol-l{margin:2px 0;font-size:1.05rem;}
 .bloqueado .chip,.bloqueado .slot{cursor:default;}
 /* Exercício 4: textos num painel fixo por cima das frases */
+#ex4 .resultado{scroll-margin-top:48vh;}   /* os textos presos em cima não tapam os botões */
 .txt-fix{position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 10px;margin:0 0 12px;}
 .txt-bts{display:flex;flex-wrap:wrap;gap:8px;}
 .txt-bt{flex:1 1 40%;font-family:inherit;font-size:1rem;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--accent);background:var(--paper);color:var(--accent-dark);cursor:pointer;line-height:1.25;}
@@ -2234,6 +2235,26 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar);
   else montar();
+})();
+</script>
+<script>
+/* Resultado de «Verificar» e «Mostrar soluções» sempre à vista: se ficar fora do ecrã, a página desliza até ele */
+(function () {
+  'use strict';
+  var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.verificar, .mostrar');
+    if (!b || b.closest('.ml')) return;   /* em «Ler e responder» já se vê sempre */
+    var cx = b.closest('.botoes'), res = cx && cx.nextElementSibling;
+    if (!res) return;
+    function ver() {
+      if (!res.textContent) return false;
+      var r = res.getBoundingClientRect();
+      if (r.height && (r.top < 0 || r.bottom > window.innerHeight)) res.scrollIntoView({ behavior: reduzido.matches ? 'auto' : 'smooth', block: 'center' });
+      return true;
+    }
+    requestAnimationFrame(function () { if (!ver()) setTimeout(ver, 250); });   /* «Texto copiado.» aparece um pouco depois do toque */
+  }, true);
 })();
 </script>
 </body>

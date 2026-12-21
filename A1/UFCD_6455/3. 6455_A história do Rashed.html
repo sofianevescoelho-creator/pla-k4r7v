@@ -2011,5 +2011,25 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
   window.addEventListener('popstate', fechar);  /* botão «atrás» do telemóvel */
 })();
 </script>
+<script>
+/* Resultado de «Verificar» e «Mostrar soluções» sempre à vista: se ficar fora do ecrã, a página desliza até ele */
+(function () {
+  'use strict';
+  var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.verificar, .mostrar');
+    if (!b || b.closest('.ml')) return;   /* em «Ler e responder» já se vê sempre */
+    var cx = b.closest('.botoes'), res = cx && cx.nextElementSibling;
+    if (!res) return;
+    function ver() {
+      if (!res.textContent) return false;
+      var r = res.getBoundingClientRect();
+      if (r.height && (r.top < 0 || r.bottom > window.innerHeight)) res.scrollIntoView({ behavior: reduzido.matches ? 'auto' : 'smooth', block: 'center' });
+      return true;
+    }
+    requestAnimationFrame(function () { if (!ver()) setTimeout(ver, 250); });   /* «Texto copiado.» aparece um pouco depois do toque */
+  }, true);
+})();
+</script>
 </body>
 </html>
