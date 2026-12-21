@@ -2123,7 +2123,11 @@ window.SIT3 = {"perg": ["Qual é a tua profissão?", "Onde é que trabalhas?", "
     bal.style.left = '0px';
     var r = el.getBoundingClientRect(), w = bal.offsetWidth, vw = document.documentElement.clientWidth;
     bal.style.left = Math.max(12, Math.min(r.left + window.scrollX, vw - w - 12 + window.scrollX)) + 'px';
-    bal.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    /* abre por baixo; por cima quando não cabe em baixo (no ecrã ou na caixa do texto de «Ler e responder») */
+    var h = bal.offsetHeight, cx = el.closest('.ml-txt'), cr = cx ? cx.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+    var t = r.bottom + 6, cima = r.top - h - 6;
+    if ((t + h > Math.min(cr.bottom, window.innerHeight) && cima >= Math.max(cr.top, 0)) || (t + h > window.innerHeight && cima >= 0)) t = cima;
+    bal.style.top = (t + window.scrollY) + 'px';
   }
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('.pl');
@@ -2135,7 +2139,9 @@ window.SIT3 = {"perg": ["Qual é a tua profissão?", "Onde é que trabalhas?", "
     document.addEventListener('mouseover', function (e) { var el = e.target.closest && e.target.closest('.pl'); if (el) abrir(el); });
     document.addEventListener('mouseout', function (e) { var el = e.target.closest && e.target.closest('.pl'); if (el && !el.contains(e.relatedTarget)) fechar(); });
   }
+  document.addEventListener('scroll', function (e) { if (atual && e.target !== document) fechar(); }, true);  /* fecha quando se desliza a caixa do texto */
   window.addEventListener('resize', fechar);
+  window.addEventListener('popstate', fechar);  /* botão «atrás» do telemóvel */
 })();
 </script>
 </body>
