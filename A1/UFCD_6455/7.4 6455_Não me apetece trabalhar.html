@@ -26,7 +26,11 @@ header p{margin:0;font-size:1rem;opacity:.92;line-height:1.4;}
 @media (min-width:600px){header{padding:18px 24px;margin-bottom:16px;}}
 a:focus-visible,button:focus-visible{outline:3px solid #f0a500;outline-offset:2px;}
 
-.autor{margin:0 0 14px;font-size:1.05rem;color:var(--muted);}
+.autor{margin:4px 0 0;font-size:.9rem;line-height:1.3;color:var(--muted);}
+.col-video{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -12px;padding:6px 12px 8px;box-shadow:0 6px 8px -6px rgba(0,0,0,.25);}
+.col-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;}
+.fim-video{margin:24px 0 0;}
+@media (min-width:760px){.wrap{max-width:1180px;}.palco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;}.col-video{top:12px;margin:0;padding:0;box-shadow:none;}.glossario.gl-ex{margin-top:0;}}
 a.video{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;border:1px solid var(--accent);background:var(--paper);color:var(--accent-dark);font-weight:700;font-size:1.05rem;text-decoration:none;}
 
 /* Vocabulário: fundo claro, sem borda (modelo da 6455) */
@@ -82,10 +86,9 @@ h2.tit-letra{margin:0 0 14px;font-size:1.3rem;color:var(--accent-dark);border-bo
   <h1>Não me apetece trabalhar</h1>
   <p><span class="ha">UFCD 6455 — Eu e o mundo do trabalho</span><span class="hs"> · </span><span class="hb">Formadora: Sofia Coelho</span></p>
 </header>
-<main>
-<iframe src="https://www.youtube-nocookie.com/embed/inedbUw9hco?start=42" title="Não me apetece trabalhar, Gato Fedorento" style="display:block;width:100%;max-width:640px;aspect-ratio:16/9;border:0;border-radius:10px;margin:0 0 12px;background:#000" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<p class="autor">Gato Fedorento, da série «Lopes da Silva»</p>
-<a class="video" href="https://www.youtube.com/watch?v=inedbUw9hco&amp;t=42s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Ver o vídeo</a>
+<main class="palco">
+<div class="col-video"><iframe src="https://www.youtube-nocookie.com/embed/inedbUw9hco?start=42&amp;playsinline=1" title="Não me apetece trabalhar, Gato Fedorento" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="autor">Gato Fedorento, da série «Lopes da Silva»</p></div>
+<div class="col-texto">
 <div class="glossario gl-ex"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>Dá-me licença?</b><span class="gl-en" hidden><i lang="en">May I? (asking permission, e.g. to come into someone’s office)</i></span></span></span><span class="gl"><span class="gl-w"><b>se calhar</b><span class="gl-en" hidden><i lang="en">maybe, perhaps</i></span></span></span><span class="gl"><span class="gl-w"><b>por motivos profissionais / pessoais</b><span class="gl-en" hidden><i lang="en">for professional / personal reasons</i></span></span></span><span class="gl"><span class="gl-w"><b>apetecer (Não me apetece…)</b><span class="gl-en" hidden><i lang="en">to feel like (I don’t feel like…)</i></span></span></span><span class="gl"><span class="gl-w"><b>cansar</b><span class="gl-en" hidden><i lang="en">to be tiring, to make someone tired</i></span></span></span><span class="gl"><span class="gl-w"><b>pedir a tarde</b><span class="gl-en" hidden><i lang="en">to ask for the afternoon off</i></span></span></span><span class="gl"><span class="gl-w"><b>falecer</b><span class="gl-en" hidden><i lang="en">to pass away, to die</i></span></span></span><span class="gl"><span class="gl-w"><b>Os meus pêsames.</b><span class="gl-en" hidden><i lang="en">My condolences. I’m sorry for your loss.</i></span></span></span><span class="gl"><span class="gl-w"><b>tirar a tarde / o dia</b><span class="gl-en" hidden><i lang="en">to take the afternoon / the day off</i></span></span></span></div></div>
 <h2 class="tit-letra">Texto</h2>
 <div class="letra">
@@ -107,6 +110,8 @@ Empregado 2: Obrigado, chefe.
 Chefe: Vá lá… Os meus pêsames.
 Empregado 1: Arranjam cada uma para não trabalhar! Ah, ah!
 <!-- ===== FIM DO TEXTO (por cima desta linha) ===== -->
+</div>
+<p class="fim-video"><a class="video" href="https://www.youtube.com/watch?v=inedbUw9hco&amp;t=42s" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Ver o vídeo</a></p>
 </div>
 </main>
 </div>
