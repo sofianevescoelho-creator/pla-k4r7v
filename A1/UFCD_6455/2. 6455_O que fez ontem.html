@@ -1507,6 +1507,8 @@ p.instrucao,.instrucao{font-size:1.05rem;}
 .volt-grande{justify-content:center;font-size:1.05rem;font-weight:700;min-height:48px;padding:10px 24px;border-radius:8px;background:var(--accent);color:#fff;}
 .volt-grande:hover,.volt-grande:focus-visible{opacity:.92;}
 </style>
+<style>/* jogo: espaço da frase preenchido depois da resposta */
+.jg-esp.cheio{min-width:0;padding:0 .12em;border-bottom:2px solid var(--ok);color:var(--ok);font-weight:700;}</style>
 </head>
 <body class="notranslate">
 <div class="wrap">
@@ -2591,10 +2593,11 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   function criarNivel(n) {
     /* cinco perguntas ao acaso, sem repetir a mesma profissão (ou a mesma frase) no mesmo nível */
     var vistas = {}, esc5 = [];
-    baralhar(LISTAS[n - 1]).forEach(function (it) {
-      var k = it.t;
+    ordemMem(n, LISTAS[n - 1]).forEach(function (it) {
+      var k = chaveDe(it);
       if (esc5.length < 5 && !vistas[k]) { vistas[k] = 1; esc5.push(it); }
     });
+    esc5 = baralhar(esc5);
     var lista = esc5.map(function (it) { return copiar(gerar(it), n); });
     var alvos = alvosPosicao(lista.length, 3);
     lista.forEach(function (q, i) {
@@ -2614,6 +2617,35 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   var timer = null;
   var revisao = false, errosNivel = [], errosPorNivel = [[], [], []];
   var ID = 'o_que_fez_ontem', NOME = J.nome;
+  /* ----- memória das perguntas, guardada no telemóvel: sai primeiro o que o formando errou da última vez,
+     depois o que ainda não viu, depois o que viu há mais tempo (conta só a 1.ª resposta, não a da revisão) ----- */
+  function chaveDe(it) { return it.t; }
+  var MEM = {}, memSeq = 0, MEMK = 'jogo6455_' + ID + '_itens';
+  try {
+    var m0 = JSON.parse(window.localStorage.getItem(MEMK) || '{}'), k0;
+    if (m0 && typeof m0 === 'object' && !Array.isArray(m0)) {
+      for (k0 in m0) if (Object.prototype.hasOwnProperty.call(m0, k0) && Array.isArray(m0[k0]) && typeof m0[k0][1] === 'number' && isFinite(m0[k0][1])) {
+        MEM[k0] = [m0[k0][0] ? 1 : 0, m0[k0][1]];
+        if (m0[k0][1] > memSeq) memSeq = m0[k0][1];
+      }
+    }
+  } catch (e) { MEM = {}; memSeq = 0; }
+  function memRegistar(q, certa) {
+    MEM[q.n + '|' + q.src.chave] = [certa ? 1 : 0, ++memSeq];
+    try { window.localStorage.setItem(MEMK, JSON.stringify(MEM)); } catch (e) {}
+  }
+  function ordemMem(n, lista) {
+    var err = [], novas = [], vis = [];
+    baralhar(lista).forEach(function (it) {
+      var x = MEM[n + '|' + chaveDe(it)];
+      if (!x) novas.push(it); else if (x[0] === 0) err.push({ it: it, o: x[1] }); else vis.push({ it: it, o: x[1] });
+    });
+    function porOrdem(a, b) { return a.o - b.o; }
+    err.sort(porOrdem); vis.sort(porOrdem);
+    var meio = Math.max(5, Math.ceil(vis.length / 2));
+    vis = baralhar(vis.slice(0, meio)).concat(vis.slice(meio));
+    return err.map(function (x) { return x.it; }).concat(novas, vis.map(function (x) { return x.it; }));
+  }
   function lerRecorde() {
     try { var v = parseInt(window.localStorage.getItem('jogo6455_' + ID), 10); return isNaN(v) ? null : v; } catch (e) { return null; }
   }
@@ -2649,8 +2681,21 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   }
   function topo() {
     var t = $('.jg-barra', sec);
-    (t || sec).scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth', block: 'start' });
+    if (!t || !elCorpo || elCorpo.hidden) { (t || sec).scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth', block: 'start' }); return; }
+    /* sítio natural da barra: o início do corpo do jogo mais a margem (negativa) da barra */
+    var y = elCorpo.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) + (parseFloat(window.getComputedStyle(t).marginTop) || 0);
+    y = Math.max(0, Math.round(y));
+    try { window.scrollTo({ top: y, behavior: reduzir ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }
   }
+  /* depois de aparecer uma pergunta nova, os toques nas opções não contam durante 450 ms (toques repetidos sem querer) */
+  var trava = null, altMin = 0;
+  function travar() {
+    elItens.style.pointerEvents = 'none'; clearTimeout(trava);
+    trava = setTimeout(function () { elItens.style.pointerEvents = ''; }, 450);
+  }
+  /* a zona das perguntas não encolhe dentro de um nível: os botões de baixo não saltam para debaixo do dedo */
+  function segurarAltura() { var h = elItens.offsetHeight; if (h > altMin) { altMin = h; elItens.style.minHeight = h + 'px'; } }
+  function soltarAltura() { altMin = 0; elItens.style.minHeight = ''; }
   /* botão «Vocabulário»: só a tradução em inglês das palavras da frase que talvez não conheçam */
   function caixaVoc(v) {
     var box = document.createElement('div'); box.className = 'jg-voc';
@@ -2668,7 +2713,17 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   }
   function desenhar() {
     elItens.innerHTML = '';
-    qs.forEach(function (q, i) {
+    qs.forEach(function (q, i) { elItens.appendChild(cartaoDe(q, i)); });
+  }
+  /* na revisão, a pergunta errada volta ao fim da fila até sair certa (com a certa noutra posição) */
+  function repor(q) {
+    function pos(x) { return x.ops.map(function (o) { return !!o.ok; }).indexOf(true); }
+    var antes = pos(q), c, t = 0;
+    do { c = copiar(q.src, q.n); t++; } while (t < 20 && pos(c) === antes);
+    qs.push(c); TOTAL = qs.length;   /* a pergunta que volta soma um ao total do contador */
+    elItens.appendChild(cartaoDe(c, qs.length - 1));
+  }
+  function cartaoDe(q, i) {
       var c = document.createElement('div');
       c.className = 'jg-cartao'; c.setAttribute('data-i', String(i)); c.hidden = i !== 0;
       if (q.tipo === 'foto') {
@@ -2694,11 +2749,14 @@ p.instrucao,.instrucao{font-size:1.05rem;}
       q.btns = $$('.btn-op', ops);
       c.appendChild(ops);
       c.appendChild(fb);
-      elItens.appendChild(c);
-    });
+      return c;
   }
   function registar(q, certa, op) {
     q.resp = true; respondidas++;
+    /* depois da resposta, o espaço da frase fica com a forma correta: o formando lê a frase completa */
+    var esp = $('.jg-esp', q.cartao), cer0 = q.ops.filter(function (o) { return o.ok; })[0];
+    if (esp && cer0) { esp.textContent = cer0.t; esp.classList.add('cheio'); }
+    if (!revisao) memRegistar(q, certa);
     var p = 0, erro;
     if (q.tipo === 'risc') {
       erro = '<span class="err3"><span class="x">✗</span> ' + op.rb + '</span><span class="cer3">A frase certa é: ' + op.cb + '</span>';
@@ -2708,7 +2766,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     }
     if (revisao) {
       if (certa) { certas++; q.fb.innerHTML = '<span class="ok">✓ Certo!</span>'; }
-      else q.fb.innerHTML = erro;
+      else { q.fb.innerHTML = erro; repor(q); }
       atualizar(false);
       depoisDaResposta(q, certa);
       return;
@@ -2740,6 +2798,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     b.type = 'button'; b.textContent = 'Continuar';
     b.addEventListener('click', function () {
       if (!d.parentNode) return;
+      segurarAltura();
       d.parentNode.removeChild(d);
       elItens.style.pointerEvents = 'none';
       setTimeout(function () { elItens.style.pointerEvents = ''; }, 450);
@@ -2760,7 +2819,14 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     registar(q, certa, btn._op);
   }
   function avancar() {
-    if (respondidas >= TOTAL) { if (revisao) fimRevisao(); else fimDeNivel(); return; }
+    if (respondidas >= TOTAL) {
+      /* nível passado com erros: as erradas voltam antes do fim do nível; nível falhado: voltam em «Tentar outra vez» */
+      if (!revisao) { if (errosNivel.length && certas >= 3) reverNivel(); else fimDeNivel(); }
+      else if (revNivel) fimRevNivel();
+      else fimRevisao();
+      return;
+    }
+    segurarAltura(); travar();
     var prox = qs.filter(function (q) { return !q.resp; })[0];
     if (!prox) return;
     qs.forEach(function (q) { q.cartao.hidden = q !== prox; });
@@ -2775,6 +2841,8 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   function mostrarFim(html) {
     elItens.hidden = true; elInstr.hidden = true;
     elFim.innerHTML = html; elFim.hidden = false;
+    elFim.style.pointerEvents = 'none';
+    setTimeout(function () { elFim.style.pointerEvents = ''; }, 450);
     topo();
   }
   function fimDeNivel() {
@@ -2824,11 +2892,28 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     mostrarFim('<h3 class="jg-fim-t">Revisão concluída!</h3>' +
       '<div class="botoes"><button type="button" id="jg-outra">Jogar outra vez</button></div>');
   }
+  /* no fim das cinco perguntas de um nível, as erradas voltam (sem pontos) até saírem certas; só depois aparece o fim do nível */
+  var revNivel = false, guardado = null;
+  function reverNivel() {
+    guardado = { certas: certas, respondidas: respondidas };
+    revNivel = true;
+    abrirRevisao(errosNivel.map(function (q) { return copiar(q.src, q.n); }));
+  }
+  function fimRevNivel() {
+    gerac++; clearTimeout(timer);
+    revisao = false; revNivel = false; TOTAL = 5;
+    certas = guardado.certas; respondidas = guardado.respondidas; guardado = null;
+    fimDeNivel();
+  }
   function iniciarRevisao() {
     var todas = [];
     errosPorNivel.forEach(function (l) { l.forEach(function (q) { todas.push(copiar(q.src, q.n)); }); });
     if (!todas.length) return;
-    gerac++; clearTimeout(timer);
+    revNivel = false;
+    abrirRevisao(todas);
+  }
+  function abrirRevisao(todas) {
+    gerac++; clearTimeout(timer); soltarAltura(); travar();
     revisao = true; qs = todas; TOTAL = qs.length;
     certas = 0; respondidas = 0; seguidas = 0;
     elFim.hidden = true; elFim.innerHTML = '';
@@ -2839,7 +2924,8 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   }
   function iniciarNivel() {
     gerac++; clearTimeout(timer);
-    revisao = false; TOTAL = 5; errosNivel = [];
+    revisao = false; revNivel = false; guardado = null; TOTAL = 5; errosNivel = [];
+    soltarAltura(); travar();
     certas = 0; respondidas = 0; seguidas = 0; pontosNivel = 0;
     qs = criarNivel(nivel);
     elFim.hidden = true; elFim.innerHTML = '';
@@ -2863,7 +2949,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     else if (b.id === 'jg-repetir') { total -= pontosNivel; iniciarNivel(); }   /* os pontos de um nível por concluir não contam */
     else if (b.id === 'jg-outra') recomecar();
   });
-  window.__JOGO_TESTE = { criarNivel: criarNivel };
+  window.__JOGO_TESTE = { criarNivel: criarNivel, mem: function () { return MEM; }, chave: MEMK };
 })();
 
 
