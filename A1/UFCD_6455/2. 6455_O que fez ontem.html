@@ -1509,6 +1509,11 @@ p.instrucao,.instrucao{font-size:1.05rem;}
 </style>
 <style>/* jogo: espaço da frase preenchido depois da resposta */
 .jg-esp.cheio{min-width:0;padding:0 .12em;border-bottom:2px solid var(--ok);color:var(--ok);font-weight:700;}</style>
+<style>/* jogo: correções de ecrã, como nas «Profissões» */
+#jogo-pag .jg-fb{scroll-margin-bottom:12px;}
+#jogo-pag .jg-partilha a{min-height:44px;padding:10px 16px;font-size:1rem;}
+#jogo-pag .contagem{font-size:1rem;}
+@media (max-width:520px){#jogo-pag .jg-fb{margin-left:12px;margin-right:12px;}}</style>
 </head>
 <body class="notranslate">
 <div class="wrap">
@@ -2681,6 +2686,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
   }
   function topo() {
     var t = $('.jg-barra', sec);
+    if (!sec.offsetParent) return;   /* o formando mudou de aba: a página não se mexe */
     if (!t || !elCorpo || elCorpo.hidden) { (t || sec).scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth', block: 'start' }); return; }
     /* sítio natural da barra: o início do corpo do jogo mais a margem (negativa) da barra */
     var y = elCorpo.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) + (parseFloat(window.getComputedStyle(t).marginTop) || 0);
@@ -2789,6 +2795,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     var g = gerac;
     clearTimeout(timer);
     if (certa) {
+      try { q.fb.scrollIntoView({ block: 'nearest' }); } catch (e) {}   /* a mensagem do acerto fica sempre à vista */
       timer = setTimeout(function () { if (g === gerac) avancar(); }, 3000);
       return;
     }
@@ -2860,6 +2867,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
         '<div class="resultado ' + msg[1] + '">' + msg[0] + '</div>' +
         '<div class="botoes"><button type="button" id="jg-seguinte">Ir para o nível ' + (nivel + 1) + '</button></div>';
     } else {
+      total -= pontosNivel; pontosNivel = 0; atualizar(false);   /* os pontos de um nível por concluir não contam */
       var m2 = certas === 2 ? ['💪 Quase! Falta 1 certa para passar.', 'nivel-medio'] : ['📚 Tente novamente — vai conseguir!', 'nivel-baixo'];
       h = '<h3 class="jg-fim-t">Nível ' + nivel + ' por concluir</h3>' +
         '<div class="resultado ' + m2[1] + '">' + m2[0] + '</div>' +
