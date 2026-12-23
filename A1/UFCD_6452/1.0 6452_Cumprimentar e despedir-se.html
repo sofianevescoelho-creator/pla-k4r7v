@@ -435,6 +435,28 @@
 
   /* «Ainda faltam respostas.»: Verificar com tudo em branco */
   .resultado.nivel-vazio{background:#f8f0dd;border-color:#a8791f;color:#7a5610;}
+  /* Telemóvel (23 dez. 2026): nome por cima do balão, etiquetas do céu sem sobreposição, Exercício 1 sem espaços vazios */
+  @media (max-width:700px){
+    .dialogo{background:none;border:0;border-radius:0;padding:0;margin-bottom:36px;}
+    .dialogo:last-child{margin-bottom:0;}
+    .dialogo-img{border:0;padding:0;}
+    .dialogo .balao-linha{display:block;margin-bottom:10px;}
+    .dialogo .balao-linha:last-child{margin-bottom:0;}
+    .dialogo .quem{display:block;margin:0 0 3px;}
+    .dialogo .balao{width:fit-content;max-width:min(100%,300px);}
+    .leg-noite1,.leg-noite2{top:20%;}
+    .leg-dia{left:33%;top:64%;}
+    .leg-tarde{left:66.5%;top:64%;transform:translate(-50%,-50%);}
+    #lista-em .btn-op{min-height:44px;font-size:1rem;border-width:2px;border-color:var(--accent);}
+    #lista-em .btn-op.certa{border-color:var(--ok);}
+    #lista-em .btn-op.errada{border-color:var(--bad);}
+  }
+  @media (max-width:480px){
+    .item-em .frase{flex:0 0 auto;}
+  }
+  @media (max-width:360px){
+    #lista-em .btn-op{flex:1 1 auto;padding:7px 4px;white-space:nowrap;}
+  }
 </style>
 </head>
 <body class="notranslate">

@@ -111,6 +111,8 @@
   .resultado.nivel-alto{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);}
   .resultado.nivel-medio{background:#fbeedb;border-color:var(--accent);color:var(--accent-dark);}
   .resultado.nivel-baixo{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);}
+  /* «Ainda faltam respostas.»: Verificar com tudo em branco */
+  .resultado.nivel-vazio{background:#f8f0dd;border-color:#a8791f;color:#7a5610;}
   .progresso{display:flex;align-items:center;gap:12px;margin:14px 0 0;}
   .prog{flex:1 1 auto;height:8px;border-radius:99px;background:var(--bank-bg);overflow:hidden;}
   .prog-fill{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s;}
@@ -586,6 +588,8 @@ window.CLIPS_VOZ = {"03/06/1998.": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAA
   });
 
   /* ---------- Funções comuns dos exercícios ---------- */
+  var AVISO_VAZIO = { texto: 'Ainda faltam respostas.', nivel: 'nivel-vazio' };
+  function semRespostas(elCont) { return !!elCont && /^0\s*\//.test(elCont.textContent); }
   function mensagemResultado(certas, total) {
     var pct = Math.round((certas / total) * 100), msg, nivel;
     if (pct === 100) { msg = '🎉 Perfeito! Muito bem!'; nivel = 'nivel-alto'; }
@@ -754,6 +758,7 @@ window.CLIPS_VOZ = {"03/06/1998.": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAA
         else s.classList.add('errada');
       });
       var m = mensagemResultado(certas, total);
+      if (semRespostas(elCont)) m = AVISO_VAZIO;
       elRes.textContent = m.texto; elRes.className = 'resultado ' + m.nivel;
     });
     bM.addEventListener('click', function () {
@@ -839,6 +844,7 @@ window.CLIPS_VOZ = {"03/06/1998.": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAA
         else { op.classList.add('errada'); }
       });
       var m = mensagemResultado(certas, total);
+      if (semRespostas(elCont)) m = AVISO_VAZIO;
       elRes.textContent = m.texto; elRes.className = 'resultado ' + m.nivel;
     });
     bM.addEventListener('click', function () {
@@ -944,6 +950,7 @@ window.CLIPS_VOZ = {"03/06/1998.": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAA
         q.el.textContent = partes.join(' '); q.el.hidden = false;
       });
       var m = mensagemResultado(certas, total);
+      if (semRespostas(elCont)) m = AVISO_VAZIO;
       elRes.textContent = m.texto; elRes.className = 'resultado ' + m.nivel;
     });
     bM.addEventListener('click', function () {
