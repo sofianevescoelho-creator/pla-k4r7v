@@ -2857,7 +2857,9 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
       'Não olhe para o telemóvel do colega.']));
     /* «Ver uma ajuda»: as perguntas do A aparecem por cima do campo de cada uma (e as que não têm campo, no sítio delas) */
     var aj = el('div', 'ajudas'), w = el('div', 'sit-ajuda'), bA = el('button', 'sit-ver', 'Ver uma ajuda');
-    bA.type = 'button'; bA.setAttribute('aria-expanded', 'false'); w.appendChild(bA); aj.appendChild(w); sec.appendChild(aj);
+    bA.type = 'button'; bA.setAttribute('aria-expanded', 'false'); w.appendChild(bA); aj.appendChild(w);
+    aj.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(c.dlg, c.ctx)));   /* os dois alunos têm sempre o diálogo completo à mão (Sofia, 24 dez. 2026) */
+    sec.appendChild(aj);
     var f = el('div', 'ficha fi-esc'), grupos = [], qs = doPapel(c, 'e'), porQ = {};
     bA.addEventListener('click', function () {
       var abre = !f.classList.contains('com-aj'); f.classList.toggle('com-aj', abre);
@@ -2888,12 +2890,12 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
     qs.forEach(function (q, k) { if (k in porQ) campo(c.ficha[porQ[k]]); else f.appendChild(el('p', 'fi-q solta', q)); });
     sec.appendChild(f); sec.appendChild(bx); sec.appendChild(res);
     var fim = el('div', 'fi-fim'), aberto = false, erros = 0, ultimo = null;
-    function abrirFim() {
+    function abrirFim(acabou) {   /* a linha para trocar de papel só aparece com tudo certo ou com as soluções */
+      if (acabou && !fim.querySelector('.sit-fim')) fimTroca(fim);
       if (aberto) return; aberto = true;
       var d = el('div', 'ajudas');
       d.appendChild(ajuda('Ver o currículo', 'Esconder o currículo', [curriculo(c)]));
-      d.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(c.dlg, c.ctx)));
-      fim.appendChild(d); fimTroca(fim);
+      fim.insertBefore(d, fim.firstChild);
     }
     sec.appendChild(fim);
     bV.addEventListener('click', function () {
@@ -2908,8 +2910,8 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
       resultado(res, certas, grupos.length, vazias);
       if (vazias > 0 && vazias < grupos.length) res.textContent += ' Responda a tudo e toque outra vez em «Verificar».';
       if (vazias) return;
-      if (certas === grupos.length) { abrirFim(); return; }
-      /* com erros: pergunta outra vez; o currículo e o diálogo abrem à 2.ª tentativa errada (só conta quando a escolha é outra) */
+      if (certas === grupos.length) { abrirFim(true); return; }
+      /* com erros: pergunta outra vez; o currículo abre à 2.ª tentativa errada (só conta quando a escolha é outra) */
       res.textContent += ' Pergunte outra vez ao colega.';
       var k = grupos.map(function (ops) { return $('.btn-op.selecionada', ops).getAttribute('data-k'); }).join(',');
       if (k !== ultimo) { erros++; ultimo = k; }
@@ -2925,7 +2927,7 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
         });
       });
       res.className = 'resultado'; res.textContent = 'Soluções mostradas.';
-      bV.disabled = true; bM.disabled = true; abrirFim();
+      bV.disabled = true; bM.disabled = true; abrirFim(true);
     });
     bL.addEventListener('click', function () {
       grupos.forEach(function (ops) {

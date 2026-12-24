@@ -1918,7 +1918,10 @@ p.instrucao,.instrucao{font-size:1.05rem;}
       '3. Se não tem a certeza, pergunte outra vez. Por exemplo: «Então, vieram dez pessoas?» O colega responde: «Sim, vieram.» ou «Não, vieram onze.»',
       '4. Toque nas quatro frases verdadeiras sobre ' + (c.jantar ? 'o jantar' : 'a festa') + ' do colega. Depois, toque em «Verificar».',
       'Não mostre o telemóvel ao colega.']));
-    sec.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', linhas(c.perg.map(function (p) { return '— ' + p; })).concat(aParte('Não percebeu a resposta?', ['Podias repetir, por favor?']), aParte('Não tem a certeza? Por exemplo:', c.conf))));
+    var ajs = el('div', 'ajudas');
+    ajs.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', linhas(c.perg.map(function (p) { return '— ' + p; })).concat(aParte('Não percebeu a resposta?', ['Podias repetir, por favor?']), aParte('Não tem a certeza? Por exemplo:', c.conf))));
+    ajs.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(dialogo(c), c.ctx || D.ctx)));   /* os dois alunos têm sempre o diálogo completo à mão (Sofia, 24 dez. 2026) */
+    sec.appendChild(ajs);
     var box = el('div', 'sin-ops fds-ops');
     c.ops.forEach(function (o, i) {
       var b = el('button', '', o[0]); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-i', i);
@@ -1932,9 +1935,8 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     });
     sec.appendChild(box);
     var bt = el('div', 'botoes'), bV = el('button', 'verificar', 'Verificar'); bV.type = 'button'; bt.appendChild(bV); sec.appendChild(bt);
-    var res = el('p', 'qp-res'), fim = el('div'), erros = 0, dlg = null, ultimo = null;
+    var res = el('p', 'qp-res'), fim = el('div');
     res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite'); sec.appendChild(res); sec.appendChild(fim);
-    function poeDlg() { if (!dlg) { dlg = ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(dialogo(c), c.ctx || D.ctx), 'depois'); fim.appendChild(dlg); } }
     function verRes() { var r = res.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) res.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     bV.addEventListener('click', function () {
       var bs = [].slice.call(box.querySelectorAll('button')), sel = bs.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
@@ -1948,13 +1950,9 @@ p.instrucao,.instrucao{font-size:1.05rem;}
       if (!mal) {
         box.classList.add('fechado'); bs.forEach(function (b) { b.disabled = true; if (b.getAttribute('aria-pressed') === 'true') b.classList.add('certa'); });
         bV.disabled = true; res.className = 'qp-res certa'; res.textContent = '✓ Muito bem!';
-        poeDlg(); fimTroca(fim);
+        fimTroca(fim);
       } else {
         res.className = 'qp-res errada'; res.textContent = '✗ Há ' + POR_EXT[mal] + '. Pergunte outra vez ao colega.';
-        /* só conta como nova tentativa quando a escolha é outra */
-        var k = sel.map(function (b) { return b.getAttribute('data-i'); }).sort().join(',');
-        if (k !== ultimo) { erros++; ultimo = k; }
-        if (erros >= 2) { poeDlg(); fimTroca(fim); }
       }
       verRes();
     });
