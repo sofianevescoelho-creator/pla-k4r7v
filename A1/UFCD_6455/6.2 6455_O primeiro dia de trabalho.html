@@ -2674,6 +2674,7 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
     sec.appendChild(caixa([el('p', '', c.textoB), el('p', '', 'Antes de começar, leia as quatro perguntas em baixo.'), lista('ol', 'sit-passos', passosB(c)), el('p', '', 'Não olhe para o telemóvel do colega.')]));
     var aj = el('div', 'ajudas');
     aj.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', linhas(c.dlg.filter(function (x, i) { return i % 2 === 1; })).concat(aParte('Não percebeu?', ['Podia repetir, por favor?', 'Podia repetir a regra, por favor?']))));
+    aj.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', falas(c)));   /* os dois alunos têm sempre o diálogo completo à mão (Sofia, 24 dez. 2026) */
     sec.appendChild(aj);
 
     var f = c.ela;
@@ -2700,8 +2701,7 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
       var x = tits[i].querySelector('.ce-x'); if (x) tits[i].removeChild(x); }
     var bt = el('div', 'botoes'), bV = el('button', 'verificar', 'Verificar'); bV.type = 'button'; bt.appendChild(bV); sec.appendChild(bt);
     var res = el('p', 'qp-res'), fim = el('div'); res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite'); sec.appendChild(res); sec.appendChild(fim);
-    var mexeu = true, dlgPosto = false, erros = 0, ultimo = null;
-    function poeDialogo() { if (dlgPosto) return; dlgPosto = true; fim.insertBefore(ajuda('Ver o diálogo', 'Esconder o diálogo', falas(c), 'depois'), fim.firstChild); }
+    var mexeu = true;
     function juntar(l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0]; }
     bV.addEventListener('click', function () {
       var e = [], vaz = [];
@@ -2719,16 +2719,11 @@ Array.prototype.slice.call(document.querySelectorAll('img[data-img]')).forEach(f
       if (e.length) {
         res.className = 'qp-res errada';
         res.textContent = '✗ Há ' + (e.length > 1 ? 'erros nas perguntas ' + juntar(e) : 'um erro na pergunta ' + e[0]) + '. Pergunte outra vez ao colega.';
-        /* só conta como nova tentativa quando a escolha é outra */
-        var k = grupos.map(function (g) { return g.querySelector('button[aria-pressed="true"]').getAttribute('data-i'); }).join(',');
-        if (k !== ultimo) { erros++; ultimo = k; }
-        if (erros >= 2) { poeDialogo(); if (!fim.querySelector('.sit-fim')) fimTroca(fim); }
         return;
       }
-      poeDialogo();
       grupos.forEach(function (g) { g.classList.add('fechado'); g.querySelectorAll('button').forEach(function (b) { b.disabled = true; }); });
       bV.disabled = true; res.className = 'qp-res certa'; res.textContent = '✓ Muito bem!';
-      if (!fim.querySelector('.sit-fim')) fimTroca(fim);
+      fimTroca(fim);
     });
   }
 
