@@ -953,6 +953,7 @@ p.instrucao,.instrucao{font-size:1.05rem;}
 /* ===== v5 ===== */
 /* linha de contexto dos diálogos (12.2) */
 .sit-dlg p.ctx{margin:0 0 10px;font-size:1.02rem;line-height:1.45;color:var(--ink);}
+#painel-sit .sit-dlg p.ctx{position:static;background:none;box-shadow:none;padding:0;border-radius:0;margin:0 0 10px;}
 /* Situação 2 («Sou o técnico») e Situação 3: marcas depois de «Verificar» / «Copiar o texto» */
 .ce-x{color:var(--bad);font-weight:700;}
 .ce-vazio{outline:2px dashed var(--vazio);outline-offset:0;background:var(--vazio-bg);border-radius:10px;padding:8px;}
@@ -2456,7 +2457,10 @@ p.instrucao,.instrucao{font-size:1.05rem;}
       'Não mostre o telemóvel ao colega.']));
     var qs = dialogo(c, true).filter(function (f) { return f[0] === 'Aluno A'; }).map(function (f) { return '— ' + f[1]; });
     var aj = linhas(qs).concat([el('p', 'aj-rep', 'Não percebeu a resposta?'), el('p', '', '— Podias repetir, por favor?')]);
-    sec.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', aj));
+    var ajs = el('div', 'ajudas');
+    ajs.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', aj));
+    ajs.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(dialogo(c, true), D.ctx)));   /* os dois alunos têm sempre o diálogo completo à mão (Sofia, 24 dez. 2026) */
+    sec.appendChild(ajs);
     var box = el('div', 'sin-ops fds-ops');
     c.ops.forEach(function (o, i) {
       var b = el('button', '', o[0]); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-i', i);
@@ -2470,11 +2474,9 @@ p.instrucao,.instrucao{font-size:1.05rem;}
     });
     sec.appendChild(box);
     var bt = el('div', 'botoes'), bV = el('button', 'verificar', 'Verificar'); bV.type = 'button'; bt.appendChild(bV); sec.appendChild(bt);
-    var res = el('p', 'qp-res'), fim = el('div'), erros = 0, mexeu = true, dlg = null;
+    var res = el('p', 'qp-res'), fim = el('div'), mexeu = true;
     res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite'); sec.appendChild(res); sec.appendChild(fim);
-    function poeDlg() { if (!dlg) { dlg = ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(dialogo(c, true), D.ctx), 'depois'); fim.appendChild(dlg); } }
     function verRes() { var r = res.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) res.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-    var ultimo = null;
     bV.addEventListener('click', function () {
       var bs = [].slice.call(box.querySelectorAll('button')), sel = bs.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
       bs.forEach(function (b) { b.classList.remove('mal'); });
@@ -2487,12 +2489,9 @@ p.instrucao,.instrucao{font-size:1.05rem;}
       if (!mal) {
         box.classList.add('fechado'); bs.forEach(function (b) { b.disabled = true; if (b.getAttribute('aria-pressed') === 'true') b.classList.add('certa'); });
         bV.disabled = true; res.className = 'qp-res certa'; res.textContent = '✓ Muito bem!';
-        poeDlg(); fimTroca(fim);
+        fimTroca(fim);
       } else {
         res.className = 'qp-res errada'; res.textContent = '✗ Há ' + mal + (mal === 1 ? ' frase errada' : ' frases erradas') + '. Pergunte outra vez ao colega.';
-        /* só conta como nova tentativa quando as quatro frases são outras: desligar e voltar a ligar a mesma frase não conta */
-        var k = sel.map(function (b) { return b.getAttribute('data-i'); }).sort().join(',');
-        if (k !== ultimo) { erros++; ultimo = k; } if (erros >= 2) poeDlg();
       }
       verRes();
     });

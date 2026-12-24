@@ -1974,9 +1974,11 @@ window.SIT3 = {"perg": ["Qual é a tua profissão?", "Onde é que trabalhas?", "
   montar('sit1', D1,
     function (D, c, sec) {   /* Aluno A: pergunta */
       sec.appendChild(caixa(['1. Faça quatro perguntas ao colega sobre o trabalho:<ul class="cx-lista"><li>se trabalha de dia ou de noite</li><li>onde trabalha</li><li>se fala com os clientes</li><li>o que faz</li></ul>', 'Não sabe fazer as perguntas? Toque em «Ver uma ajuda».', '2. Pergunte «És…?». Se o colega responde «Não, não sou.», pergunte «És…?» com outra profissão.', '3. Toque na profissão do colega.', 'Não olhe para o telemóvel do colega.']));
-      sec.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', linhas(D.perg.map(function (p) { return '— ' + p; }).concat(['— És…?'])).concat(aParte('Não percebeu a resposta?', ['Podias repetir, por favor?']))));
-      var gr = el('div', 'qp-grelha'), res = el('p', 'qp-res'), fim = el('div'), erros1 = 0, dlg1 = null;
-      function poeDlg1() { if (!dlg1) { dlg1 = ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(dialogo1(c), D1.ctx), 'depois'); fim.appendChild(dlg1); } }
+      var ajs = el('div', 'ajudas');
+      ajs.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', linhas(D.perg.map(function (p) { return '— ' + p; }).concat(['— És…?'])).concat(aParte('Não percebeu a resposta?', ['Podias repetir, por favor?']))));
+      ajs.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(dialogo1(c), D1.ctx)));   /* os dois alunos têm sempre o diálogo completo à mão (Sofia, 24 dez. 2026) */
+      sec.appendChild(ajs);
+      var gr = el('div', 'qp-grelha'), res = el('p', 'qp-res'), fim = el('div');
       res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite');
       function verRes() { var r = res.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) res.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       D.grelha.forEach(function (g) {
@@ -1985,9 +1987,8 @@ window.SIT3 = {"perg": ["Qual é a tua profissão?", "Onde é que trabalhas?", "
           if (g[0] === c[0]) {
             b.classList.add('certa'); gr.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
             res.className = 'qp-res certa'; res.textContent = '✓ Muito bem!';
-            poeDlg1();
             fimTroca(fim); verRes();
-          } else { b.classList.add('errada'); b.disabled = true; res.className = 'qp-res errada'; res.textContent = '✗ Não é. Pergunte outra vez ao colega.'; erros1++; if (erros1 >= 2) poeDlg1(); verRes(); }
+          } else { b.classList.add('errada'); b.disabled = true; res.className = 'qp-res errada'; res.textContent = '✗ Não é. Pergunte outra vez ao colega.'; verRes(); }
         });
         gr.appendChild(b);
       });
@@ -2062,7 +2063,10 @@ window.SIT3 = {"perg": ["Qual é a tua profissão?", "Onde é que trabalhas?", "
       var ajNos = linhas(D.perg.map(function (p, i) { return '— ' + (i ? '' : 'Bom dia. ') + p; }).concat(['— Um momento, por favor.']))
         .concat(aParte('Depois de «Verificar»:', ['Já está. Tem alguma pergunta?']), aParte('O utente pergunta se há cursos:', [D.curso[c[5] ? 0 : 1]]),
           c[5] ? [] : aParte('O utente diz o número:', ['Muito bem. Depois ligamos-lhe.']), aParte('Não percebeu a resposta?', ['Podia repetir, por favor?']));
-      sec.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', ajNos));
+      var ajs = el('div', 'ajudas');
+      ajs.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', ajNos));
+      ajs.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(dialogo2(c), ctx2(c))));   /* os dois alunos têm sempre o diálogo completo à mão (Sofia, 24 dez. 2026) */
+      sec.appendChild(ajs);
       var g0 = grupoBotoes('qp-grelha ce-prof', D.agora, false, function (b, g) { b.appendChild(imagem(g[0], g[2])); b.appendChild(el('span', '', g[1])); });
       var g1 = grupoBotoes('qp-grelha ce-prof', D.quer, false, function (b, g) { b.appendChild(imagem(g[0], g[2])); b.appendChild(el('span', '', g[1])); });
       var g2 = grupoBotoes('sin-ops', D.linguas, true, function (b, t) { b.textContent = t; });
@@ -2086,9 +2090,7 @@ window.SIT3 = {"perg": ["Qual é a tua profissão?", "Onde é que trabalhas?", "
       grupos.forEach(function (g, i) { g.addEventListener('mudou', function () { res.className = 'qp-res'; res.textContent = ''; tirarMarca(i); mexeu = true; }); });
       var mexeu = true;
       function igual(a, b) { a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function (v, i) { return v === b[i]; }); }
-      var erros = 0, dlgPosto = false;
-      function poeDialogo() { if (dlgPosto) return; dlgPosto = true; fim.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', falasC(dialogo2(c), ctx2(c)), 'depois')); }
-      function fecharTudo() { poeDialogo(); var t = fim.querySelector('.depois'); if (t) fim.appendChild(t); fimTroca(fim); }
+      function fecharTudo() { fimTroca(fim); }
       bV.addEventListener('click', function () {
         if (inA.value.trim() && !/\d/.test(inA.value)) { res.className = 'qp-res vazio'; res.textContent = 'Escreva o número com algarismos. Por exemplo: 8.'; return; }
         var m = grupos.map(function (g) { return g.marcados(); });
@@ -2103,7 +2105,6 @@ window.SIT3 = {"perg": ["Qual é a tua profissão?", "Onde é que trabalhas?", "
           if (e.length) {
             res.className = 'qp-res errada';
             res.textContent = '✗ Há ' + (e.length > 1 ? 'erros nas perguntas ' + juntar(e) : 'um erro na pergunta ' + e[0]) + '. Pergunte outra vez ao utente.' + (vaz.length ? ' Ainda faltam respostas.' : '');
-            if (mexeu) { erros++; mexeu = false; } if (erros >= 2) poeDialogo();
           } else { res.className = 'qp-res vazio'; res.textContent = 'Ainda faltam respostas.'; }
           return;
         }
@@ -2120,7 +2121,7 @@ window.SIT3 = {"perg": ["Qual é a tua profissão?", "Onde é que trabalhas?", "
           var lab = el('label', 'tel-l', 'Número de telemóvel do utente:'), inp = el('input', 'tel-in');
           inp.type = 'tel'; inp.inputMode = 'numeric'; inp.autocomplete = 'off'; inp.id = 'tel-' + D.casos.indexOf(c); lab.htmlFor = inp.id;
           var bt2 = el('div', 'botoes'), bN = el('button', 'verificar', 'Verificar'); bN.type = 'button'; bt2.appendChild(bN);
-          var erros2 = 0, res2 = el('p', 'qp-res'); res2.setAttribute('role', 'status'); res2.setAttribute('aria-live', 'polite');
+          var res2 = el('p', 'qp-res'); res2.setAttribute('role', 'status'); res2.setAttribute('aria-live', 'polite');
           fim.appendChild(lab); fim.appendChild(inp); fim.appendChild(bt2); fim.appendChild(res2);
           inp.addEventListener('input', function () { res2.className = 'qp-res'; res2.textContent = ''; inp.classList.remove('mal', 'ce-vazio-in'); mexeu2 = true; });
           var mexeu2 = true;
@@ -2131,7 +2132,7 @@ window.SIT3 = {"perg": ["Qual é a tua profissão?", "Onde é que trabalhas?", "
               bN.disabled = true; inp.disabled = true; res2.className = 'qp-res certa'; res2.textContent = '✓ Muito bem!';
               fim.appendChild(el('p', 'diga', 'Diga: <b>«Muito bem. Depois ligamos-lhe.»</b>'));
               fecharTudo();
-            } else { inp.classList.add('mal'); res2.className = 'qp-res errada'; res2.textContent = '✗ O número não está correto. Peça ao utente para repetir.'; if (mexeu2) { erros2++; mexeu2 = false; } if (erros2 >= 2) poeDialogo(); }
+            } else { inp.classList.add('mal'); res2.className = 'qp-res errada'; res2.textContent = '✗ O número não está correto. Peça ao utente para repetir.'; }
           });
         }
       });
