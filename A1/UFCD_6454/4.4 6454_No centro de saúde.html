@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-PT" translate="no">
 <head>
+<meta name="format-detection" content="telephone=no">
 <meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1515,6 +1516,68 @@ section.exercicio > .som.ouvir{margin:0 0 6px;}
   @media (max-width:600px){ .tabs .tab-btn{flex:1 1 30%;} }
 </style>
 
+<style>
+#painel-sit .sit-pil{display:inline-block;margin:0 0 12px;padding:3px 16px;border-radius:999px;background:var(--accent);border:1px solid var(--accent);color:#fff;font-size:1.05rem;font-weight:700;line-height:1.5}
+/* Situações em pares, dez. 2026 */
+#painel-sit .sit-papel{max-width:520px;}
+#painel-sit .sit-papel button[data-papel="s"]{grid-column:1 / -1;}
+#painel-sit .sit-aviso{margin:12px 0 0;font-weight:700;color:var(--vazio);}
+#painel-sit .sit-aviso:empty{display:none;}
+#painel-sit .sit-exemplo{margin:0 0 20px;}
+#painel-sit .sit-exemplo .sit-ajuda{margin:0;}
+#painel-sit .sit-cx .sit-passos{margin:10px 0 0;padding-left:26px;}
+#painel-sit .sit-cx .sit-passos li{margin:7px 0 0;padding-left:2px;}
+#painel-sit .sit-cx .sit-passos + p{margin-top:10px;}
+#painel-sit .poso-ver{margin:0 0 20px;}
+#painel-sit .ajudas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;}
+#painel-sit .ajudas .sit-ajuda{margin:0;}
+#painel-sit .ajudas .sit-ajuda:has(> .sit-dlg:not([hidden])){flex-basis:100%;}
+#painel-sit .sit-dlg .qn{color:var(--accent-dark);}
+#painel-sit .sit-dlg p.aj-rep{color:var(--muted);margin-top:12px;}
+#painel-sit .sit-dlg p.aj-rep + p{margin-top:2px;}
+#painel-sit .sit-dlg p.aj-fim{margin-top:18px;}
+#painel-sit .sit-dlg p.ctx{margin:0 0 8px;}
+#painel-sit .pg-t{margin:16px 0 8px;font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .pg-ops{display:flex;flex-wrap:wrap;gap:8px;max-width:560px;border-radius:12px;}
+#painel-sit .pg-ops button{font-family:inherit;font-size:1.05rem;min-height:46px;padding:8px 14px;border-radius:10px;border:2px solid var(--border);background:var(--paper);color:var(--ink);cursor:pointer;line-height:1.3;text-align:left;}
+#painel-sit .pg-ops.col{flex-direction:column;align-items:stretch;}
+#painel-sit .pg-ops button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff;}
+#painel-sit .pg-ops button.bem{border-color:var(--ok);background:var(--ok);color:#fff;}
+#painel-sit .pg-ops button.mal{border-color:var(--bad);background:var(--bad);color:#fff;}
+#painel-sit .pg-ops button.bem::before{content:"✓ ";} #painel-sit .pg-ops button.mal::before{content:"✗ ";}
+#painel-sit .pg-ops button:disabled{cursor:default;} #painel-sit .pg-ops button:disabled:not(.bem):not(.mal){opacity:.6;}
+#painel-sit .pg-ops.vazio{outline:2px dashed var(--vazio);outline-offset:5px;}
+#painel-sit .sit-perg .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;}
+#painel-sit .sit-bt{font-family:inherit;font-size:1.02rem;font-weight:700;min-height:46px;padding:8px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:0;}
+#painel-sit .sit-bt.sec{background:var(--paper);color:var(--accent-dark);font-weight:400;}
+#painel-sit .sit-bt:disabled{opacity:.5;cursor:default;}
+#painel-sit .sit-res{margin:14px 0 0;min-height:1.5em;font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .sit-res.certa{color:var(--ok);} #painel-sit .sit-res.errada{color:var(--bad);} #painel-sit .sit-res.vazio{color:var(--vazio);}
+#painel-sit .sit-dep .sit-ajuda{margin:10px 0 0;}
+#painel-sit .gd{margin:0;padding:14px 16px;}
+#painel-sit .gd > p.fl{margin:14px 0 0;} #painel-sit .gd > p.fl:first-child{margin-top:0;}
+#painel-sit .gd .gd-a{margin:14px 0 0;padding-left:12px;border-left:4px solid var(--accent);}
+#painel-sit .gd .gd-pista{margin:0 0 6px;color:var(--muted);}
+#painel-sit .gd .gd-a .fl{margin:0;}
+#painel-sit .gd .gd-ver{font-family:inherit;font-size:1rem;min-height:44px;padding:6px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--accent-dark);cursor:pointer;}
+#painel-sit .gd p.gd-fim{margin:20px 0 0;font-weight:700;color:var(--accent-dark);}
+#painel-sit .gd .gd-fimrep{margin:12px 0 0;}
+#painel-sit .gd [hidden]{display:none !important;}
+#painel-sit .sit-med.peq{max-width:150px;margin:10px 0 0;} #painel-sit .sit-med.peq figcaption{font-size:.95rem;}
+#painel-sit .agd{max-width:420px;margin:0 0 18px;border:2px solid var(--accent);border-radius:10px;overflow:hidden;background:#fff;}
+#painel-sit .agd .agd-t{margin:0;padding:8px 14px;background:var(--accent);color:#fff;font-weight:700;}
+#painel-sit .agd .agd-v{margin:0;padding:9px 14px;display:flex;justify-content:space-between;font-size:1.08rem;} #painel-sit .agd .agd-v + .agd-v{border-top:1px solid var(--border);}
+#painel-sit .ag-num{white-space:nowrap;}
+#painel-sit .agd .agd-n{margin:0;padding:8px 14px;border-top:1px solid var(--border);color:var(--muted,#5b5b50);font-size:.98rem;}
+#painel-sit .sit-onde{margin:0 0 10px;font-weight:700;color:var(--accent);}
+#painel-sit .sit-exemplo .sit-ajuda + .sit-ajuda{margin-top:10px;}
+#painel-sit .sit-outro{margin:14px 0 0;} #painel-sit .gd .gd-fimrep{display:flex;flex-wrap:wrap;gap:10px;} #painel-sit .gd-fimrep .sit-outro{margin:0;}
+#painel-sit .gd-a .sit-ecras{grid-template-columns:minmax(0,1fr);max-width:340px;margin:0 0 10px;}
+#painel-sit .sit-ecras .mc{position:absolute;border:3px solid #ffd21f;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none;} #painel-sit .bloco > .sit-ecras{margin:0 0 20px;}
+#painel-sit .ec-w{position:relative;} #painel-sit .ec-op{margin:4px 0 6px;font-size:1.05rem;font-weight:700;text-align:center;color:var(--ink);}
+#painel-sit .glossario:not(.aberto) .gl:not(:last-child)::after{content:"\00a0·";color:var(--muted);}   /* o ponto fica sempre no fim da linha */
+#painel-sit .sit-passos .sit-ecras{margin:10px 0 18px -22px;max-width:360px;grid-template-columns:minmax(0,1fr);}
+</style>
 </head>
 <body class="notranslate">
 <div class="wrap">
@@ -1525,7 +1588,7 @@ section.exercicio > .som.ouvir{margin:0 0 6px;}
 <nav class="tabs" role="tablist" aria-label="Secções"><button class="tab-btn active" id="tab-mc" role="tab" aria-selected="true" aria-controls="painel-mc" data-painel="mc" type="button" tabindex="0">Marcar uma consulta</button><button class="tab-btn" id="tab-nv" role="tab" aria-selected="false" aria-controls="painel-nv" data-painel="nv" type="button" tabindex="-1">Não há vagas</button><button class="tab-btn" id="tab-p1" role="tab" aria-selected="false" aria-controls="painel-p1" data-painel="p1" type="button" tabindex="-1">Praticar</button><button class="tab-btn" id="tab-sit" role="tab" aria-selected="false" aria-controls="painel-sit" data-painel="sit" type="button" tabindex="-1">Situações</button><button class="tab-btn" id="tab-sin" role="tab" aria-selected="false" aria-controls="painel-sin" data-painel="sin" type="button" tabindex="-1">Síntese</button></nav>
 
 <div class="tab-panel ativo" id="painel-mc" role="tabpanel" aria-labelledby="tab-mc">
-<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: clique em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>marcar uma consulta</b><span class="gl-en" hidden><i lang="en">to book an appointment</i></span></span></span> <span class="gl"><span class="gl-w"><b>o médico de família</b><span class="gl-en" hidden><i lang="en">GP (family doctor)</i></span></span></span> <span class="gl"><span class="gl-w"><b>a vaga</b><span class="gl-en" hidden><i lang="en">(free) slot</i></span></span></span> <span class="gl"><span class="gl-w"><b>com antecedência</b><span class="gl-en" hidden><i lang="en">in advance</i> <span class="gl-av">— Deve chegar com trinta minutos de antecedência. = <i lang="en">You should arrive thirty minutes early.</i></span></span></span></span></div></div></section>
+<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>marcar uma consulta</b><span class="gl-en" hidden><i lang="en">to book an appointment</i></span></span></span> <span class="gl"><span class="gl-w"><b>o médico de família</b><span class="gl-en" hidden><i lang="en">GP (family doctor)</i></span></span></span> <span class="gl"><span class="gl-w"><b>a vaga</b><span class="gl-en" hidden><i lang="en">(free) slot</i></span></span></span> <span class="gl"><span class="gl-w"><b>com antecedência</b><span class="gl-en" hidden><i lang="en">in advance</i> <span class="gl-av">— Deve chegar com quinze minutos de antecedência. = <i lang="en">You should arrive fifteen minutes early.</i></span></span></span></span></div></div></section>
 <section class="bloco"><h2 class="tit-bloco">À entrada</h2>
 <figure class="foto-rua"><img data-img="entrada" alt="Ao balcão do centro de saúde, um funcionário de óculos estende a mão para receber a senha que um homem lhe dá. O homem tem a outra mão na garganta. Ao fundo, a sala de espera." width="1536" height="1024"></figure>
 <p class="dial-contexto">Um homem está no centro de saúde. Tem uma senha e chega a vez dele.</p>
@@ -1538,14 +1601,14 @@ section.exercicio > .som.ouvir{margin:0 0 6px;}
 <div class="balao-linha b"><span class="fala"><span class="quem">Paciente</span><span class="corpo-fala"><span class="balao">Sim, é bastante urgente... Dói-me muito a garganta.</span></span></span></div>
 <div class="balao-linha a"><span class="fala"><span class="quem">Funcionário</span><span class="corpo-fala"><span class="balao">Há uma vaga hoje às quatro e meia. Pode ser?</span></span></span></div>
 <div class="balao-linha b"><span class="fala"><span class="quem">Paciente</span><span class="corpo-fala"><span class="balao">Perfeitamente.</span></span></span></div>
-<div class="balao-linha a"><span class="fala"><span class="quem">Funcionário</span><span class="corpo-fala"><span class="balao">Deve chegar com trinta minutos de antecedência.</span></span></span></div>
+<div class="balao-linha a"><span class="fala"><span class="quem">Funcionário</span><span class="corpo-fala"><span class="balao">Deve chegar com quinze minutos de antecedência.</span></span></span></div>
 <div class="balao-linha b"><span class="fala"><span class="quem">Paciente</span><span class="corpo-fala"><span class="balao">Com certeza. Obrigado e até logo.</span></span></span></div>
 <div class="balao-linha a"><span class="fala"><span class="quem">Funcionário</span><span class="corpo-fala"><span class="balao">Bom dia!</span></span></span></div>
 </div>
 </section>
 </div>
 <div class="tab-panel" id="painel-nv" role="tabpanel" aria-labelledby="tab-nv">
-<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: clique em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>estar inscrito(a)</b><span class="gl-en" hidden><i lang="en">to be registered</i></span></span></span> <span class="gl"><span class="gl-w"><b>no caso de piorar</b><span class="gl-en" hidden><i lang="en">if you get worse</i></span></span></span> <span class="gl"><span class="gl-w"><b>a consulta aberta</b> <span class="gl-av gl-sempre">(nem todos os centros de saúde têm)</span><span class="gl-en" hidden><i lang="en">same-day walk-in appointment</i></span></span></span> <span class="gl"><span class="gl-w"><b>por ordem de chegada</b><span class="gl-en" hidden><i lang="en">first come, first served</i></span></span></span></div></div></section>
+<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>estar inscrito(a)</b><span class="gl-en" hidden><i lang="en">to be registered</i></span></span></span> <span class="gl"><span class="gl-w"><b>no caso de piorar</b><span class="gl-en" hidden><i lang="en">if you get worse</i></span></span></span> <span class="gl"><span class="gl-w"><b>a consulta aberta</b> <span class="gl-av gl-sempre">(nem todos os centros de saúde têm)</span><span class="gl-en" hidden><i lang="en">appointment for an urgent problem, usually on the same day</i></span></span></span> <span class="gl"><span class="gl-w"><b>por ordem de chegada</b><span class="gl-en" hidden><i lang="en">first come, first served</i></span></span></span></div></div></section>
 <section class="bloco"><h2 class="tit-bloco">Não há vagas</h2>
 <figure class="foto-rua"><img data-img="vagas" alt="Ao balcão do centro de saúde, uma secretária de óculos entrega um cartão a um homem de camisola amarela, que tem um lenço de papel na outra mão." width="1536" height="1024"></figure>
 <p class="dial-contexto">Um homem vai à secretaria do centro de saúde. Quer marcar uma consulta.</p>
@@ -1566,9 +1629,9 @@ section.exercicio > .som.ouvir{margin:0 0 6px;}
 <section class="bloco exercicio" id="ex-1" data-tipo="ligar"><div class="ex-cab"><h2 class="ex-t">Exercício 1</h2></div><p class="instrucao">Ligue cada explicação à palavra correta.</p><div class="ligar" data-multi="0"><svg class="lg-svg" aria-hidden="true" focusable="false"></svg><div class="lg-col lg-esq"><button type="button" class="lg-it lg-e" data-r="1" aria-pressed="false"><span class="lg-txt"><span class="n-q">1.</span> O papel com o número da sua vez.</span></button><button type="button" class="lg-it lg-e" data-r="3" aria-pressed="false"><span class="lg-txt"><span class="n-q">2.</span> Uma hora livre para uma consulta.</span></button><button type="button" class="lg-it lg-e" data-r="4" aria-pressed="false"><span class="lg-txt"><span class="n-q">3.</span> Antes da hora.</span></button><button type="button" class="lg-it lg-e" data-r="5" aria-pressed="false"><span class="lg-txt"><span class="n-q">4.</span> O nome da pessoa já está na lista deste centro de saúde.</span></button><button type="button" class="lg-it lg-e" data-r="6" aria-pressed="false"><span class="lg-txt"><span class="n-q">5.</span> Quem vem mais cedo entra primeiro.</span></button></div><div class="lg-col lg-dir"><button type="button" class="lg-it lg-d" data-id="6" data-cor="1" aria-pressed="false"><span class="lg-txt"><span class="n-q">A)</span> por ordem de chegada</span></button><button type="button" class="lg-it lg-d" data-id="4" data-cor="2" aria-pressed="false"><span class="lg-txt"><span class="n-q">B)</span> com antecedência</span></button><button type="button" class="lg-it lg-d" data-id="3" data-cor="3" aria-pressed="false"><span class="lg-txt"><span class="n-q">C)</span> a vaga</span></button><button type="button" class="lg-it lg-d" data-id="1" data-cor="4" aria-pressed="false"><span class="lg-txt"><span class="n-q">D)</span> a senha</span></button><button type="button" class="lg-it lg-d" data-id="5" data-cor="5" aria-pressed="false"><span class="lg-txt"><span class="n-q">E)</span> estar inscrito</span></button></div></div><p class="lg-aria sr-only" aria-live="polite"></p><div class="botoes"><button type="button" class="verificar">Verificar</button><button type="button" class="secundario mostrar">Mostrar soluções</button><button type="button" class="secundario limpar">Limpar</button></div><div class="resultado" role="status" aria-live="polite"></div><div class="progresso"><span class="prog"><span class="prog-fill"></span></span><span class="contagem">0 / 0</span></div></section>
 </div>
 <div class="tab-panel" id="painel-sit" role="tabpanel" aria-labelledby="tab-sit">
-<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: clique em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>remarcar</b><span class="gl-en" hidden><i lang="en">to reschedule</i></span></span></span> <span class="gl"><span class="gl-w"><b>as análises</b><span class="gl-en" hidden><i lang="en">(medical) tests</i></span></span></span></div></div></section>
-<section class="bloco"><p class="instrucao">Trabalhe com um colega. Escolham o mesmo número. Um colega é o paciente e o outro é a secretária.</p><div class="sit-ajuda sit-exemplo"></div><div class="sit-num"><button type="button" data-n="0" aria-pressed="false">1</button><button type="button" data-n="1" aria-pressed="false">2</button><button type="button" data-n="2" aria-pressed="false">3</button><button type="button" data-n="3" aria-pressed="false">4</button><button type="button" data-n="4" aria-pressed="false">5</button><button type="button" data-n="5" aria-pressed="false">6</button></div><div class="sit-papel"><button type="button" data-papel="paciente" aria-pressed="false">Sou o paciente</button><button type="button" data-papel="sec" aria-pressed="false">Sou a secretária</button></div></section>
-<div class="sit-conteudo" hidden></div>
+<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>a secretaria</b><span class="gl-en" hidden><i lang="en">reception (desk), office</i></span></span></span> <span class="gl"><span class="gl-w"><b>a secretária</b><span class="gl-en" hidden><i lang="en">receptionist</i></span></span></span> <span class="gl"><span class="gl-w"><b>a vaga</b><span class="gl-en" hidden><i lang="en">(free) slot</i></span></span></span> <span class="gl"><span class="gl-w"><b>A vaga serve?</b><span class="gl-en" hidden><i lang="en">Does this slot work for you?</i></span></span></span> <span class="gl"><span class="gl-w"><b>o número de utente</b><span class="gl-en" hidden><i lang="en">(national) health service number</i></span></span></span> <span class="gl"><span class="gl-w"><b>remarcar</b><span class="gl-en" hidden><i lang="en">to reschedule</i></span></span></span> <span class="gl"><span class="gl-w"><b>com antecedência</b><span class="gl-en" hidden><i lang="en">in advance, early</i></span></span></span> <span class="gl"><span class="gl-w"><b>trazer</b><span class="gl-en" hidden><i lang="en">to bring</i></span></span></span> <span class="gl"><span class="gl-w"><b>as análises</b><span class="gl-en" hidden><i lang="en">lab tests (blood, urine…)</i></span></span></span> <span class="gl"><span class="gl-w"><b>As melhoras!</b><span class="gl-en" hidden><i lang="en">Get well soon!</i></span></span></span></div></div></section>
+<div class="sit-par" id="sit-cs"><section class="bloco"><span class="sit-pil">Situação 1</span><p class="instrucao">Trabalhe com um colega. Escolham o mesmo número. O Aluno A é a secretária e começa a conversa. O Aluno B é o paciente. Depois, troquem de papel e escolham outro número.<br>Está sozinho(a)? Escolha um número e toque em «Sozinho(a)».</p><div class="sit-exemplo"></div><div class="sit-num"><button type="button" data-n="0" aria-pressed="false">1</button><button type="button" data-n="1" aria-pressed="false">2</button><button type="button" data-n="2" aria-pressed="false">3</button><button type="button" data-n="3" aria-pressed="false">4</button><button type="button" data-n="4" aria-pressed="false">5</button><button type="button" data-n="5" aria-pressed="false">6</button></div><div class="sit-papel"><button type="button" data-papel="a" aria-pressed="false">Aluno A: sou o(a) secretário(a)</button><button type="button" data-papel="b" aria-pressed="false">Aluno B: sou o(a) paciente</button><button type="button" data-papel="s" aria-pressed="false">Sozinho(a): sou o(a) paciente</button></div><p class="sit-aviso" role="status" aria-live="polite"></p></section>
+<div class="sit-conteudo" hidden></div></div>
 </div>
 <div class="tab-panel" id="painel-sin" role="tabpanel" aria-labelledby="tab-sin">
 <section class="bloco"><h2 class="tit-bloco">1. Pedir uma consulta</h2><ul class="fr-l"><li>Queria marcar uma consulta.</li><li>Queria uma consulta para esta semana. Há vaga?</li><li>Precisava de marcar uma consulta para a minha filha.</li><li>Não me sinto bem. É possível uma consulta hoje?</li><li>Posso remarcar a consulta de quinta-feira?</li></ul></section><section class="bloco"><h2 class="tit-bloco">2. A secretária pergunta</h2><ul class="fr-l"><li>Está inscrito neste centro de saúde?</li><li>É urgente?</li><li>Deseja a consulta para quando?</li><li>Prefere de manhã ou à tarde?</li></ul></section><section class="bloco"><h2 class="tit-bloco">3. A secretária responde</h2><ul class="fr-l"><li>Há uma vaga hoje às quatro e meia.</li><li>Há vaga amanhã às quatro da tarde.</li><li>Esta semana já não há vagas.</li><li>Pode vir à consulta aberta. <span class="nota-s">(Nem todos os centros de saúde têm.)</span></li><li>Pode pedir a marcação por <i>e-mail</i>.</li></ul></section>
@@ -1934,138 +1997,207 @@ function iniciarConstruir(sec) {
 })();
 </script>
 
+<script>window.SIT_PARES = [{"id": "sit-cs", "nomes": {"A": "Secretária", "B": "Paciente"}, "eu": "B", "outro": "a secretária", "aparte": {"A": [["Não percebeu?", ["Desculpe, podia repetir, por favor?"]], ["Não sabe a resposta?", ["Desculpe, não sei."]]], "B": [["Não percebeu?", ["Desculpe, podia repetir, por favor?"]], ["Não sabe a resposta?", ["Desculpe, não sei."]]]}, "exemplo": [["A", "Bom dia. Em que posso ajudar?"], ["B", "Bom dia. Queria marcar uma consulta para o meu filho. Tem dores de barriga."], ["A", "Qual é o número de utente dele?"], ["B", "É o <span class=\"ag-num\">234 567 891</span>."], ["A", "Há vaga na segunda às 10h00. Pode ser?"], ["B", "Não posso. Só posso na sexta."], ["A", "Há vaga na sexta às 9h00. Pode ser?"], ["B", "Pode ser. Muito obrigada. Bom dia!"], ["A", "De nada. As melhoras!"]], "casos": [{"a": {"cx": ["Trabalha na secretaria de um centro de saúde. O seu colega é o paciente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "passos": ["Comece a conversa: «Bom dia. Em que posso ajudar?»", "Oiça o paciente. Depois, pergunte qual é o número de utente.", "Diga a primeira vaga da agenda e pergunte: «Pode ser?»", "O paciente não pode? Oiça quando pode. Diga a vaga que serve ao paciente e pergunte: «Pode ser?»", "Se o paciente pergunta onde é a consulta, responda.", "O paciente agradece. Diga: «De nada. As melhoras!»"], "depois": ["Não olhe para o telemóvel do colega."], "agenda": ["Agenda: vagas desta semana", [["Terça", "9h00"], ["Quarta", "16h30"], ["Sexta", "15h00"]], "As outras horas estão ocupadas."], "frases": ["Em que posso ajudar?", "Qual é o seu número de utente?", "Há vaga… Pode ser?", "É na…"], "inst": "Oiça o paciente e escolha a opção correta.", "q": [["Qual é o número de utente?", ["<span class=\"ag-num\">245 830 069</span>", "<span class=\"ag-num\">245 830 096</span>", "<span class=\"ag-num\">245 813 096</span>"], 2], ["Que vaga serve ao paciente?", ["Terça, 9h00", "Quarta, 16h30", "Sexta, 15h00"], 1]], "dados": ["🚪 consulta: sala 3"]}, "b": {"cx": ["Está na secretaria do centro de saúde. <span style=\"white-space:nowrap\">Dói-lhe</span> um ouvido e precisa de marcar uma consulta. <b>Só pode à tarde, na quarta ou na quinta.</b>", "O seu número de utente é o <b class=\"ag-num\">245 813 096</b>.", "A secretária começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "passos": ["Diga «bom dia». Peça uma consulta e diga o que tem.", "Diga o número de utente.", "Oiça a vaga. Não pode? Diga que não pode e diga quando pode.", "A vaga serve? Diga «pode ser» e pergunte onde é a consulta.", "Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "frases": ["Queria marcar uma consulta.", "Dói-me…", "É o…", "Não posso. Só posso…", "Pode ser.", "Onde é a consulta?"], "inst": "Oiça a secretária e escolha a opção correta.", "q": [["Quando é a consulta?", ["na quarta às 16h30", "na quinta às 16h30", "na quinta às 15h30"], 0], ["Onde é a consulta?", ["na sala 13", "na sala 3", "na sala 6"], 1]]}, "dlg": [["A", "Bom dia. Em que posso ajudar?"], ["B", "Bom dia. Queria marcar uma consulta. <span style=\"white-space:nowrap\">Dói-me</span> um ouvido."], ["A", "Qual é o seu número de utente?"], ["B", "É o <span class=\"ag-num\">245 813 096</span>."], ["A", "Há vaga na terça às 9h00. Pode ser?", "Diga a primeira vaga da agenda:", "Há vaga na … às … . Pode ser?"], ["B", "Não posso. Só posso à tarde, na quarta ou na quinta.", "A vaga não serve?"], ["A", "Há vaga na quarta às 16h30. Pode ser?", "O paciente não pode? Diga a vaga que serve ao paciente:", "Há vaga na … às … . Pode ser?"], ["B", "Pode ser. Onde é a consulta?", "A vaga serve?"], ["A", "É na sala 3.", "Se o paciente pergunta onde é a consulta:"], ["B", "Muito obrigado(a). Bom dia!", "No fim:"], ["A", "De nada. As melhoras!", "No fim:"]], "s": {"cx": ["Está na secretaria do centro de saúde. <span style=\"white-space:nowrap\">Dói-lhe</span> um ouvido e precisa de marcar uma consulta. <b>Só pode à tarde, na quarta ou na quinta.</b>", "O seu número de utente é o <b class=\"ag-num\">245 813 096</b>.", "Não use <i>tu</i>."], "passos": ["Diga «bom dia». Peça uma consulta e diga o que tem.", "Diga o número de utente: <span class=\"ag-num\">245 813 096</span>.", "Esta vaga não serve. Diga que não pode e diga quando pode.", "Esta vaga serve. Diga «pode ser» e pergunte onde é a consulta.", "Agradeça e diga «bom dia»."]}}, {"a": {"cx": ["Trabalha na secretaria de um centro de saúde. O seu colega é o paciente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "passos": ["Comece a conversa: «Boa tarde. Em que posso ajudar?»", "Oiça o paciente. Depois, pergunte qual é o número de utente da filha.", "Pergunte se prefere de manhã ou à tarde.", "Veja a agenda. Diga a vaga que serve ao paciente e pergunte: «Pode ser?» O paciente não pode? Diga outra vaga.", "Se o paciente pergunta quando deve chegar, responda.", "O paciente agradece. Diga: «De nada. As melhoras!»"], "depois": ["Não olhe para o telemóvel do colega."], "agenda": ["Agenda: vagas desta semana", [["Quinta", "10h00"], ["Quinta", "15h00"], ["Sexta", "9h00"]], "As outras horas estão ocupadas."], "frases": ["Em que posso ajudar?", "Qual é o número de utente dela?", "Prefere de manhã ou à tarde?", "Há vaga… Pode ser?", "Deve chegar…"], "inst": "Oiça o paciente e escolha a opção correta.", "q": [["Qual é o número de utente?", ["<span class=\"ag-num\">318 624 750</span>", "<span class=\"ag-num\">318 642 750</span>", "<span class=\"ag-num\">318 642 705</span>"], 1], ["Que vaga serve ao paciente?", ["Quinta, 10h00", "Quinta, 15h00", "Sexta, 9h00"], 0]], "dados": ["⏱️ chegar com 15 minutos de antecedência"]}, "b": {"cx": ["Está na secretaria do centro de saúde. Precisa de marcar uma consulta para a sua filha. Ela tem tosse. <b>Só pode de manhã. Na sexta não pode.</b>", "O número de utente da sua filha é o <b class=\"ag-num\">318 642 750</b>.", "A secretária começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "passos": ["Diga «boa tarde». Peça uma consulta para a sua filha e diga o que ela tem.", "Diga o número de utente da sua filha.", "Responda à pergunta da secretária: diga quando pode e quando não pode.", "Oiça a vaga. Não pode? Diga que não pode e pergunte se há outra vaga.", "A vaga serve? Diga «pode ser» e pergunte quando é preciso chegar.", "Agradeça e diga «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "frases": ["Precisava de marcar uma consulta para a minha filha.", "É o…", "Só posso… Mas na… não posso.", "Não posso. Há outra vaga?", "Pode ser.", "Quando devo chegar?"], "inst": "Oiça a secretária e escolha a opção correta.", "q": [["Quando é a consulta?", ["na quinta às 11h00", "na quarta às 10h00", "na quinta às 10h00"], 2], ["Quando deve chegar?", ["com 5 minutos de antecedência", "com 15 minutos de antecedência", "com 30 minutos de antecedência"], 1]]}, "dlg": [["A", "Boa tarde. Em que posso ajudar?"], ["B", "Boa tarde. Precisava de marcar uma consulta para a minha filha. Tem tosse."], ["A", "Qual é o número de utente dela?"], ["B", "É o <span class=\"ag-num\">318 642 750</span>."], ["A", "Prefere de manhã ou à tarde?"], ["B", "Só posso de manhã. Mas na sexta não posso."], ["A", "Há vaga na quinta às 10h00. Pode ser?", "Diga a vaga que serve ao paciente:", "Há vaga na … às … . Pode ser?"], ["B", "Pode ser. Quando devo chegar?", "A vaga serve?", "", ["A vaga não serve?", "Não posso. Há outra vaga?"]], ["A", "Deve chegar com quinze minutos de antecedência.", "Se o paciente pergunta quando deve chegar:", "", ["O paciente não pode? Diga outra vaga:", "Há vaga na … às … . Pode ser?"]], ["B", "Muito obrigado(a). Boa tarde!", "No fim:"], ["A", "De nada. As melhoras!", "No fim:"]], "s": {"cx": ["Está na secretaria do centro de saúde. Precisa de marcar uma consulta para a sua filha. Ela tem tosse. <b>Só pode de manhã. Na sexta não pode.</b>", "O número de utente da sua filha é o <b class=\"ag-num\">318 642 750</b>.", "Não use <i>tu</i>."], "passos": ["Diga «boa tarde». Peça uma consulta para a sua filha e diga o que ela tem.", "Diga o número de utente da sua filha: <span class=\"ag-num\">318 642 750</span>.", "Responda à pergunta da secretária: diga quando pode e quando não pode.", "Esta vaga serve. Diga «pode ser» e pergunte quando é preciso chegar.", "Agradeça e diga «boa tarde»."], "frases": ["Precisava de marcar uma consulta para a minha filha.", "É o…", "Só posso… Mas na… não posso.", "Pode ser.", "Quando devo chegar?"]}}, {"a": {"cx": ["Trabalha na secretaria de um centro de saúde. O seu colega é o paciente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "passos": ["Comece a conversa: «Bom dia. Em que posso ajudar?»", "Oiça o paciente. Depois, responda «Pode.» e pergunte qual é o número de utente.", "Diga a primeira vaga da agenda e pergunte: «Pode ser?»", "O paciente não pode? Oiça quando pode. Diga a vaga que serve ao paciente e pergunte: «Pode ser?»", "O paciente agradece. Diga: «De nada. Bom dia!»"], "depois": ["Não olhe para o telemóvel do colega."], "agenda": ["Agenda: vagas desta semana", [["Quarta", "15h30"], ["Quinta", "9h30"], ["Sexta", "9h30"]], "As outras horas estão ocupadas."], "frases": ["Em que posso ajudar?", "Qual é o seu número de utente?", "Há vaga… Pode ser?"], "inst": "Oiça o paciente e escolha a opção correta.", "q": [["Qual é o número de utente?", ["<span class=\"ag-num\">176 905 327</span>", "<span class=\"ag-num\">176 950 327</span>", "<span class=\"ag-num\">176 950 372</span>"], 0], ["Que vaga serve ao paciente?", ["Quarta, 15h30", "Quinta, 9h30", "Sexta, 9h30"], 2]]}, "b": {"cx": ["Está na secretaria do centro de saúde. Tem uma consulta na quinta às 10h00, mas não pode vir. Precisa de remarcar a consulta. <b>Só pode de manhã, na quarta ou na sexta.</b>", "O seu número de utente é o <b class=\"ag-num\">176 905 327</b>.", "A secretária começa a conversa. Antes de começar, leia a pergunta em baixo.", "Não use <i>tu</i>."], "passos": ["Diga «bom dia». Diga quando é a sua consulta e que não pode vir. Pergunte se pode remarcar.", "Diga o número de utente.", "Oiça a vaga. Não pode? Diga que não pode e diga quando pode.", "A vaga serve? Diga «pode ser», agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "frases": ["Tenho uma consulta na quinta…", "Posso remarcar?", "É o…", "Não posso. Só posso…", "Pode ser."], "inst": "Oiça a secretária e escolha a opção correta.", "q": [["Quando é a nova consulta?", ["na sexta às 10h30", "na sexta às 9h30", "na quarta às 9h30"], 1]]}, "dlg": [["A", "Bom dia. Em que posso ajudar?"], ["B", "Bom dia. Tenho uma consulta na quinta às 10h00, mas não posso vir. Posso remarcar?"], ["A", "Pode. Qual é o seu número de utente?"], ["B", "É o <span class=\"ag-num\">176 905 327</span>."], ["A", "Há vaga na quarta às 15h30. Pode ser?", "Diga a primeira vaga da agenda:", "Há vaga na … às … . Pode ser?"], ["B", "Não posso. Só posso de manhã, na quarta ou na sexta.", "A vaga não serve?"], ["A", "Há vaga na sexta às 9h30. Pode ser?", "O paciente não pode? Diga a vaga que serve ao paciente:", "Há vaga na … às … . Pode ser?"], ["B", "Pode ser. Muito obrigado(a). Bom dia!", "A vaga serve?"], ["A", "De nada. Bom dia!", "No fim:"]], "s": {"cx": ["Está na secretaria do centro de saúde. Tem uma consulta na quinta às 10h00, mas não pode vir. Precisa de remarcar a consulta. <b>Só pode de manhã, na quarta ou na sexta.</b>", "O seu número de utente é o <b class=\"ag-num\">176 905 327</b>.", "Não use <i>tu</i>."], "passos": ["Diga «bom dia». Diga quando é a sua consulta e que não pode vir. Pergunte se pode remarcar.", "Diga o número de utente: <span class=\"ag-num\">176 905 327</span>.", "Esta vaga não serve. Diga que não pode e diga quando pode.", "Esta vaga serve. Diga «pode ser», agradeça e diga «bom dia»."]}}, {"a": {"cx": ["Trabalha na secretaria de um centro de saúde. O seu colega é o paciente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "passos": ["Comece a conversa: «Boa tarde. Em que posso ajudar?»", "Oiça o paciente. Depois, pergunte qual é o número de utente.", "Diga a primeira vaga da agenda e pergunte: «Pode ser?»", "O paciente não pode? Oiça quando pode. Diga a vaga que serve ao paciente e pergunte: «Pode ser?»", "Se o paciente pergunta onde é a consulta, responda.", "O paciente agradece. Diga: «De nada. Boa tarde!»"], "depois": ["Não olhe para o telemóvel do colega."], "agenda": ["Agenda: vagas desta semana", [["Terça", "18h30"], ["Quarta", "18h30"], ["Sexta", "15h00"]], "As outras horas estão ocupadas."], "frases": ["Em que posso ajudar?", "Qual é o seu número de utente?", "Há vaga… Pode ser?", "É no…"], "inst": "Oiça o paciente e escolha a opção correta.", "q": [["Qual é o número de utente?", ["<span class=\"ag-num\">402 517 836</span>", "<span class=\"ag-num\">402 517 863</span>", "<span class=\"ag-num\">402 571 863</span>"], 1], ["Que vaga serve ao paciente?", ["Terça, 18h30", "Quarta, 18h30", "Sexta, 15h00"], 1]], "dados": ["🏢 consulta: 2.º andar"]}, "b": {"cx": ["Está na secretaria do centro de saúde. Tem os resultados das análises e precisa de marcar uma consulta para esta semana. <b>Só pode depois das 18h00, na quarta ou na sexta.</b>", "O seu número de utente é o <b class=\"ag-num\">402 517 863</b>.", "A secretária começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "passos": ["Diga «boa tarde». Peça uma consulta para esta semana e diga que tem os resultados das análises.", "Diga o número de utente.", "Oiça a vaga. Não pode? Diga que não pode e diga quando pode.", "A vaga serve? Diga «pode ser» e pergunte onde é a consulta.", "Agradeça e diga «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "frases": ["Queria marcar uma consulta para esta semana.", "Tenho os resultados…", "É o…", "Não posso. Só posso…", "Pode ser.", "Onde é a consulta?"], "inst": "Oiça a secretária e escolha a opção correta.", "q": [["Quando é a consulta?", ["na quarta às 18h30", "na sexta às 18h30", "na sexta às 19h30"], 0], ["Onde é a consulta?", ["no primeiro andar", "no terceiro andar", "no segundo andar"], 2]]}, "dlg": [["A", "Boa tarde. Em que posso ajudar?"], ["B", "Boa tarde. Queria marcar uma consulta para esta semana. Tenho os resultados das análises."], ["A", "Qual é o seu número de utente?"], ["B", "É o <span class=\"ag-num\">402 517 863</span>."], ["A", "Há vaga na terça às 18h30. Pode ser?", "Diga a primeira vaga da agenda:", "Há vaga na … às … . Pode ser?"], ["B", "Não posso. Só posso depois das 18h00, na quarta ou na sexta.", "A vaga não serve?"], ["A", "Há vaga na quarta às 18h30. Pode ser?", "O paciente não pode? Diga a vaga que serve ao paciente:", "Há vaga na … às … . Pode ser?"], ["B", "Pode ser. Onde é a consulta?", "A vaga serve?"], ["A", "É no segundo andar.", "Se o paciente pergunta onde é a consulta:"], ["B", "Muito obrigado(a). Boa tarde!", "No fim:"], ["A", "De nada. Boa tarde!", "No fim:"]], "s": {"cx": ["Está na secretaria do centro de saúde. Tem os resultados das análises e precisa de marcar uma consulta para esta semana. <b>Só pode depois das 18h00, na quarta ou na sexta.</b>", "O seu número de utente é o <b class=\"ag-num\">402 517 863</b>.", "Não use <i>tu</i>."], "passos": ["Diga «boa tarde». Peça uma consulta para esta semana e diga que tem os resultados das análises.", "Diga o número de utente: <span class=\"ag-num\">402 517 863</span>.", "Esta vaga não serve. Diga que não pode e diga quando pode.", "Esta vaga serve. Diga «pode ser» e pergunte onde é a consulta.", "Agradeça e diga «boa tarde»."]}}, {"a": {"cx": ["Trabalha na secretaria de um centro de saúde. O seu colega é o paciente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "passos": ["Comece a conversa: «Bom dia. Em que posso ajudar?»", "Oiça o paciente. Depois, pergunte qual é o número de utente da mãe.", "Pergunte para quando deseja a consulta.", "Veja a agenda. Diga a vaga que serve ao paciente e pergunte: «Pode ser?» O paciente não pode? Diga outra vaga.", "Se o paciente pergunta o que deve trazer, responda.", "O paciente agradece. Diga: «De nada. As melhoras!»"], "depois": ["Não olhe para o telemóvel do colega."], "agenda": ["Agenda: vagas desta semana", [["Quarta", "14h30"], ["Quinta", "9h00"], ["Quinta", "15h00"]], "As outras horas estão ocupadas."], "frases": ["Em que posso ajudar?", "Qual é o número de utente dela?", "Deseja a consulta para quando?", "Há vaga… Pode ser?", "Deve trazer…"], "inst": "Oiça o paciente e escolha a opção correta.", "q": [["Qual é o número de utente?", ["<span class=\"ag-num\">539 284 012</span>", "<span class=\"ag-num\">539 248 012</span>", "<span class=\"ag-num\">539 248 021</span>"], 0], ["Que vaga serve ao paciente?", ["Quarta, 14h30", "Quinta, 9h00", "Quinta, 15h00"], 0]], "dados": ["📋 trazer a lista dos medicamentos da mãe"]}, "b": {"cx": ["Está na secretaria do centro de saúde. Precisa de marcar uma consulta para a sua mãe. Ela tem dores nas costas. <b>Só pode na quarta à tarde.</b>", "O número de utente da sua mãe é o <b class=\"ag-num\">539 284 012</b>.", "A secretária começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "passos": ["Diga «bom dia». Peça uma consulta para a sua mãe e diga o que ela tem.", "Diga o número de utente da sua mãe.", "Responda à pergunta da secretária: diga quando pode.", "Oiça a vaga. Não pode? Diga que não pode e pergunte se há outra vaga.", "A vaga serve? Diga «pode ser» e pergunte o que é preciso trazer.", "Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "frases": ["Queria marcar uma consulta para a minha mãe.", "É o…", "Só posso…", "Não posso. Há outra vaga?", "Pode ser.", "O que é que devo trazer?"], "inst": "Oiça a secretária e escolha a opção correta.", "q": [["Quando é a consulta?", ["na quarta às 15h30", "na quarta às 14h30", "na quarta às 16h30"], 1], ["O que é que deve trazer?", ["o resultado das análises", "a receita dos medicamentos", "a lista dos medicamentos"], 2]]}, "dlg": [["A", "Bom dia. Em que posso ajudar?"], ["B", "Bom dia. Queria marcar uma consulta para a minha mãe. Tem dores nas costas."], ["A", "Qual é o número de utente dela?"], ["B", "É o <span class=\"ag-num\">539 284 012</span>."], ["A", "Deseja a consulta para quando?"], ["B", "Só posso na quarta à tarde."], ["A", "Há vaga na quarta às 14h30. Pode ser?", "Diga a vaga que serve ao paciente:", "Há vaga na … às … . Pode ser?"], ["B", "Pode ser. O que é que devo trazer?", "A vaga serve?", "", ["A vaga não serve?", "Não posso. Há outra vaga?"]], ["A", "Deve trazer a lista dos medicamentos dela.", "Se o paciente pergunta o que deve trazer:", "", ["O paciente não pode? Diga outra vaga:", "Há vaga na … às … . Pode ser?"]], ["B", "Muito obrigado(a). Bom dia!", "No fim:"], ["A", "De nada. As melhoras!", "No fim:"]], "s": {"cx": ["Está na secretaria do centro de saúde. Precisa de marcar uma consulta para a sua mãe. Ela tem dores nas costas. <b>Só pode na quarta à tarde.</b>", "O número de utente da sua mãe é o <b class=\"ag-num\">539 284 012</b>.", "Não use <i>tu</i>."], "passos": ["Diga «bom dia». Peça uma consulta para a sua mãe e diga o que ela tem.", "Diga o número de utente da sua mãe: <span class=\"ag-num\">539 284 012</span>.", "Responda à pergunta da secretária: diga quando pode.", "Esta vaga serve. Diga «pode ser» e pergunte o que é preciso trazer.", "Agradeça e diga «bom dia»."], "frases": ["Queria marcar uma consulta para a minha mãe.", "É o…", "Só posso…", "Pode ser.", "O que é que devo trazer?"]}}, {"a": {"cx": ["Trabalha na secretaria de um centro de saúde. O seu colega é o paciente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "passos": ["Comece a conversa: «Bom dia. Em que posso ajudar?»", "Oiça o paciente. Depois, pergunte qual é o número de utente.", "Diga a primeira vaga de amanhã e pergunte: «Pode ser?»", "O paciente diz que é urgente? Diga a vaga de hoje e pergunte: «Pode ser?»", "Se o paciente pergunta com quem é a consulta, responda.", "O paciente agradece. Diga: «De nada. As melhoras!»"], "depois": ["Não olhe para o telemóvel do colega."], "agenda": ["Agenda: vagas", [["Hoje", "17h30 (só casos urgentes)"], ["Amanhã", "9h00"], ["Amanhã", "16h30"]], "As outras horas estão ocupadas."], "frases": ["Em que posso ajudar?", "Qual é o seu número de utente?", "Há vaga… Pode ser?", "É com…"], "inst": "Oiça o paciente e escolha a opção correta.", "q": [["O que é que o paciente tem?", ["febre alta e dores no corpo", "febre alta e muita tosse", "dores no corpo e muita tosse"], 1], ["Qual é o número de utente?", ["<span class=\"ag-num\">261 783 495</span>", "<span class=\"ag-num\">261 738 495</span>", "<span class=\"ag-num\">261 738 459</span>"], 2]], "dados": ["🩺 consulta: Dra. Carla"]}, "b": {"cx": ["Está na secretaria do centro de saúde. Tem febre alta e muita tosse. <b>É urgente: precisa de uma consulta para hoje.</b>", "O seu número de utente é o <b class=\"ag-num\">261 738 459</b>.", "A secretária começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "passos": ["Diga «bom dia». Peça uma consulta e diga o que tem.", "Diga o número de utente.", "Oiça a vaga. Não é para hoje? Diga que é urgente e pergunte se é possível uma consulta hoje.", "A vaga serve? Diga «pode ser» e pergunte com quem é a consulta.", "Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "frases": ["Queria marcar uma consulta.", "Tenho…", "É o…", "É urgente. É possível…?", "Pode ser.", "Com quem é a consulta?"], "inst": "Oiça a secretária e escolha a opção correta.", "q": [["Quando é a consulta?", ["hoje às 16h30", "hoje às 18h30", "hoje às 17h30"], 2], ["Com quem é a consulta?", ["com a Dra. Marta", "com a Dra. Carla", "com a Dra. Sara"], 1]]}, "dlg": [["A", "Bom dia. Em que posso ajudar?"], ["B", "Bom dia. Queria marcar uma consulta. Tenho febre alta e muita tosse."], ["A", "Qual é o seu número de utente?"], ["B", "É o <span class=\"ag-num\">261 738 459</span>."], ["A", "Há vaga amanhã às 9h00. Pode ser?", "Diga a primeira vaga de amanhã:", "Há vaga amanhã às … . Pode ser?"], ["B", "É urgente. É possível uma consulta hoje?", "A vaga não é para hoje?"], ["A", "Há vaga hoje às 17h30. Pode ser?", "É urgente? Diga a vaga de hoje:", "Há vaga hoje às 17h30. Pode ser?"], ["B", "Pode ser. Com quem é a consulta?", "A vaga serve?"], ["A", "É com a Dra. Carla.", "Se o paciente pergunta com quem é a consulta:"], ["B", "Muito obrigado(a). Bom dia!", "No fim:"], ["A", "De nada. As melhoras!", "No fim:"]], "s": {"cx": ["Está na secretaria do centro de saúde. Tem febre alta e muita tosse. <b>É urgente: precisa de uma consulta para hoje.</b>", "O seu número de utente é o <b class=\"ag-num\">261 738 459</b>.", "Não use <i>tu</i>."], "passos": ["Diga «bom dia». Peça uma consulta e diga o que tem.", "Diga o número de utente: <span class=\"ag-num\">261 738 459</span>.", "Esta vaga não é para hoje. Diga que é urgente e pergunte se é possível uma consulta hoje.", "Esta vaga serve. Diga «pode ser» e pergunte com quem é a consulta.", "Agradeça e diga «bom dia»."]}}]}];</script>
 <script>
-/* ---------- Aba Situações: a agenda da secretária, em pares ---------- */
+/* ===== Situações em pares da 6454: Aluno A, Aluno B e Sozinho(a) (dez. 2026). Os textos estão em window.SIT_PARES ===== */
 (function () {
   'use strict';
-  var painel = document.getElementById('painel-sit');
-  if (!painel) return;
-  /* S = secretária, P = paciente. vagas: [dia, hora]; certo: índices das vagas que servem */
-  var SIT = [
-    { cartao: 'Dói-lhe um ouvido e precisa de marcar uma consulta. <b>Só pode ter a consulta à tarde.</b>', num: '245 813 096', de: '',
-      vagas: [['Segunda', '9h00'], ['Quarta', '16h30'], ['Sexta', '10h00']], certo: [1],
-      dlg: [['S', 'Bom dia. Em que posso ajudar?'], ['P', 'Bom dia. Queria marcar uma consulta. Dói-me um ouvido.'], ['S', 'Qual é o seu número de utente?'], ['P', 'É o 245 813 096.'], ['S', 'Há vaga na segunda às 9h00. Pode ser?'], ['P', 'Não posso. Só posso à tarde.'], ['S', 'Então, na quarta às 16h30.'], ['P', 'Pode ser. Obrigado(a).'], ['S', 'De nada. Até quarta.']] },
-    { cartao: 'A sua filha tem tosse e precisa de marcar uma consulta para ela. <b>Só pode ir à consulta de manhã.</b>', num: '318 642 750', de: ' da filha',
-      vagas: [['Terça', '15h00'], ['Quinta', '10h00'], ['Sexta', '17h00']], certo: [1],
-      dlg: [['S', 'Boa tarde. Em que posso ajudar?'], ['P', 'Boa tarde. Precisava de marcar uma consulta para a minha filha. Tem tosse.'], ['S', 'Qual é o número de utente dela?'], ['P', 'É o 318 642 750.'], ['S', 'Prefere de manhã ou à tarde?'], ['P', 'De manhã, por favor. À tarde não posso.'], ['S', 'Há vaga na quinta às 10h00.'], ['P', 'Pode ser. Obrigado(a).'], ['S', 'De nada. Até quinta.']] },
-    { cartao: 'Tem uma consulta na quinta às 10h00, mas na quinta não pode ir. <b>Precisa de remarcar a consulta para outro dia.</b>', num: '176 905 324', de: '',
-      vagas: [['Quarta', '9h30'], ['Quinta', '11h30'], ['Quinta', '16h00']], certo: [0],
-      dlg: [['S', 'Bom dia. Em que posso ajudar?'], ['P', 'Bom dia. Tenho uma consulta na quinta às 10h00, mas na quinta não posso. Posso remarcar?'], ['S', 'Pode. Qual é o seu número de utente?'], ['P', 'É o 176 905 324.'], ['S', 'Há vaga na quarta às 9h30. Pode ser?'], ['P', 'Pode ser. Obrigado(a).'], ['S', 'De nada. Até quarta.']] },
-    { cartao: 'Tem os resultados das análises e precisa de marcar uma consulta. <b>Só pode ter a consulta depois das 18h00.</b>', num: '402 517 863', de: '',
-      vagas: [['Terça', '12h30'], ['Quarta', '15h00'], ['Sexta', '18h30']], certo: [2],
-      dlg: [['S', 'Boa tarde. Em que posso ajudar?'], ['P', 'Boa tarde. Queria uma consulta para esta semana. Há vaga? Tenho os resultados das análises.'], ['S', 'Qual é o seu número de utente?'], ['P', 'É o 402 517 863.'], ['S', 'Há vaga na terça às 12h30. Pode ser?'], ['P', 'Não posso. Só posso depois das 18h00.'], ['S', 'Então, na sexta às 18h30.'], ['P', 'Pode ser. Obrigado(a).'], ['S', 'De nada. Até sexta.']] },
-    { cartao: 'Precisa de marcar uma consulta para a sua mãe. <b>Só pode ir à consulta na quarta.</b>', num: '539 284 017', de: ' da mãe',
-      vagas: [['Terça', '11h00'], ['Quarta', '14h30'], ['Quinta', '15h00']], certo: [1],
-      dlg: [['S', 'Bom dia. Em que posso ajudar?'], ['P', 'Bom dia. Queria marcar uma consulta para a minha mãe.'], ['S', 'Qual é o número de utente dela?'], ['P', 'É o 539 284 017.'], ['S', 'Deseja a consulta para quando?'], ['P', 'Para quarta-feira. Só posso na quarta.'], ['S', 'Na quarta há vaga às 14h30.'], ['P', 'Pode ser. Obrigado(a).'], ['S', 'De nada. Até quarta.']] },
-    { cartao: 'Dói-lhe muito a garganta e tem febre alta. <b>Precisa de marcar uma consulta para hoje.</b>', num: '261 738 459', de: '',
-      vagas: [['Hoje', '19h30'], ['Quinta', '10h00'], ['Sexta', '15h00']], certo: [0],
-      dlg: [['S', 'Bom dia. Em que posso ajudar?'], ['P', 'Bom dia. Dói-me muito a garganta e tenho febre alta. Queria uma consulta.'], ['S', 'Qual é o seu número de utente?'], ['P', 'É o 261 738 459.'], ['S', 'Há vaga na quinta às 10h00. Pode ser?'], ['P', 'Na quinta? É urgente. É possível uma consulta hoje?'], ['S', 'Hoje só há vaga às 19h30.'], ['P', 'Pode ser. Obrigado(a).'], ['S', 'De nada. As melhoras.']] }
-  ];
-  var EXEMPLO = [['Secretária', 'Bom dia. Em que posso ajudar?'], ['Paciente', 'Bom dia. Queria marcar uma consulta para o meu filho. Tem dores de barriga.'],
-    ['Secretária', 'Qual é o número de utente dele?'], ['Paciente', 'É o 234 567 891.'], ['Secretária', 'Há vaga na segunda às 10h00. Pode ser?'],
-    ['Paciente', 'Na segunda não posso. Só posso na sexta.'], ['Secretária', 'Na sexta há vaga às 9h00.'], ['Paciente', 'Pode ser. Obrigado(a).'], ['Secretária', 'De nada. Até sexta.']];
-  var FRASES_P = ['Queria marcar uma consulta.', 'Precisava de marcar uma consulta para a minha filha.', 'Posso remarcar a consulta?', 'É possível uma consulta hoje?', 'Não posso. Só posso à tarde.', 'Pode ser. Obrigado(a).'];
-  var FRASES_S = ['Em que posso ajudar?', 'Qual é o seu número de utente?', 'Deseja a consulta para quando?', 'Prefere de manhã ou à tarde?', 'Há vaga na quarta às 16h30. Pode ser?', 'De nada. Até quarta.'];
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  function botao(c, h) { var b = el('button', c, h); b.type = 'button'; return b; }
+  (window.SIT_PARES || []).forEach(function (D) {
+    var raiz = document.getElementById(D.id); if (!raiz) return;
+    var conteudo = raiz.querySelector('.sit-conteudo'), aviso = raiz.querySelector('.sit-aviso');
+    var ver = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    var IMG = window.IMG || {};
 
-  function par(cls, html) { var p = document.createElement('p'); p.className = cls; p.innerHTML = html; return p; }
-  function caixaSit(linhas) { var box = document.createElement('div'); box.className = 'sit-cx'; linhas.forEach(function (t) { box.appendChild(par('', t)); }); return box; }
-  function lista(titulo, frases) {
-    var box = document.createElement('div'); box.className = 'sit-col';
-    box.appendChild(par('fr-t', titulo));
-    var ul = document.createElement('ul'); ul.className = 'fr-l';
-    frases.forEach(function (f) { var li = document.createElement('li'); li.innerHTML = f; ul.appendChild(li); });
-    box.appendChild(ul); return box;
-  }
-  function ajuda(abrir, fechar, linhas) {
-    var w = document.createElement('div'); w.className = 'sit-ajuda';
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'sit-ver'; b.textContent = abrir; b.setAttribute('aria-expanded', 'false');
-    var d = document.createElement('div'); d.className = 'sit-dlg'; d.hidden = true;
-    linhas.forEach(function (f) { d.appendChild(par('', f)); });
-    b.addEventListener('click', function () { var abre = d.hidden; d.hidden = !abre; b.textContent = abre ? fechar : abrir; b.setAttribute('aria-expanded', abre ? 'true' : 'false'); });
-    w.appendChild(b); w.appendChild(d); return w;
-  }
-  var NOME = { S: 'Secretária', P: 'Paciente' };
-  function falas(s, quem) {
-    return s.dlg.filter(function (f) { return !quem || f[0] === quem; })
-      .map(function (f) { return quem ? '— ' + f[1] : '<span class="quem">' + NOME[f[0]] + ':</span> ' + f[1]; });
-  }
-  function soDigitos(t) { return (t || '').replace(/\D/g, ''); }
-
-  var caixaEx = painel.querySelector('.sit-exemplo');
-  if (caixaEx) {
-    var a = ajuda('Ver um exemplo', 'Esconder o exemplo', EXEMPLO.map(function (f) { return '<span class="quem">' + f[0] + ':</span> ' + f[1]; }));
-    while (a.firstChild) caixaEx.appendChild(a.firstChild);
-  }
-  var conteudo = painel.querySelector('.sit-conteudo');
-  var escolha = { n: null, papel: null };
-
-  function mostrar() {
-    conteudo.innerHTML = '';
-    if (escolha.n === null || !escolha.papel) { conteudo.hidden = true; return; }
-    conteudo.hidden = false;
-    var s = SIT[escolha.n];
-    var sec = document.createElement('section'); sec.className = 'bloco';
-    if (escolha.papel === 'paciente') {
-      sec.appendChild(caixaSit([
-        'Está no centro de saúde. ' + s.cartao,
-        'O número de utente' + s.de + ' é o <b class="ag-num">' + s.num + '</b>.',
-        '(Não olhe para o telemóvel do colega.)'
-      ]));
-      sec.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', falas(s, 'P')));
-    } else {
-      sec.appendChild(caixaSit([
-        'O seu colega quer uma consulta. Diga uma vaga da agenda e pergunte: «Pode ser?» Se o colega diz que sim, toque nessa vaga.',
-        '(Não mostre o seu telemóvel.)'
-      ]));
-      var ag = document.createElement('div'); ag.className = 'ag';
-      ag.appendChild(par('ag-tit', 'Agenda do médico — esta semana'));
-      var feito = false;
-      var res = par('im-res', ''); res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite');
-      s.vagas.forEach(function (v, i) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'ag-vaga';
-        b.innerHTML = '<span class="ag-d">' + v[0] + '</span><span class="ag-h">' + v[1] + '</span>';
-        b.addEventListener('click', function () {
-          if (feito) return;
-          ag.querySelectorAll('.ag-vaga').forEach(function (x) { x.classList.remove('errada'); });
-          if (s.certo.indexOf(i) < 0) {
-            b.classList.add('errada');
-            res.className = 'im-res errada'; res.textContent = 'Esta vaga não serve. Diga outra vaga.';
-          } else {
-            feito = true;
-            ag.querySelectorAll('.ag-vaga').forEach(function (x) { x.disabled = x !== b; });
-            b.classList.add('certa');
-            res.className = 'im-res certa'; res.textContent = 'Muito bem! A consulta está marcada.';
-            var dlg = ajuda('Ver o diálogo', 'Esconder o diálogo', falas(s)); dlg.style.margin = '14px 0 0';
-            res.parentNode.insertBefore(dlg, res.nextSibling);
-          }
-          var rr = res.getBoundingClientRect();
-          if (rr.bottom > window.innerHeight || rr.top < 0) res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-        ag.appendChild(b);
-      });
-      ag.appendChild(par('ag-nota', 'As outras horas estão ocupadas.'));
-      sec.appendChild(ag);
-      sec.appendChild(res);
-      var ver = ajuda('Ver uma ajuda', 'Esconder a ajuda', falas(s, 'S')); ver.style.margin = '14px 0 0';
-      sec.appendChild(ver);
-    }
-    sec.appendChild(par('sit-fim', 'Troquem de papel e escolham outro número.'));
-    conteudo.appendChild(sec);
-  }
-  function ligar(sel, chave, ler) {
-    var bts = painel.querySelectorAll(sel + ' button');
-    bts.forEach(function (b) {
+    /* um botão que mostra e esconde um quadro; abrir um fecha o outro do mesmo grupo */
+    function ajuda(abrir, fechar, nos) {
+      var w = el('div', 'sit-ajuda'), b = botao('sit-ver', abrir), d = el('div', 'sit-dlg');
+      b.setAttribute('aria-expanded', 'false'); d.hidden = true;
+      nos.forEach(function (n) { d.appendChild(n); });
+      w._fecha = function () { d.hidden = true; b.textContent = abrir; b.setAttribute('aria-expanded', 'false'); };
       b.addEventListener('click', function () {
-        var mudou = escolha[chave] !== ler(b);
-        escolha[chave] = ler(b);
-        bts.forEach(function (x) { var on = x === b; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        mostrar();
-        if (mudou && !conteudo.hidden && conteudo.scrollIntoView) conteudo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!d.hidden) { w._fecha(); return; }
+        if (w.parentNode) [].forEach.call(w.parentNode.children, function (o) { if (o !== w && o._fecha) o._fecha(); });
+        d.hidden = false; b.textContent = fechar; b.setAttribute('aria-expanded', 'true');
+      });
+      w.appendChild(b); w.appendChild(d); return w;
+    }
+    function fala(quem, txt) { return el('p', 'fl', '<b class="qn">' + quem + ':</b> ' + txt); }
+    function dialogo(dlg, nomes) { return dlg.map(function (f) { return fala((nomes || D.nomes)[f[0]], f[1]); }); }
+    /* só as falas de um papel; uma fala que depende do colega leva um rótulo a cinzento (3.º elemento) */
+    function sohPapel(c, p) {
+      var nos = [];
+      c.dlg.forEach(function (f) { if (f[0] !== p) return; if (f[4]) { nos.push(el('p', 'aj-rep', f[4][0])); nos.push(el('p', '', '— ' + f[4][1])); } if (f[2]) nos.push(el('p', 'aj-rep', f[2])); nos.push(el('p', '', '— ' + (f[3] || f[1]))); });   /* 4.º elemento: texto próprio na ajuda, quando a fala diz a resposta que o aluno tem de descobrir; 5.º: [rótulo, fala] só da ajuda, antes desta */
+      (c[p.toLowerCase()].aparte || D.aparte[p]).forEach(function (a) { nos.push(el('p', 'aj-rep aj-fim', a[0])); a[1].forEach(function (t) { nos.push(el('p', '', '— ' + t)); }); });
+      return nos;
+    }
+    function lista(tag, cls, itens) { var u = el(tag, cls); itens.forEach(function (t) { u.appendChild(el('li', '', t)); }); return u; }
+    function caixa(x) {
+      var b = el('div', 'sit-cx');
+      x.cx.forEach(function (t) { b.appendChild(el('p', '', t)); });
+      if (x.passos) b.appendChild(lista('ol', 'sit-passos', x.passos));
+      (x.depois || []).forEach(function (t) { b.appendChild(el('p', '', t)); });
+      return b;
+    }
+    function foto(f, cls) {
+      var g = el('figure', cls || 'sit-med'), im = el('img');
+      im.src = IMG[f[0]] || ''; im.alt = f[1].replace(/<[^>]+>/g, ''); g.appendChild(im); g.appendChild(el('figcaption', '', f[1])); return g;
+    }
+
+    /* os ecrãs da máquina, numerados pela ordem */
+    function ecras(L) { var g = el('div', 'sit-ecras'); L.forEach(function (k, i) { var fg = el('figure'), f = el('div', 'ec-w'), im = el('img'); fg.appendChild(f); f.appendChild(el('span', 'n-ecra', k[2] || i + 1)); im.src = IMG[k[0]] || ''; im.alt = k[1]; f.appendChild(im); if (k[3]) { var mc = el('span', 'mc'); mc.style.cssText = 'left:' + k[3][0] + '%;top:' + k[3][1] + '%;width:' + k[3][2] + '%;height:' + k[3][3] + '%'; f.appendChild(mc); } if (k[4]) fg.appendChild(el('figcaption', 'ec-op', k[4])); g.appendChild(fg); }); return g; }   /* k: [imagem, descrição, número, moldura à volta da opção a escolher (%), nome da opção por baixo] */
+    function quadro(L) { var d = el('div', 'poso poso-ver'); L.forEach(function (t) { d.appendChild(el('span', 'poso-l', t)); }); return d; }
+    /* perguntas de escolha: com um erro, perguntar outra vez ao colega */
+    function perguntas(c, x, sec) {
+      var cx = el('div', 'sit-perg'); sec.appendChild(cx);
+      cx.appendChild(el('p', 'instrucao', x.inst));
+      var BT = 'button, .alvo', grupos = [], tits = [], feito = false;
+      x.q.forEach(function (q, i) {
+        var t = el('p', 'pg-t', (x.q.length > 1 ? (i + 1) + '. ' : '') + q[0]), g = el('div', 'pg-ops' + (q[3] ? ' ' + q[3] : ''));
+        function toca(b) {
+          if (feito) return;
+          var on = b.getAttribute('aria-pressed') !== 'true';
+          g.querySelectorAll(BT).forEach(function (y) { y.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', on ? 'true' : 'false'); limpaMarcas(i); diz('', '');
+        }
+        if (q[1].sitio) { g = window.SIT_MAPA.escolha(q[1], toca); q[2] = g._i; }   /* pergunta que se responde no mapa */
+        g.setAttribute('role', 'group'); g.setAttribute('aria-label', q[0].replace(/<[^>]+>/g, ''));
+        if (Array.isArray(q[1])) q[1].forEach(function (o, j) {
+          var b = botao('', o); b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-i', j);
+          b.addEventListener('click', function () { toca(b); });
+          g.appendChild(b);
+        });
+        tits.push(t); grupos.push(g); cx.appendChild(t); cx.appendChild(g);
+      });
+      var bt = el('div', 'botoes'), bV = botao('sit-bt', 'Verificar'), bM = botao('sit-bt sec', 'Mostrar soluções'), bL = botao('sit-bt sec', 'Limpar');
+      [bV, bM, bL].forEach(function (b) { bt.appendChild(b); }); cx.appendChild(bt);
+      var res = el('p', 'sit-res'); res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite'); cx.appendChild(res);
+      function diz(cls, t) { res.className = 'sit-res' + (cls ? ' ' + cls : ''); res.textContent = t; if (t) { var r = res.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) res.scrollIntoView({ behavior: ver, block: 'center' }); } }
+      function limpaMarcas(i) { grupos[i].classList.remove('vazio'); grupos[i].querySelectorAll(BT).forEach(function (y) { y.classList.remove('mal', 'bem'); }); }
+      function marcada(g) { return g.querySelector('[aria-pressed="true"]'); }
+      function fecha(b) { feito = b; grupos.forEach(function (g) { if (g._feito) g._feito(b); g.querySelectorAll('button').forEach(function (y) { y.disabled = b; }); }); bV.disabled = b; bM.disabled = b; }
+      bV.addEventListener('click', function () {
+        var mal = [], vaz = 0;
+        grupos.forEach(function (g, i) { limpaMarcas(i); if (!marcada(g)) { vaz++; g.classList.add('vazio'); } });
+        if (vaz) { diz('vazio', 'Ainda faltam respostas.'); return; }
+        grupos.forEach(function (g, i) { var m = marcada(g), ok = +m.getAttribute('data-i') === x.q[i][2]; m.classList.add(ok ? 'bem' : 'mal'); if (!ok) mal.push(i + 1); });
+        if (mal.length) {
+          diz('errada', '✗ ' + (x.q.length === 1 ? 'Não é essa a resposta.' : mal.length > 1 ? 'Há erros nas perguntas ' + mal.slice(0, -1).join(', ') + ' e ' + mal[mal.length - 1] + '.' : 'Há um erro na pergunta ' + mal[0] + '.') + ' Pergunte outra vez ao colega.');
+          return;
+        }
+        fecha(true); diz('certa', '✓ Muito bem!');
+      });
+      bM.addEventListener('click', function () {
+        grupos.forEach(function (g, i) { limpaMarcas(i); g.querySelectorAll(BT).forEach(function (y, j) { var s = j === x.q[i][2]; y.setAttribute('aria-pressed', s ? 'true' : 'false'); if (s) y.classList.add('bem'); }); });
+        fecha(true); diz('', 'Soluções mostradas.');
+      });
+      bL.addEventListener('click', function () {
+        fecha(false); diz('', '');
+        grupos.forEach(function (g, i) { limpaMarcas(i); g.querySelectorAll(BT).forEach(function (y) { y.setAttribute('aria-pressed', 'false'); }); });
+      });
+    }
+
+    function onde(sec, t) { sec.appendChild(el('p', 'sit-onde', (D.titulo ? D.titulo + ' · ' : '') + (D.casos.length > 1 ? 'Número ' + (esc.n + 1) + ' · ' : '') + t)); }   /* em que número e papel está: os botões ficam fora do ecrã */
+    /* volta aos botões, sem nada escolhido: ninguém abre por engano o papel que tinha no número anterior */
+    function outro() {
+      var um = D.casos.length === 1, b = botao('sit-ver sit-outro', um ? '↑ Trocar de papel' : '↑ Escolher outro número');
+      b.addEventListener('click', function () {
+        esc.n = um ? 0 : null; esc.papel = null; raiz.querySelectorAll('.sit-num button, .sit-papel button').forEach(function (y) { y.classList.remove('sel'); y.setAttribute('aria-pressed', 'false'); });
+        mostrar(); raiz.querySelector(um ? '.sit-papel' : '.sit-num').scrollIntoView({ behavior: ver, block: 'center' });
+      });
+      return b;
+    }
+    function papel(c, p, sec) {
+      var x = c[p], P = p.toUpperCase();
+      onde(sec, 'Aluno ' + P);
+      function frases() { var f = el('div', 'sit-col'); f.appendChild(el('p', 'fr-t', 'Exemplos de frases')); f.appendChild(lista('ul', 'fr-l', x.frases)); sec.appendChild(f); }
+      var aj = el('div', 'ajudas');
+      if (x.imgs) {   /* cada passo com os seus ecrãs por baixo; os inícios das frases e as duas ajudas ficam antes dos passos, à vista desde o início */
+        sec.appendChild(caixa({ cx: x.cx })); frases(); sec.appendChild(aj);
+        var cp = caixa({ cx: [], passos: x.passos, depois: x.depois }); cp.querySelectorAll('.sit-passos > li').forEach(function (li, i) { if ((x.imgs[i] || []).length) li.appendChild(ecras(x.imgs[i])); }); sec.appendChild(cp);
+      } else sec.appendChild(caixa(x));
+      if (x.figs) sec.appendChild(window.SIT_CORPO.figuras(x.figs));
+      if (x.mapa) sec.appendChild(window.SIT_MAPA.mapa(x.mapa, 'da'));
+      if (x.foto) sec.appendChild(foto(x.foto));
+      if (x.agenda) { var g = el('div', 'agd'); g.appendChild(el('p', 'agd-t', x.agenda[0])); x.agenda[1].forEach(function (v) { g.appendChild(el('p', 'agd-v', '<b>' + v[0] + '</b><span>' + v[1] + '</span>')); }); if (x.agenda[2]) g.appendChild(el('p', 'agd-n', x.agenda[2])); sec.appendChild(g); }
+      if (x.dados) sec.appendChild(quadro(x.dados));
+      if (x.html) sec.appendChild(el('div', 'sit-html', x.html));
+      if (x.frases && !x.imgs) frases();
+      if (x.ecras) sec.appendChild(ecras(x.ecras));   /* depois dos exemplos de frases, para os inícios das frases ficarem perto dos passos */
+      if (!aj.parentNode) sec.appendChild(aj);
+      aj.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', sohPapel(c, P)));
+      aj.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', dialogo(c.dlg, c.nomes)));   /* os dois alunos têm sempre o diálogo completo à mão (Sofia, 24 dez. 2026) */
+      if (x.corpo) window.SIT_CORPO.medico(c, x, sec, { ajuda: ajuda, dialogo: dialogo, ver: ver });
+      else if (x.q) perguntas(c, x, sec);
+      sec.appendChild(el('p', 'sit-fim', 'No fim da conversa, troquem de papel' + (D.casos.length > 1 ? ' e escolham outro número.' : '.')));
+      sec.appendChild(outro());
+    }
+
+    /* treino de quem está sozinho: lê a fala do outro, lê o passo, responde em voz alta e vê uma resposta */
+    function sozinho(c, sec) {
+      var eu = D.eu, nos = [], k = 0;
+      onde(sec, 'Sozinho(a)');
+      sec.appendChild(caixa({ cx: c.s.cx.concat(['Leia o que diz ' + (c.outro || D.outro) + '. Depois, leia o passo e responda em voz alta. Toque em «Ver a resposta». Há outras respostas corretas.']) }));
+      if (c.s.figs) sec.appendChild(window.SIT_CORPO.figuras(c.s.figs));
+      if (c.s.mapa) sec.appendChild(window.SIT_MAPA.mapa(c.s.mapa, 'da'));
+      if (c.s.dados) sec.appendChild(quadro(c.s.dados));
+      if (c.s.ecras) sec.appendChild(ecras(c.s.ecras));
+      if (c.s.html) sec.appendChild(el('div', 'sit-html', c.s.html));
+      var fr = c.s.frases || c[eu.toLowerCase()].frases; if (fr) { var cf = el('div', 'sit-col'); cf.appendChild(el('p', 'fr-t', 'Exemplos de frases')); cf.appendChild(lista('ul', 'fr-l', fr)); sec.appendChild(cf); }   /* quem está sozinho tem os mesmos inícios de frase que na aula */
+      var g = el('div', 'sit-dlg gd'); sec.appendChild(g);
+      (c.s.dlg || c.dlg).forEach(function (f, i) {   /* s.dlg: o diálogo do treino, quando é partido em falas mais curtas */
+        if (f[0] !== eu) { nos.push(fala((D.nomesS || c.nomes || D.nomes)[f[0]], f[1])); if (c.s.foto && c.s.foto[2] === i) nos.push(foto(c.s.foto, 'sit-med peq')); return; }
+        var w = el('div', 'gd-a'); if (c.s.imgs && c.s.imgs[k] && c.s.imgs[k].length) w.appendChild(ecras(c.s.imgs[k])); w.appendChild(el('p', 'gd-pista', c.s.passos[k++]));
+        w.appendChild(el('p', 'fl fa', '<b class="qn">Eu:</b> <button type="button" class="gd-ver">Ver a resposta</button><span class="gd-txt" hidden>' + f[1] + '</span>'));
+        nos.push(w);
+      });
+      nos.push(el('p', 'gd-fim', D.casos.length > 1 ? 'Muito bem! Escolha outro número.' : 'Muito bem!'));
+      var rp = el('div', 'gd-fimrep', '<button type="button" class="gd-ver rep">Treinar outra vez</button>'); if (D.casos.length > 1) rp.appendChild(outro()); nos.push(rp);
+      nos.forEach(function (n) { n.hidden = true; g.appendChild(n); });
+      function abre(i) { for (; i < nos.length; i++) { nos[i].hidden = false; if (nos[i].classList.contains('gd-a')) return nos[i]; } return nos[nos.length - 1]; }
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('.gd-ver'); if (!b) return;
+        if (b.classList.contains('rep')) { mostrar(); conteudo.scrollIntoView({ behavior: ver, block: 'start' }); return; }
+        var a = b.closest('.gd-a'); b.remove(); a.querySelector('.gd-txt').hidden = false;
+        var u = abre(nos.indexOf(a) + 1), r = u.getBoundingClientRect();
+        if (r.bottom > innerHeight - 12) window.scrollBy({ top: Math.min(r.bottom - innerHeight + 24, a.querySelector('.gd-pista').getBoundingClientRect().top - 12), behavior: ver });
+      });
+      abre(0);
+    }
+
+    var ex = raiz.querySelector('.sit-exemplo');
+    if (ex && D.exemplos) D.exemplos.forEach(function (e) { ex.appendChild(ajuda('Ver um exemplo: ' + e[0], 'Esconder o exemplo: ' + e[0], (e[3] ? [el('p', 'ctx', '<i>' + e[3] + '</i>')] : []).concat(dialogo(e[1], e[2])))); });
+    else if (ex) { var a = ajuda('Ver um exemplo', 'Esconder o exemplo', (D.exemploCtx ? [el('p', 'ctx', '<i>' + D.exemploCtx + '</i>')] : []).concat(dialogo(D.exemplo))); ex.appendChild(a); }
+
+    var esc = { n: D.casos.length > 1 ? null : 0, papel: null };
+    function mostrar() {
+      conteudo.innerHTML = ''; aviso.textContent = '';
+      if (esc.n === null || !esc.papel) {
+        conteudo.hidden = true;
+        if (esc.papel) aviso.textContent = 'Escolha também um número.';
+        else if (esc.n !== null) aviso.textContent = (D.casos.length > 1 ? 'Escolha também' : 'Escolha') + ': Aluno A, Aluno B ou Sozinho(a).';
+        return;
+      }
+      conteudo.hidden = false;
+      var sec = el('section', 'bloco'), c = D.casos[esc.n];
+      if (esc.papel === 's') sozinho(c, sec); else papel(c, esc.papel, sec);
+      conteudo.appendChild(sec);
+    }
+    [['.sit-num', 'n', 'data-n'], ['.sit-papel', 'papel', 'data-papel']].forEach(function (z) {
+      var bts = raiz.querySelectorAll(z[0] + ' button');
+      bts.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute(z[2]); if (z[1] === 'n') v = +v;
+          if (esc[z[1]] === v) return;   /* tocar outra vez no que já está escolhido não apaga nada */
+          esc[z[1]] = v;
+          bts.forEach(function (y) { var on = y === b; y.classList.toggle('sel', on); y.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          mostrar();
+          if (!conteudo.hidden) conteudo.scrollIntoView({ behavior: ver, block: 'start' });
+        });
       });
     });
-  }
-  ligar('.sit-num', 'n', function (b) { return +b.getAttribute('data-n'); });
-  ligar('.sit-papel', 'papel', function (b) { return b.getAttribute('data-papel'); });
+  });
 })();
 </script>
 

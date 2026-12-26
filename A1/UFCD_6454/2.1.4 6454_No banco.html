@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-PT" translate="no">
 <head>
+<meta name="format-detection" content="telephone=no">
 <meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1119,6 +1120,102 @@
 .glossario:not(.aberto) .gl-w{white-space:nowrap;}
 .glossario:not(.aberto) .gl + .gl::before{content:"\00a0· ";}
 </style>
+<style>
+/* base das Situações (da página «Na farmácia»), para as páginas que não a tinham */
+#painel-sit .sit-num{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px;margin:0 0 24px;}
+#painel-sit .sit-papel{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;}
+#painel-sit .sit-num button,#painel-sit .sit-papel button{font-family:inherit;font-size:1.05rem;min-height:48px;padding:8px 6px;border-radius:8px;border:1px solid var(--accent);background:var(--paper);color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;}
+#painel-sit .sit-num button{font-weight:700;}
+#painel-sit .sit-num button.sel,#painel-sit .sit-papel button.sel{background:var(--accent);color:#fff;}
+#painel-sit .sit-col{background:var(--bank-bg);border-radius:10px;padding:12px 14px;margin:6px 0 24px;}
+#painel-sit .sit-fim{margin:24px 0 0;padding-top:14px;border-top:1px solid var(--border);font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .sit-cx{border:2px solid var(--accent);background:#f3f6ea;border-radius:10px;padding:10px 14px;margin:0 0 18px;font-size:1.12rem;line-height:1.45;}
+#painel-sit .sit-cx p{margin:0;}
+#painel-sit .sit-cx p + p{margin-top:8px;}
+#painel-sit .sit-q{margin:0 0 10px;font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .sit-med{margin:0 0 12px;max-width:300px;}
+#painel-sit .sit-med img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff;}
+#painel-sit .sit-med figcaption{margin-top:6px;font-weight:700;font-size:1.05rem;color:var(--accent-dark);}
+#painel-sit .poso{display:flex;flex-direction:column;gap:4px;border:2px solid var(--border);border-radius:10px;padding:10px 14px;background:#fff;font-family:inherit;font-size:1.08rem;line-height:1.35;text-align:left;color:inherit;width:100%;}
+#painel-sit .poso-ver{border-color:var(--accent);max-width:420px;}
+#painel-sit .sit-ver{font-family:inherit;font-size:.95rem;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--paper);color:var(--accent-dark);cursor:pointer;}
+#painel-sit .sit-ver[aria-expanded="true"]{background:var(--accent);color:#fff;}
+#painel-sit .sit-ajuda{margin:0 0 24px;}
+#painel-sit .sit-dlg{background:var(--bank-bg);border-radius:10px;padding:12px 14px;margin:10px 0 0;line-height:1.45;}
+#painel-sit .sit-dlg p{margin:0;}
+#painel-sit .sit-dlg p + p{margin-top:6px;}
+#painel-sit .fr-t{margin:0 0 6px;display:inline-block;padding:2px 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:1.05rem;}
+#painel-sit .fr-l{margin:0;padding-left:20px;}
+#painel-sit .fr-l li{margin:6px 0;font-size:1.05rem;line-height:1.45;}
+#painel-sit .sit-pil{display:inline-block;padding:3px 16px;border-radius:999px;background:var(--accent);border:1px solid var(--accent);color:#fff;font-size:1.05rem;font-weight:700;line-height:1.5;}
+#painel-sit .poso-l{display:block;}
+#painel-sit .sit-num{grid-template-columns:repeat(6,minmax(0,1fr));}
+#painel-sit p.instrucao{margin:0 0 14px;}
+#painel-sit .sit-pil{margin:0 0 12px;}
+
+#painel-sit .glossario:not(.aberto) .gl + .gl::before{content:none;} #painel-sit .glossario:not(.aberto) .gl .gl-w::after{content:none;} #painel-sit .glossario:not(.aberto) .gl .gl-w{display:inline;white-space:nowrap;}
+@media (max-width:379px){#painel-sit .glossario:not(.aberto) .gl .gl-w{white-space:normal;}}
+#painel-sit .sit-pil{display:inline-block;margin:0 0 12px;padding:3px 16px;border-radius:999px;background:var(--accent);border:1px solid var(--accent);color:#fff;font-size:1.05rem;font-weight:700;line-height:1.5}
+/* Situações em pares, dez. 2026 */
+#painel-sit .sit-papel{max-width:520px;}
+#painel-sit .sit-papel button[data-papel="s"]{grid-column:1 / -1;}
+#painel-sit .sit-aviso{margin:12px 0 0;font-weight:700;color:var(--vazio);}
+#painel-sit .sit-aviso:empty{display:none;}
+#painel-sit .sit-exemplo{margin:0 0 20px;}
+#painel-sit .sit-exemplo .sit-ajuda{margin:0;}
+#painel-sit .sit-cx .sit-passos{margin:10px 0 0;padding-left:26px;}
+#painel-sit .sit-cx .sit-passos li{margin:7px 0 0;padding-left:2px;}
+#painel-sit .sit-cx .sit-passos + p{margin-top:10px;}
+#painel-sit .poso-ver{margin:0 0 20px;}
+#painel-sit .ajudas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;}
+#painel-sit .ajudas .sit-ajuda{margin:0;}
+#painel-sit .ajudas .sit-ajuda:has(> .sit-dlg:not([hidden])){flex-basis:100%;}
+#painel-sit .sit-dlg .qn{color:var(--accent-dark);}
+#painel-sit .sit-dlg p.aj-rep{color:var(--muted);margin-top:12px;}
+#painel-sit .sit-dlg p.aj-rep + p{margin-top:2px;}
+#painel-sit .sit-dlg p.aj-fim{margin-top:18px;}
+#painel-sit .sit-dlg p.ctx{margin:0 0 8px;}
+#painel-sit .pg-t{margin:16px 0 8px;font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .pg-ops{display:flex;flex-wrap:wrap;gap:8px;max-width:560px;border-radius:12px;}
+#painel-sit .pg-ops button{font-family:inherit;font-size:1.05rem;min-height:46px;padding:8px 14px;border-radius:10px;border:2px solid var(--border);background:var(--paper);color:var(--ink);cursor:pointer;line-height:1.3;text-align:left;}
+#painel-sit .pg-ops.col{flex-direction:column;align-items:stretch;}
+#painel-sit .pg-ops button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff;}
+#painel-sit .pg-ops button.bem{border-color:var(--ok);background:var(--ok);color:#fff;}
+#painel-sit .pg-ops button.mal{border-color:var(--bad);background:var(--bad);color:#fff;}
+#painel-sit .pg-ops button.bem::before{content:"✓ ";} #painel-sit .pg-ops button.mal::before{content:"✗ ";}
+#painel-sit .pg-ops button:disabled{cursor:default;} #painel-sit .pg-ops button:disabled:not(.bem):not(.mal){opacity:.6;}
+#painel-sit .pg-ops.vazio{outline:2px dashed var(--vazio);outline-offset:5px;}
+#painel-sit .sit-perg .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;}
+#painel-sit .sit-bt{font-family:inherit;font-size:1.02rem;font-weight:700;min-height:46px;padding:8px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:0;}
+#painel-sit .sit-bt.sec{background:var(--paper);color:var(--accent-dark);font-weight:400;}
+#painel-sit .sit-bt:disabled{opacity:.5;cursor:default;}
+#painel-sit .sit-res{margin:14px 0 0;min-height:1.5em;font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .sit-res.certa{color:var(--ok);} #painel-sit .sit-res.errada{color:var(--bad);} #painel-sit .sit-res.vazio{color:var(--vazio);}
+#painel-sit .sit-dep .sit-ajuda{margin:10px 0 0;}
+#painel-sit .gd{margin:0;padding:14px 16px;}
+#painel-sit .gd > p.fl{margin:14px 0 0;} #painel-sit .gd > p.fl:first-child{margin-top:0;}
+#painel-sit .gd .gd-a{margin:14px 0 0;padding-left:12px;border-left:4px solid var(--accent);}
+#painel-sit .gd .gd-pista{margin:0 0 6px;color:var(--muted);}
+#painel-sit .gd .gd-a .fl{margin:0;}
+#painel-sit .gd .gd-ver{font-family:inherit;font-size:1rem;min-height:44px;padding:6px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--accent-dark);cursor:pointer;}
+#painel-sit .gd p.gd-fim{margin:20px 0 0;font-weight:700;color:var(--accent-dark);}
+#painel-sit .gd .gd-fimrep{margin:12px 0 0;}
+#painel-sit .gd [hidden]{display:none !important;}
+#painel-sit .sit-med.peq{max-width:150px;margin:10px 0 0;} #painel-sit .sit-med.peq figcaption{font-size:.95rem;}
+#painel-sit .agd{max-width:420px;margin:0 0 18px;border:2px solid var(--accent);border-radius:10px;overflow:hidden;background:#fff;}
+#painel-sit .agd .agd-t{margin:0;padding:8px 14px;background:var(--accent);color:#fff;font-weight:700;}
+#painel-sit .agd .agd-v{margin:0;padding:9px 14px;display:flex;justify-content:space-between;font-size:1.08rem;} #painel-sit .agd .agd-v + .agd-v{border-top:1px solid var(--border);}
+#painel-sit .ag-num{white-space:nowrap;}
+#painel-sit .agd .agd-n{margin:0;padding:8px 14px;border-top:1px solid var(--border);color:var(--muted,#5b5b50);font-size:.98rem;}
+#painel-sit .sit-onde{margin:0 0 10px;font-weight:700;color:var(--accent);}
+#painel-sit .sit-exemplo .sit-ajuda + .sit-ajuda{margin-top:10px;}
+#painel-sit .sit-outro{margin:14px 0 0;} #painel-sit .gd .gd-fimrep{display:flex;flex-wrap:wrap;gap:10px;} #painel-sit .gd-fimrep .sit-outro{margin:0;}
+#painel-sit .gd-a .sit-ecras{grid-template-columns:minmax(0,1fr);max-width:340px;margin:0 0 10px;}
+#painel-sit .sit-ecras .mc{position:absolute;border:3px solid #ffd21f;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none;} #painel-sit .bloco > .sit-ecras{margin:0 0 20px;}
+#painel-sit .ec-w{position:relative;} #painel-sit .ec-op{margin:4px 0 6px;font-size:1.05rem;font-weight:700;text-align:center;color:var(--ink);}
+#painel-sit .glossario:not(.aberto) .gl:not(:last-child)::after{content:"\00a0·";color:var(--muted);}   /* o ponto fica sempre no fim da linha */
+#painel-sit .sit-passos .sit-ecras{margin:10px 0 18px -22px;max-width:360px;grid-template-columns:minmax(0,1fr);}
+</style>
 </head>
 <body class="notranslate">
 <div class="wrap">
@@ -1129,7 +1226,7 @@
 <nav class="tabs" role="tablist" aria-label="Secções"><button class="tab-btn active" id="tab-ban" role="tab" aria-selected="true" aria-controls="painel-ban" data-painel="ban" type="button" tabindex="0">No banco</button><button class="tab-btn" id="tab-p1" role="tab" aria-selected="false" aria-controls="painel-p1" data-painel="p1" type="button" tabindex="-1">Praticar</button><button class="tab-btn" id="tab-sit" role="tab" aria-selected="false" aria-controls="painel-sit" data-painel="sit" type="button" tabindex="-1">Situações</button></nav>
 
 <div class="tab-panel ativo" id="painel-ban" role="tabpanel" aria-labelledby="tab-ban">
-<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: clique em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>o cartão de débito</b><span class="gl-en" hidden><i lang="en">debit card</i></span></span></span><span class="gl"><span class="gl-w"><b>a fatura da luz</b><span class="gl-en" hidden><i lang="en">electricity bill</i></span></span></span><span class="gl"><span class="gl-w"><b>o impresso</b><span class="gl-en" hidden><i lang="en">form</i></span></span></span><span class="gl"><span class="gl-w"><b>assinar</b><span class="gl-en" hidden><i lang="en">to sign</i></span></span></span><span class="gl"><span class="gl-w"><b>depositar</b><span class="gl-en" hidden><i lang="en">to pay in, to deposit</i></span></span></span><span class="gl"><span class="gl-w"><b>o código</b><span class="gl-en" hidden><i lang="en">PIN</i></span></span></span><span class="gl"><span class="gl-w"><b>dentro de uns dias</b><span class="gl-en" hidden><i lang="en">in a few days</i></span></span></span><span class="gl"><span class="gl-w"><b>gerir</b><span class="gl-en" hidden><i lang="en">to manage</i></span></span></span></div></div></section>
+<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>o cartão de débito</b><span class="gl-en" hidden><i lang="en">debit card</i></span></span></span><span class="gl"><span class="gl-w"><b>a fatura da luz</b><span class="gl-en" hidden><i lang="en">electricity bill</i></span></span></span><span class="gl"><span class="gl-w"><b>o impresso</b><span class="gl-en" hidden><i lang="en">form</i></span></span></span><span class="gl"><span class="gl-w"><b>assinar</b><span class="gl-en" hidden><i lang="en">to sign</i></span></span></span><span class="gl"><span class="gl-w"><b>depositar</b><span class="gl-en" hidden><i lang="en">to pay in, to deposit</i></span></span></span><span class="gl"><span class="gl-w"><b>o código</b><span class="gl-en" hidden><i lang="en">PIN</i></span></span></span><span class="gl"><span class="gl-w"><b>dentro de uns dias</b><span class="gl-en" hidden><i lang="en">in a few days</i></span></span></span><span class="gl"><span class="gl-w"><b>gerir</b><span class="gl-en" hidden><i lang="en">to manage</i></span></span></span></div></div></section>
 <section class="bloco"><h2 class="tit-bloco">No banco</h2><div class="dialogo-texto dialogo-ab dlg-loja"><figure class="dlg-foto"><img data-img="banco" alt="No balcão da Caixa Geral de Depósitos, o funcionário mostra com a caneta onde a cliente assina o impresso. Em cima do balcão estão o passaporte, uma fatura da luz da EDP e duas notas de 50&nbsp;€." width="1200" height="800" loading="lazy"></figure><div class="balao-linha a"><div class="fala"><span class="quem">Caixa</span><div class="corpo-fala"><div class="balao"><span class="texto">Bom dia! Diga, se faz favor.</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Cliente</span><div class="corpo-fala"><div class="balao"><span class="texto">Bom dia. Queria abrir uma conta e pedir um cartão de débito.</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Caixa</span><div class="corpo-fala"><div class="balao"><span class="texto">Com certeza. Tem um documento de identificação, o número de contribuinte e um comprovativo de morada?</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Cliente</span><div class="corpo-fala"><div class="balao"><span class="texto">Tenho, sim. Aqui está o passaporte, o documento com o número de contribuinte e uma fatura da luz com a minha morada.</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Caixa</span><div class="corpo-fala"><div class="balao"><span class="texto">Muito bem. Qual é a sua profissão?</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Cliente</span><div class="corpo-fala"><div class="balao"><span class="texto">Sou cozinheira. Trabalho num restaurante em Alvalade.</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Caixa</span><div class="corpo-fala"><div class="balao"><span class="texto">Então, preencha este impresso, por favor: o nome, a morada e o telefone.</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Cliente</span><div class="corpo-fala"><div class="balao"><span class="texto">Preencho também esta parte?</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Caixa</span><div class="corpo-fala"><div class="balao"><span class="texto">Não, essa parte é para o banco. (…) Está tudo certo. Agora assine aqui em baixo, por favor.</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Cliente</span><div class="corpo-fala"><div class="balao"><span class="texto">Já está. Queria depositar 100&nbsp;€.</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Caixa</span><div class="corpo-fala"><div class="balao"><span class="texto">Muito bem. Aqui tem o comprovativo do depósito.</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Cliente</span><div class="corpo-fala"><div class="balao"><span class="texto">E o cartão?</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Caixa</span><div class="corpo-fala"><div class="balao"><span class="texto">O cartão chega-lhe a casa pelo correio, dentro de uns dias. O código chega numa carta separada.</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Cliente</span><div class="corpo-fala"><div class="balao"><span class="texto">E posso usar a <i lang="en">app</i> do banco no telemóvel?</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Caixa</span><div class="corpo-fala"><div class="balao"><span class="texto">Pode, sim. Eu explico-lhe.</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Cliente</span><div class="corpo-fala"><div class="balao"><span class="texto">Muito obrigada. Bom dia!</span></div></div></div></div></div></section>
 </div>
 
@@ -1165,10 +1262,9 @@
 </div>
 
 <div class="tab-panel" id="painel-sit" role="tabpanel" aria-labelledby="tab-sit">
-<section class="bloco">
-<div class="situacao"><div class="sit-topo"><span class="sit-pil">Situação 1</span></div><p class="instrucao">Trabalhe com um colega. O Formando A é o funcionário do banco e o Formando B é o cliente. Depois, troquem.</p><div class="cart-grelha"><div class="cart-par"><p class="cart-t">Formando A</p><ul class="cart-l"><li>Diga, se faz favor.</li><li>Tem um documento de identificação?</li><li>Tem um comprovativo de morada?</li><li>Qual é a sua profissão?</li><li>Preencha este impresso, por favor.</li><li>Assine aqui em baixo, por favor.</li></ul></div><div class="cart-par"><p class="cart-t">Formando B (à escolha)</p><ul class="cart-l"><li>o passaporte / o título de residência</li><li>a fatura da luz / a fatura da água / o contrato de arrendamento</li><li>a sua profissão</li><li>50&nbsp;€ / 100&nbsp;€ / 200&nbsp;€</li></ul></div></div><button class="ver-resp" type="button" aria-expanded="false" aria-controls="sit1-ex" data-abrir="Ver um exemplo" data-fechar="Esconder o exemplo">Ver um exemplo</button><div class="respostas sit-exemplo" id="sit1-ex" hidden><div class="dialogo-texto dialogo-ab"><div class="balao-linha a"><div class="fala"><span class="quem">Formando A</span><div class="corpo-fala"><div class="balao"><span class="texto">Bom dia! Diga, se faz favor.</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Formando B</span><div class="corpo-fala"><div class="balao"><span class="texto">Bom dia. Queria abrir uma conta.</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Formando A</span><div class="corpo-fala"><div class="balao"><span class="texto">Com certeza. Tem um documento de identificação e um comprovativo de morada?</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Formando B</span><div class="corpo-fala"><div class="balao"><span class="texto">Tenho, sim. Aqui está o título de residência e o contrato de arrendamento.</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Formando A</span><div class="corpo-fala"><div class="balao"><span class="texto">Qual é a sua profissão?</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Formando B</span><div class="corpo-fala"><div class="balao"><span class="texto">Sou estafeta.</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Formando A</span><div class="corpo-fala"><div class="balao"><span class="texto">Muito bem. Preencha este impresso e assine aqui em baixo, por favor.</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Formando B</span><div class="corpo-fala"><div class="balao"><span class="texto">Já está. Queria depositar 50&nbsp;€.</span></div></div></div></div></div></div></div>
-<div class="situacao"><div class="sit-topo"><span class="sit-pil">Situação 2</span></div><p class="instrucao">Trabalhe com um colega. O Formando A é o funcionário do banco e o Formando B é o cliente. Depois, troquem.</p><div class="cart-grelha"><div class="cart-par"><p class="cart-t">Formando A</p><ul class="cart-l"><li>Tem o cartão de débito?</li><li>Marque o código, por favor.</li><li>Aqui tem o dinheiro e o comprovativo.</li></ul></div><div class="cart-par"><p class="cart-t">Formando B (à escolha)</p><ul class="cart-l"><li>Queria levantar 300&nbsp;€.</li><li>Queria depositar 200&nbsp;€.</li></ul></div></div><button class="ver-resp" type="button" aria-expanded="false" aria-controls="sit2-ex" data-abrir="Ver um exemplo" data-fechar="Esconder o exemplo">Ver um exemplo</button><div class="respostas sit-exemplo" id="sit2-ex" hidden><div class="dialogo-texto dialogo-ab"><div class="balao-linha a"><div class="fala"><span class="quem">Formando A</span><div class="corpo-fala"><div class="balao"><span class="texto">Bom dia! Diga, se faz favor.</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Formando B</span><div class="corpo-fala"><div class="balao"><span class="texto">Bom dia. Queria levantar 300&nbsp;€.</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Formando A</span><div class="corpo-fala"><div class="balao"><span class="texto">Tem o cartão de débito?</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Formando B</span><div class="corpo-fala"><div class="balao"><span class="texto">Tenho, sim. Aqui está.</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Formando A</span><div class="corpo-fala"><div class="balao"><span class="texto">Marque o código, por favor.</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Formando B</span><div class="corpo-fala"><div class="balao"><span class="texto">Já está.</span></div></div></div></div><div class="balao-linha a"><div class="fala"><span class="quem">Formando A</span><div class="corpo-fala"><div class="balao"><span class="texto">Muito bem. Aqui tem o dinheiro e o comprovativo.</span></div></div></div></div><div class="balao-linha b"><div class="fala"><span class="quem">Formando B</span><div class="corpo-fala"><div class="balao"><span class="texto">Muito obrigado. Bom dia!</span></div></div></div></div></div></div></div>
-</section>
+<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>o(a) caixa</b><span class="gl-en" hidden><i lang="en">bank cashier</i></span></span></span> <span class="gl"><span class="gl-w"><b>a conta</b><span class="gl-en" hidden><i lang="en">(bank) account</i></span></span></span> <span class="gl"><span class="gl-w"><b>depositar</b><span class="gl-en" hidden><i lang="en">to pay in, to deposit</i></span></span></span> <span class="gl"><span class="gl-w"><b>levantar dinheiro</b><span class="gl-en" hidden><i lang="en">to withdraw money</i></span></span></span> <span class="gl"><span class="gl-w"><b>mandar dinheiro</b><span class="gl-en" hidden><i lang="en">to send money</i></span></span></span> <span class="gl"><span class="gl-w"><b>o cartão de débito</b><span class="gl-en" hidden><i lang="en">debit card</i></span></span></span> <span class="gl"><span class="gl-w"><b>o código</b><span class="gl-en" hidden><i lang="en">PIN</i></span></span></span> <span class="gl"><span class="gl-w"><b>o IBAN</b><span class="gl-en" hidden><i lang="en">IBAN (international bank account number)</i></span></span></span> <span class="gl"><span class="gl-w"><b>o SWIFT</b><span class="gl-en" hidden><i lang="en">SWIFT/BIC code (the bank's international code)</i></span></span></span> <span class="gl"><span class="gl-w"><b>o comprovativo</b><span class="gl-en" hidden><i lang="en">receipt, proof (document)</i></span></span></span> <span class="gl"><span class="gl-w"><b>o contrato de arrendamento</b><span class="gl-en" hidden><i lang="en">tenancy agreement</i></span></span></span> <span class="gl"><span class="gl-w"><b>a fatura da luz</b><span class="gl-en" hidden><i lang="en">electricity bill</i></span></span></span> <span class="gl"><span class="gl-w"><b>o atestado de residência</b><span class="gl-en" hidden><i lang="en">proof of residence (from the parish council)</i></span></span></span> <span class="gl"><span class="gl-w"><b>o impresso</b><span class="gl-en" hidden><i lang="en">form</i></span></span></span> <span class="gl"><span class="gl-w"><b>preencher</b><span class="gl-en" hidden><i lang="en">to fill in</i></span></span></span> <span class="gl"><span class="gl-w"><b>assinar</b><span class="gl-en" hidden><i lang="en">to sign</i></span></span></span> <span class="gl"><span class="gl-w"><b>mudar</b><span class="gl-en" hidden><i lang="en">to change</i></span></span></span> <span class="gl"><span class="gl-w"><b>funcionar</b><span class="gl-en" hidden><i lang="en">to work (machine, card)</i></span></span></span> <span class="gl"><span class="gl-w"><b>estragado</b><span class="gl-en" hidden><i lang="en">damaged, broken</i></span></span></span> <span class="gl"><span class="gl-w"><b>cancelar</b><span class="gl-en" hidden><i lang="en">to cancel</i></span></span></span> <span class="gl"><span class="gl-w"><b>a transferência</b><span class="gl-en" hidden><i lang="en">(bank) transfer</i></span></span></span> <span class="gl"><span class="gl-w"><b>dentro de dez dias</b><span class="gl-en" hidden><i lang="en">in ten days, within ten days</i></span></span></span></div></div></section>
+<div class="sit-par" id="sit-banco"><section class="bloco"><span class="sit-pil">Situação 1</span><p class="instrucao">Trabalhe com um colega. Escolham o mesmo número. O Aluno A é o caixa do banco e começa a conversa. O Aluno B é o cliente. Depois, troquem de papel e escolham outro número.<br>Está sozinho(a)? Escolha um número e toque em «Sozinho(a)».<br>Os preços e o número de dias são exemplos. Cada banco tem os seus.</p><div class="sit-exemplo"></div><div class="sit-num"><button type="button" data-n="0" aria-pressed="false">1</button><button type="button" data-n="1" aria-pressed="false">2</button><button type="button" data-n="2" aria-pressed="false">3</button><button type="button" data-n="3" aria-pressed="false">4</button><button type="button" data-n="4" aria-pressed="false">5</button><button type="button" data-n="5" aria-pressed="false">6</button></div><div class="sit-papel"><button type="button" data-papel="a" aria-pressed="false">Aluno A: sou o(a) caixa</button><button type="button" data-papel="b" aria-pressed="false">Aluno B: sou o(a) cliente</button><button type="button" data-papel="s" aria-pressed="false">Sozinho(a): sou o(a) cliente</button></div><p class="sit-aviso" role="status" aria-live="polite"></p></section>
+<div class="sit-conteudo" hidden></div></div>
 </div>
 
 <script>
@@ -2097,5 +2193,208 @@ window.CLIPS_VOZ = {};
 
 
 <footer class="rodape-direitos" style="margin:32px auto 0;padding:0 16px 20px;text-align:center;font-size:13.5px;line-height:1.4;font-family:inherit;color:#6b6b6b;background:none;border:0">© 2026 Sofia Ribeiro Coelho. Todos os direitos reservados.</footer>
+<script>window.SIT_PARES = [{"id": "sit-banco", "nomes": {"A": "Caixa", "B": "Cliente"}, "eu": "B", "outro": "o caixa", "aparte": {"A": [["Não percebeu?", ["Desculpe, podia repetir, por favor?"]], ["Não sabe a resposta?", ["Desculpe, não sei."]]], "B": [["Não percebeu?", ["Desculpe, podia repetir, por favor?"]], ["Não sabe a resposta?", ["Desculpe, não sei."]]]}, "casos": [{"a": {"passos": ["Comece a conversa: «Bom dia! Diga, se faz favor.»", "Oiça o cliente. Depois, pergunte se é na conta dele: «É na sua…?»", "O cliente diz de quem é a conta. Pergunte se tem o número da conta dela e um documento de identificação.", "Diga «muito bem» e dê o comprovativo do depósito.", "Se o cliente pergunta quando é que ela pode usar o dinheiro, responda: agora mesmo.", "O cliente agradece. Diga: «De nada. Bom dia!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É o(a) caixa do banco. O seu colega é o cliente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "dados": ["📅 usar o dinheiro: agora mesmo"], "frases": ["Diga, se faz favor.", "É na sua…?", "Tem o número da… e um documento…?", "Aqui tem o…", "Ela pode usar…"], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["Quanto dinheiro quer depositar?", ["115 €", "150 €", "160 €"], 1], ["Em que conta?", ["na conta da irmã", "na conta da mãe", "na conta da filha"], 2]]}, "b": {"passos": ["Diga «bom dia». Diga o que quer e quanto dinheiro.", "Responda (não, é na conta da filha).", "Responda (sim). Mostre o papel com o número e o passaporte. Dê o dinheiro.", "Oiça o caixa. Depois, pergunte quando é que ela pode usar o dinheiro.", "Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no banco. <b>Quer depositar 150 €.</b> O dinheiro é para a conta da sua filha, a Sara. Tem o número da conta dela num papel. Tem também o passaporte.", "O caixa começa a conversa. Antes de começar, leia a pergunta em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "frases": ["Queria depositar… euros.", "Não, é na conta…", "Tenho, sim. Aqui está…", "Quando é que ela pode…?"], "inst": "Oiça o caixa e escolha a opção correta.", "q": [["Quando é que a sua filha pode usar o dinheiro?", ["agora mesmo", "hoje à tarde", "amanhã de manhã"], 0]]}, "dlg": [["A", "Bom dia! Diga, se faz favor."], ["B", "Bom dia. Queria depositar cento e cinquenta euros."], ["A", "É na sua conta?"], ["B", "Não, é na conta da minha filha."], ["A", "Tem o número da conta dela e um documento de identificação?"], ["B", "Tenho, sim. Aqui está o número, o passaporte e o dinheiro."], ["A", "Muito bem. Aqui tem o comprovativo do depósito."], ["B", "Quando é que ela pode usar o dinheiro?", "Ainda não sabe quando é que ela pode usar o dinheiro?"], ["A", "Ela pode usar o dinheiro agora mesmo.", "Se o cliente pergunta quando é que ela pode usar o dinheiro:"], ["B", "Muito obrigado(a). Bom dia!", "No fim:"], ["A", "De nada. Bom dia!", "No fim:"]], "s": {"cx": ["Está no banco. <b>Quer depositar 150 €.</b> O dinheiro é para a conta da sua filha, a Sara. Tem o número da conta dela num papel. Tem também o passaporte.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "passos": ["Diga «bom dia». Diga o que quer e quanto dinheiro.", "Responda (não, é na conta da filha).", "Responda (sim). Mostre o papel com o número e o passaporte. Dê o dinheiro.", "Pergunte quando é que ela pode usar o dinheiro.", "Agradeça e diga «bom dia»."]}}, {"a": {"passos": ["Comece a conversa: «Boa tarde! Diga, se faz favor.»", "Oiça o cliente. Diga «com certeza» e pergunte para que é o comprovativo.", "Peça um documento de identificação: «Tem…?»", "Agradeça e dê o comprovativo. Leia o quadro em baixo e diga onde é que o cliente também pode ver o IBAN.", "Se o cliente pergunta que opção deve escolher, responda: «Consultas» e depois «IBAN».", "O cliente agradece. Diga: «De nada. Boa tarde!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É o(a) caixa do banco. O seu colega é o cliente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "dados": ["🏧 ver o IBAN: no multibanco", "👉 opção: «Consultas» e depois «IBAN»"], "frases": ["Diga, se faz favor.", "É para quê?", "Tem um documento…?", "Aqui tem o…", "Também pode ver…", "Deve escolher… e depois…"], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["Para que é o comprovativo?", ["para o trabalho novo", "para a casa nova", "para a Segurança Social"], 0], ["Que documento mostra o cliente?", ["a carta de condução", "o passaporte", "o título de residência"], 1]]}, "b": {"passos": ["Diga «boa tarde». Diga de que é que precisa.", "Responda (para o trabalho novo).", "Responda (sim) e mostre o passaporte.", "O caixa diz onde é que também pode ver o IBAN. Pergunte que opção é preciso escolher.", "Agradeça e diga «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no banco. <b>Precisa de um comprovativo do IBAN.</b> É para o seu trabalho novo. Tem o passaporte.", "O caixa começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "frases": ["Precisava de um…", "É para…", "Tenho, sim. Aqui está…", "Que opção devo…?"], "inst": "Oiça o caixa e escolha a opção correta.", "q": [["O caixa diz que também pode ver o IBAN…", ["na <i lang=\"en\">app</i> do banco", "no multibanco", "nas cartas do banco"], 1], ["Que opção deve escolher primeiro?", ["«Pagamentos»", "«Transferências»", "«Consultas»"], 2]]}, "dlg": [["A", "Boa tarde! Diga, se faz favor."], ["B", "Boa tarde. Precisava de um comprovativo do IBAN."], ["A", "Com certeza. É para quê?"], ["B", "É para o meu trabalho novo."], ["A", "Tem um documento de identificação?"], ["B", "Tenho, sim. Aqui está o passaporte."], ["A", "Obrigado(a). Aqui tem o comprovativo. Também pode ver o IBAN no multibanco."], ["B", "Que opção devo escolher?", "Ainda não sabe que opção deve escolher?"], ["A", "Deve escolher «Consultas» e depois «IBAN».", "Se o cliente pergunta que opção deve escolher:"], ["B", "Muito obrigado(a). Boa tarde!", "No fim:"], ["A", "De nada. Boa tarde!", "No fim:"]], "s": {"cx": ["Está no banco. <b>Precisa de um comprovativo do IBAN.</b> É para o seu trabalho novo. Tem o passaporte.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "passos": ["Diga «boa tarde». Diga de que é que precisa.", "Responda (para o trabalho novo).", "Responda (sim) e mostre o passaporte.", "Pergunte que opção é preciso escolher.", "Agradeça e diga «boa tarde»."]}}, {"a": {"passos": ["Comece a conversa: «Bom dia! Diga, se faz favor.»", "Oiça o cliente. Depois, pergunte qual é a morada nova.", "Peça um documento de identificação e um comprovativo de morada: «Tem…?»", "Dê o impresso ao cliente. Diga: «Preencha este impresso e assine aqui em baixo, por favor.»", "O cliente preenche e assina o impresso. Agradeça. Leia o quadro em baixo e diga quando é que o banco vai mudar a morada do cliente: «Vamos…»", "Se o cliente pergunta se precisa de um cartão novo, responda: não, o cartão é o mesmo.", "O cliente agradece. Diga: «De nada. Bom dia!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É o(a) caixa do banco. O seu colega é o cliente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "dados": ["📅 mudar a morada: amanhã", "💳 cartão: é o mesmo"], "frases": ["Diga, se faz favor.", "Qual é a…?", "Tem um documento… e um comprovativo de…?", "Preencha… e assine…, por favor.", "Vamos mudar…", "Não, não precisa. O cartão…"], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["Qual é a morada nova?", ["Rua da Palma, número 64", "Rua da Palma, número 46", "Rua da Palma, número 56"], 1], ["Que comprovativo de morada mostra o cliente?", ["a fatura da luz", "o atestado de residência", "o contrato de arrendamento"], 2]]}, "b": {"passos": ["Diga «bom dia». Diga: «Tenho uma casa nova.» Depois, diga o que quer fazer.", "Diga a morada nova.", "Responda (sim) e mostre o passaporte e o contrato de arrendamento.", "O caixa <span style=\"white-space:nowrap\">dá-lhe</span> um impresso. Preencha, assine e diga: «Já está.»", "Oiça o caixa. Depois, pergunte se é preciso um cartão novo.", "Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no banco. Tem uma casa nova. <b>Quer mudar a sua morada.</b>", "A morada nova é: <b>Rua da Palma, número 46, em Lisboa</b>. Tem o passaporte e o contrato de arrendamento.", "O caixa começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "frases": ["Queria mudar…", "É na Rua…, número…, em…", "Tenho, sim. Aqui está…", "Já está.", "Preciso de…?"], "inst": "Oiça o caixa e escolha a opção correta.", "q": [["Quando é que vão mudar a sua morada?", ["hoje", "amanhã", "na segunda-feira"], 1], ["Precisa de um cartão novo?", ["Sim, chega pelo correio.", "Não, mas o código muda.", "Não, o cartão é o mesmo."], 2]]}, "dlg": [["A", "Bom dia! Diga, se faz favor."], ["B", "Bom dia. Tenho uma casa nova. Queria mudar a minha morada."], ["A", "Qual é a morada nova?"], ["B", "É na Rua da Palma, número quarenta e seis, em Lisboa."], ["A", "Tem um documento de identificação e um comprovativo de morada?"], ["B", "Tenho, sim. Aqui está o passaporte e o contrato de arrendamento."], ["A", "Preencha este impresso e assine aqui em baixo, por favor."], ["B", "Já está.", "O caixa <span style=\"white-space:nowrap\">dá-lhe</span> o impresso:"], ["A", "Obrigado(a). Vamos mudar a morada amanhã.", "O cliente preenche e assina o impresso:"], ["B", "Preciso de um cartão novo?", "Ainda não sabe se precisa de um cartão novo?"], ["A", "Não, não precisa. O cartão é o mesmo.", "Se o cliente pergunta se precisa de um cartão novo:"], ["B", "Muito obrigado(a). Bom dia!", "No fim:"], ["A", "De nada. Bom dia!", "No fim:"]], "s": {"cx": ["Está no banco. Tem uma casa nova. <b>Quer mudar a sua morada.</b>", "A morada nova é: <b>Rua da Palma, número 46, em Lisboa</b>. Tem o passaporte e o contrato de arrendamento.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "passos": ["Diga «bom dia». Diga: «Tenho uma casa nova.» Depois, diga o que quer fazer.", "Diga a morada nova: Rua da Palma, número 46, em Lisboa.", "Responda (sim) e mostre o passaporte e o contrato de arrendamento.", "O caixa <span style=\"white-space:nowrap\">dá-lhe</span> um impresso. Preencha, assine e diga: «Já está.»", "Pergunte se é preciso um cartão novo.", "Agradeça e diga «bom dia»."]}}, {"a": {"passos": ["Comece a conversa: «Boa tarde! Diga, se faz favor.»", "Oiça o cliente. Depois, pergunte onde é que o cartão não funciona.", "Peça para ver o cartão e um documento de identificação: «Posso ver…?»", "Diga que o cartão está estragado e que é preciso um cartão novo. Leia o quadro em baixo e diga quando chega.", "Se o cliente pergunta se o código é o mesmo, responda: sim, é o mesmo.", "O cliente agradece. Diga: «De nada. Boa tarde!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É o(a) caixa do banco. O seu colega é o cliente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "dados": ["💳 cartão novo: chega a casa pelo correio, dentro de 10 dias", "🔢 código: é o mesmo"], "frases": ["Diga, se faz favor.", "Onde é que não…?", "Posso ver…?", "O cartão está… Precisa de…", "Chega a casa…", "É, sim. O código…"], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["Onde é que o cartão não funciona?", ["nas lojas", "no multibanco", "na Internet"], 1], ["Que documento mostra o cliente?", ["o título de residência", "a carta de condução", "o passaporte"], 0]]}, "b": {"passos": ["Diga «boa tarde». Diga qual é o problema.", "Responda (no multibanco, não funciona; nas lojas, funciona).", "Responda (sim) e mostre o cartão e o título de residência.", "Oiça o caixa. Depois, pergunte se o código é o mesmo.", "Agradeça e diga «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no banco. <b>O seu cartão de débito não funciona.</b> No multibanco, não funciona. Nas lojas, funciona. Tem o cartão e o título de residência.", "O caixa começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "frases": ["O meu… não funciona.", "Não funciona… Nas lojas, funciona.", "Pode, sim. Aqui está…", "E o código é…?"], "inst": "Oiça o caixa e escolha a opção correta.", "q": [["Dentro de quantos dias chega o cartão novo?", ["cinco dias", "sete dias", "dez dias"], 2], ["O código é o mesmo?", ["Sim, é o mesmo.", "Não, é um código novo.", "Não, chega noutra carta."], 0]]}, "dlg": [["A", "Boa tarde! Diga, se faz favor."], ["B", "Boa tarde. O meu cartão de débito não funciona."], ["A", "Onde é que não funciona?"], ["B", "Não funciona no multibanco. Nas lojas, funciona."], ["A", "Posso ver o cartão e um documento de identificação, por favor?"], ["B", "Pode, sim. Aqui está o cartão e o título de residência."], ["A", "O cartão está estragado. Precisa de um cartão novo. Chega a casa pelo correio, dentro de dez dias."], ["B", "E o código é o mesmo?", "Ainda não sabe se o código é o mesmo?"], ["A", "É, sim. O código é o mesmo.", "Se o cliente pergunta se o código é o mesmo:"], ["B", "Muito obrigado(a). Boa tarde!", "No fim:"], ["A", "De nada. Boa tarde!", "No fim:"]], "s": {"cx": ["Está no banco. <b>O seu cartão de débito não funciona.</b> No multibanco, não funciona. Nas lojas, funciona. Tem o cartão e o título de residência.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "passos": ["Diga «boa tarde». Diga qual é o problema.", "Responda (no multibanco, não funciona; nas lojas, funciona).", "Responda (sim) e mostre o cartão e o título de residência.", "Pergunte se o código é o mesmo.", "Agradeça e diga «boa tarde»."]}}, {"a": {"passos": ["Comece a conversa: «Bom dia! Diga, se faz favor.»", "Oiça o problema. Depois, pergunte há quanto tempo é que não encontra o cartão.", "Diga: «Quando não encontra o cartão, deve ligar logo para o banco.» Depois, peça um documento de identificação: «Tem…?»", "Leia o quadro em baixo. Diga que vai cancelar o cartão e quando chega o cartão novo.", "Se o cliente pergunta se pode levantar dinheiro sem o cartão, responda: sim, custa 5 €.", "O cliente diz quanto dinheiro quer levantar. Dê o impresso ao cliente. Diga: «Assine aqui, por favor.»", "O cliente assina. Dê o dinheiro: «Aqui tem o dinheiro.»", "O cliente agradece. Diga: «De nada. Bom dia!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É o(a) caixa do banco. O seu colega é o cliente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "dados": ["❌ cancelar o cartão", "💳 cartão novo: chega a casa dentro de 10 dias", "💶 levantar dinheiro aqui, no banco: sim, custa 5 €"], "frases": ["Diga, se faz favor.", "Há quanto tempo?", "Quando não encontra o cartão, deve…", "Tem um documento…?", "Vou cancelar… O cartão novo chega…", "Pode, sim. Custa…", "Assine aqui, por favor. Aqui tem…"], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["Há quanto tempo é que o cliente não encontra o cartão?", ["há uma semana", "há três dias", "há dois dias"], 2], ["Quanto dinheiro quer levantar?", ["50 €", "60 €", "15 €"], 0]]}, "b": {"passos": ["Diga «bom dia». Diga qual é o problema.", "Responda (2 dias).", "Responda (sim) e mostre o título de residência.", "Oiça o caixa. Depois, diga que precisa de dinheiro hoje. Pergunte se é possível levantar aqui, sem o cartão.", "Diga «está bem». Diga quanto dinheiro quer levantar.", "O caixa <span style=\"white-space:nowrap\">dá-lhe</span> um impresso. Assine e diga: «Já está.»", "Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no banco. <b>Não encontra o seu cartão de débito</b> (há dois dias). Tem o título de residência. Hoje precisa de levantar 50 €.", "O caixa começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "frases": ["Não encontro…", "Há…", "Tenho, sim. Aqui está…", "Preciso de… Posso…?", "Está bem. Queria levantar…", "Já está."], "inst": "Oiça o caixa e escolha a opção correta.", "q": [["Dentro de quanto tempo chega o cartão novo?", ["dez dias", "três dias", "duas semanas"], 0], ["Quanto custa levantar dinheiro aqui, no banco?", ["3 €", "5 €", "10 €"], 1]]}, "dlg": [["A", "Bom dia! Diga, se faz favor."], ["B", "Bom dia. Tenho um problema. Não encontro o meu cartão de débito."], ["A", "Há quanto tempo?"], ["B", "Há dois dias."], ["A", "Quando não encontra o cartão, deve ligar logo para o banco. Tem um documento de identificação?"], ["B", "Tenho, sim. Aqui está o título de residência."], ["A", "Vou cancelar o cartão. O cartão novo chega a casa dentro de dez dias."], ["B", "Preciso de dinheiro hoje. Posso levantar aqui, sem o cartão?", "Depois de saber quando chega o cartão novo:"], ["A", "Pode, sim. Custa cinco euros.", "Se o cliente pergunta se pode levantar dinheiro sem o cartão:"], ["B", "Está bem. Queria levantar cinquenta euros.", "Depois de saber quanto custa:"], ["A", "Assine aqui, por favor.", "O cliente diz quanto dinheiro quer levantar:"], ["B", "Já está.", "O caixa <span style=\"white-space:nowrap\">dá-lhe</span> o impresso:"], ["A", "Aqui tem o dinheiro.", "O cliente assina:"], ["B", "Muito obrigado(a). Bom dia!", "Depois de receber o dinheiro:"], ["A", "De nada. Bom dia!", "No fim:"]], "s": {"cx": ["Está no banco. <b>Não encontra o seu cartão de débito</b> (há dois dias). Tem o título de residência. Hoje precisa de levantar 50 €.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "passos": ["Diga «bom dia». Diga qual é o problema.", "Responda (2 dias).", "Responda (sim) e mostre o título de residência.", "Diga que precisa de dinheiro hoje. Pergunte se é possível levantar aqui, sem o cartão.", "Diga «está bem». Diga quanto dinheiro quer levantar (50 €).", "O caixa <span style=\"white-space:nowrap\">dá-lhe</span> um impresso. Assine e diga: «Já está.»", "Agradeça e diga «bom dia»."]}}, {"a": {"passos": ["Comece a conversa: «Boa tarde! Diga, se faz favor.»", "Oiça o cliente. Depois, pergunte para que país quer mandar o dinheiro.", "Pergunte quanto dinheiro quer mandar.", "Pergunte se tem o IBAN da irmã e o SWIFT do banco dela.", "Diga «muito bem». Leia o quadro em baixo e diga quando chega o dinheiro.", "Se o cliente pergunta quanto custa a transferência, responda: 25 €.", "Se o cliente pergunta se na <i lang=\"en\">app</i> custa o mesmo, responda: não, custa menos.", "O cliente agradece. Diga: «De nada. Boa tarde!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É o(a) caixa do banco. O seu colega é o cliente.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "dados": ["📅 o dinheiro chega: dentro de 5 dias", "💶 transferência aqui no banco: 25 €", "📱 transferência na <i lang=\"en\">app</i>: custa menos"], "frases": ["Diga, se faz favor.", "Para que país…?", "Quanto dinheiro…?", "Tem o IBAN… e o SWIFT…?", "O dinheiro chega…", "Custa…", "Não. Na <i lang=\"en\">app</i>…"], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["Para que país?", ["para Angola", "para o Brasil", "para Cabo Verde"], 2], ["Quanto dinheiro quer mandar?", ["220 €", "202 €", "212 €"], 0]]}, "b": {"passos": ["Diga «boa tarde». Diga o que quer fazer e que a sua irmã mora noutro país.", "Diga o país (Cabo Verde).", "Diga quanto dinheiro (220 €).", "Responda (sim) e mostre o papel.", "Oiça o caixa. Depois, pergunte quanto custa a transferência.", "Diga que é muito caro. Pergunte se na <i lang=\"en\">app</i> custa o mesmo.", "Diga que faz na <i lang=\"en\">app</i>. Agradeça e diga «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no banco. <b>Quer mandar dinheiro à sua irmã. Ela mora noutro país</b> (Cabo Verde). Quer mandar 220 €. Tem um papel com o nome completo dela, o IBAN e o SWIFT do banco.", "O caixa começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "frases": ["Queria mandar… Ela mora…", "É para…", "Quero mandar… euros.", "Tenho, sim. Está tudo aqui.", "Quanto custa…?", "É muito caro. Na <i lang=\"en\">app</i>…?", "Então, faço…"], "inst": "Oiça o caixa e escolha a opção correta.", "q": [["Dentro de quantos dias chega o dinheiro?", ["três dias", "cinco dias", "dez dias"], 1], ["Quanto custa a transferência aqui no banco?", ["25 €", "35 €", "45 €"], 0]]}, "dlg": [["A", "Boa tarde! Diga, se faz favor."], ["B", "Boa tarde. Queria mandar dinheiro à minha irmã. Ela mora noutro país."], ["A", "Para que país quer mandar o dinheiro?"], ["B", "É para Cabo Verde."], ["A", "Quanto dinheiro quer mandar?"], ["B", "Quero mandar duzentos e vinte euros."], ["A", "Tem o IBAN da sua irmã e o SWIFT do banco dela?"], ["B", "Tenho, sim. Está tudo aqui."], ["A", "Muito bem. O dinheiro chega dentro de cinco dias."], ["B", "Quanto custa a transferência?", "Ainda não sabe quanto custa a transferência?"], ["A", "Custa vinte e cinco euros.", "Se o cliente pergunta quanto custa a transferência:"], ["B", "É muito caro. Na <i lang=\"en\">app</i> custa o mesmo?", "Depois de saber quanto custa:"], ["A", "Não. Na <i lang=\"en\">app</i> custa menos.", "Se o cliente pergunta se na <i lang=\"en\">app</i> custa o mesmo:"], ["B", "Então, faço na <i lang=\"en\">app</i>. Muito obrigado(a). Boa tarde!", "Depois da resposta sobre a <i lang=\"en\">app</i>:"], ["A", "De nada. Boa tarde!", "No fim:"]], "s": {"cx": ["Está no banco. <b>Quer mandar dinheiro à sua irmã. Ela mora noutro país</b> (Cabo Verde). Quer mandar 220 €. Tem um papel com o nome completo dela, o IBAN e o SWIFT do banco.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «É para o meu filho.», e não só «Para o meu filho.»."], "passos": ["Diga «boa tarde». Diga o que quer fazer e que a sua irmã mora noutro país.", "Diga o país (Cabo Verde).", "Diga quanto dinheiro (220 €).", "Responda (sim) e mostre o papel.", "Pergunte quanto custa a transferência.", "Diga que é muito caro. Pergunte se na <i lang=\"en\">app</i> custa o mesmo.", "Diga que faz na <i lang=\"en\">app</i>. Agradeça e diga «boa tarde»."]}}], "exemplo": [["A", "Bom dia! Diga, se faz favor."], ["B", "Bom dia. Queria levantar trezentos euros."], ["A", "Tem o cartão de débito?"], ["B", "Tenho, sim. Aqui está."], ["A", "Marque o código, por favor."], ["B", "Já está."], ["A", "Muito bem. Aqui tem o dinheiro e o comprovativo."], ["B", "Muito obrigado(a). Bom dia!"], ["A", "De nada. Bom dia!"]]}];</script>
+<script>
+/* ===== Situações em pares da 6454: Aluno A, Aluno B e Sozinho(a) (dez. 2026). Os textos estão em window.SIT_PARES ===== */
+(function () {
+  'use strict';
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  function botao(c, h) { var b = el('button', c, h); b.type = 'button'; return b; }
+  (window.SIT_PARES || []).forEach(function (D) {
+    var raiz = document.getElementById(D.id); if (!raiz) return;
+    var conteudo = raiz.querySelector('.sit-conteudo'), aviso = raiz.querySelector('.sit-aviso');
+    var ver = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    var IMG = window.IMG || {};
+
+    /* um botão que mostra e esconde um quadro; abrir um fecha o outro do mesmo grupo */
+    function ajuda(abrir, fechar, nos) {
+      var w = el('div', 'sit-ajuda'), b = botao('sit-ver', abrir), d = el('div', 'sit-dlg');
+      b.setAttribute('aria-expanded', 'false'); d.hidden = true;
+      nos.forEach(function (n) { d.appendChild(n); });
+      w._fecha = function () { d.hidden = true; b.textContent = abrir; b.setAttribute('aria-expanded', 'false'); };
+      b.addEventListener('click', function () {
+        if (!d.hidden) { w._fecha(); return; }
+        if (w.parentNode) [].forEach.call(w.parentNode.children, function (o) { if (o !== w && o._fecha) o._fecha(); });
+        d.hidden = false; b.textContent = fechar; b.setAttribute('aria-expanded', 'true');
+      });
+      w.appendChild(b); w.appendChild(d); return w;
+    }
+    function fala(quem, txt) { return el('p', 'fl', '<b class="qn">' + quem + ':</b> ' + txt); }
+    function dialogo(dlg, nomes) { return dlg.map(function (f) { return fala((nomes || D.nomes)[f[0]], f[1]); }); }
+    /* só as falas de um papel; uma fala que depende do colega leva um rótulo a cinzento (3.º elemento) */
+    function sohPapel(c, p) {
+      var nos = [];
+      c.dlg.forEach(function (f) { if (f[0] !== p) return; if (f[4]) { nos.push(el('p', 'aj-rep', f[4][0])); nos.push(el('p', '', '— ' + f[4][1])); } if (f[2]) nos.push(el('p', 'aj-rep', f[2])); nos.push(el('p', '', '— ' + (f[3] || f[1]))); });   /* 4.º elemento: texto próprio na ajuda, quando a fala diz a resposta que o aluno tem de descobrir; 5.º: [rótulo, fala] só da ajuda, antes desta */
+      (c[p.toLowerCase()].aparte || D.aparte[p]).forEach(function (a) { nos.push(el('p', 'aj-rep aj-fim', a[0])); a[1].forEach(function (t) { nos.push(el('p', '', '— ' + t)); }); });
+      return nos;
+    }
+    function lista(tag, cls, itens) { var u = el(tag, cls); itens.forEach(function (t) { u.appendChild(el('li', '', t)); }); return u; }
+    function caixa(x) {
+      var b = el('div', 'sit-cx');
+      x.cx.forEach(function (t) { b.appendChild(el('p', '', t)); });
+      if (x.passos) b.appendChild(lista('ol', 'sit-passos', x.passos));
+      (x.depois || []).forEach(function (t) { b.appendChild(el('p', '', t)); });
+      return b;
+    }
+    function foto(f, cls) {
+      var g = el('figure', cls || 'sit-med'), im = el('img');
+      im.src = IMG[f[0]] || ''; im.alt = f[1].replace(/<[^>]+>/g, ''); g.appendChild(im); g.appendChild(el('figcaption', '', f[1])); return g;
+    }
+
+    /* os ecrãs da máquina, numerados pela ordem */
+    function ecras(L) { var g = el('div', 'sit-ecras'); L.forEach(function (k, i) { var fg = el('figure'), f = el('div', 'ec-w'), im = el('img'); fg.appendChild(f); f.appendChild(el('span', 'n-ecra', k[2] || i + 1)); im.src = IMG[k[0]] || ''; im.alt = k[1]; f.appendChild(im); if (k[3]) { var mc = el('span', 'mc'); mc.style.cssText = 'left:' + k[3][0] + '%;top:' + k[3][1] + '%;width:' + k[3][2] + '%;height:' + k[3][3] + '%'; f.appendChild(mc); } if (k[4]) fg.appendChild(el('figcaption', 'ec-op', k[4])); g.appendChild(fg); }); return g; }   /* k: [imagem, descrição, número, moldura à volta da opção a escolher (%), nome da opção por baixo] */
+    function quadro(L) { var d = el('div', 'poso poso-ver'); L.forEach(function (t) { d.appendChild(el('span', 'poso-l', t)); }); return d; }
+    /* perguntas de escolha: com um erro, perguntar outra vez ao colega */
+    function perguntas(c, x, sec) {
+      var cx = el('div', 'sit-perg'); sec.appendChild(cx);
+      cx.appendChild(el('p', 'instrucao', x.inst));
+      var BT = 'button, .alvo', grupos = [], tits = [], feito = false;
+      x.q.forEach(function (q, i) {
+        var t = el('p', 'pg-t', (x.q.length > 1 ? (i + 1) + '. ' : '') + q[0]), g = el('div', 'pg-ops' + (q[3] ? ' ' + q[3] : ''));
+        function toca(b) {
+          if (feito) return;
+          var on = b.getAttribute('aria-pressed') !== 'true';
+          g.querySelectorAll(BT).forEach(function (y) { y.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', on ? 'true' : 'false'); limpaMarcas(i); diz('', '');
+        }
+        if (q[1].sitio) { g = window.SIT_MAPA.escolha(q[1], toca); q[2] = g._i; }   /* pergunta que se responde no mapa */
+        g.setAttribute('role', 'group'); g.setAttribute('aria-label', q[0].replace(/<[^>]+>/g, ''));
+        if (Array.isArray(q[1])) q[1].forEach(function (o, j) {
+          var b = botao('', o); b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-i', j);
+          b.addEventListener('click', function () { toca(b); });
+          g.appendChild(b);
+        });
+        tits.push(t); grupos.push(g); cx.appendChild(t); cx.appendChild(g);
+      });
+      var bt = el('div', 'botoes'), bV = botao('sit-bt', 'Verificar'), bM = botao('sit-bt sec', 'Mostrar soluções'), bL = botao('sit-bt sec', 'Limpar');
+      [bV, bM, bL].forEach(function (b) { bt.appendChild(b); }); cx.appendChild(bt);
+      var res = el('p', 'sit-res'); res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite'); cx.appendChild(res);
+      function diz(cls, t) { res.className = 'sit-res' + (cls ? ' ' + cls : ''); res.textContent = t; if (t) { var r = res.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) res.scrollIntoView({ behavior: ver, block: 'center' }); } }
+      function limpaMarcas(i) { grupos[i].classList.remove('vazio'); grupos[i].querySelectorAll(BT).forEach(function (y) { y.classList.remove('mal', 'bem'); }); }
+      function marcada(g) { return g.querySelector('[aria-pressed="true"]'); }
+      function fecha(b) { feito = b; grupos.forEach(function (g) { if (g._feito) g._feito(b); g.querySelectorAll('button').forEach(function (y) { y.disabled = b; }); }); bV.disabled = b; bM.disabled = b; }
+      bV.addEventListener('click', function () {
+        var mal = [], vaz = 0;
+        grupos.forEach(function (g, i) { limpaMarcas(i); if (!marcada(g)) { vaz++; g.classList.add('vazio'); } });
+        if (vaz) { diz('vazio', 'Ainda faltam respostas.'); return; }
+        grupos.forEach(function (g, i) { var m = marcada(g), ok = +m.getAttribute('data-i') === x.q[i][2]; m.classList.add(ok ? 'bem' : 'mal'); if (!ok) mal.push(i + 1); });
+        if (mal.length) {
+          diz('errada', '✗ ' + (x.q.length === 1 ? 'Não é essa a resposta.' : mal.length > 1 ? 'Há erros nas perguntas ' + mal.slice(0, -1).join(', ') + ' e ' + mal[mal.length - 1] + '.' : 'Há um erro na pergunta ' + mal[0] + '.') + ' Pergunte outra vez ao colega.');
+          return;
+        }
+        fecha(true); diz('certa', '✓ Muito bem!');
+      });
+      bM.addEventListener('click', function () {
+        grupos.forEach(function (g, i) { limpaMarcas(i); g.querySelectorAll(BT).forEach(function (y, j) { var s = j === x.q[i][2]; y.setAttribute('aria-pressed', s ? 'true' : 'false'); if (s) y.classList.add('bem'); }); });
+        fecha(true); diz('', 'Soluções mostradas.');
+      });
+      bL.addEventListener('click', function () {
+        fecha(false); diz('', '');
+        grupos.forEach(function (g, i) { limpaMarcas(i); g.querySelectorAll(BT).forEach(function (y) { y.setAttribute('aria-pressed', 'false'); }); });
+      });
+    }
+
+    function onde(sec, t) { sec.appendChild(el('p', 'sit-onde', (D.titulo ? D.titulo + ' · ' : '') + (D.casos.length > 1 ? 'Número ' + (esc.n + 1) + ' · ' : '') + t)); }   /* em que número e papel está: os botões ficam fora do ecrã */
+    /* volta aos botões, sem nada escolhido: ninguém abre por engano o papel que tinha no número anterior */
+    function outro() {
+      var um = D.casos.length === 1, b = botao('sit-ver sit-outro', um ? '↑ Trocar de papel' : '↑ Escolher outro número');
+      b.addEventListener('click', function () {
+        esc.n = um ? 0 : null; esc.papel = null; raiz.querySelectorAll('.sit-num button, .sit-papel button').forEach(function (y) { y.classList.remove('sel'); y.setAttribute('aria-pressed', 'false'); });
+        mostrar(); raiz.querySelector(um ? '.sit-papel' : '.sit-num').scrollIntoView({ behavior: ver, block: 'center' });
+      });
+      return b;
+    }
+    function papel(c, p, sec) {
+      var x = c[p], P = p.toUpperCase();
+      onde(sec, 'Aluno ' + P);
+      function frases() { var f = el('div', 'sit-col'); f.appendChild(el('p', 'fr-t', 'Exemplos de frases')); f.appendChild(lista('ul', 'fr-l', x.frases)); sec.appendChild(f); }
+      var aj = el('div', 'ajudas');
+      if (x.imgs) {   /* cada passo com os seus ecrãs por baixo; os inícios das frases e as duas ajudas ficam antes dos passos, à vista desde o início */
+        sec.appendChild(caixa({ cx: x.cx })); frases(); sec.appendChild(aj);
+        var cp = caixa({ cx: [], passos: x.passos, depois: x.depois }); cp.querySelectorAll('.sit-passos > li').forEach(function (li, i) { if ((x.imgs[i] || []).length) li.appendChild(ecras(x.imgs[i])); }); sec.appendChild(cp);
+      } else sec.appendChild(caixa(x));
+      if (x.figs) sec.appendChild(window.SIT_CORPO.figuras(x.figs));
+      if (x.mapa) sec.appendChild(window.SIT_MAPA.mapa(x.mapa, 'da'));
+      if (x.foto) sec.appendChild(foto(x.foto));
+      if (x.agenda) { var g = el('div', 'agd'); g.appendChild(el('p', 'agd-t', x.agenda[0])); x.agenda[1].forEach(function (v) { g.appendChild(el('p', 'agd-v', '<b>' + v[0] + '</b><span>' + v[1] + '</span>')); }); if (x.agenda[2]) g.appendChild(el('p', 'agd-n', x.agenda[2])); sec.appendChild(g); }
+      if (x.dados) sec.appendChild(quadro(x.dados));
+      if (x.html) sec.appendChild(el('div', 'sit-html', x.html));
+      if (x.frases && !x.imgs) frases();
+      if (x.ecras) sec.appendChild(ecras(x.ecras));   /* depois dos exemplos de frases, para os inícios das frases ficarem perto dos passos */
+      if (!aj.parentNode) sec.appendChild(aj);
+      aj.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', sohPapel(c, P)));
+      aj.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', dialogo(c.dlg, c.nomes)));   /* os dois alunos têm sempre o diálogo completo à mão (Sofia, 24 dez. 2026) */
+      if (x.corpo) window.SIT_CORPO.medico(c, x, sec, { ajuda: ajuda, dialogo: dialogo, ver: ver });
+      else if (x.q) perguntas(c, x, sec);
+      sec.appendChild(el('p', 'sit-fim', 'No fim da conversa, troquem de papel' + (D.casos.length > 1 ? ' e escolham outro número.' : '.')));
+      sec.appendChild(outro());
+    }
+
+    /* treino de quem está sozinho: lê a fala do outro, lê o passo, responde em voz alta e vê uma resposta */
+    function sozinho(c, sec) {
+      var eu = D.eu, nos = [], k = 0;
+      onde(sec, 'Sozinho(a)');
+      sec.appendChild(caixa({ cx: c.s.cx.concat(['Leia o que diz ' + (c.outro || D.outro) + '. Depois, leia o passo e responda em voz alta. Toque em «Ver a resposta». Há outras respostas corretas.']) }));
+      if (c.s.figs) sec.appendChild(window.SIT_CORPO.figuras(c.s.figs));
+      if (c.s.mapa) sec.appendChild(window.SIT_MAPA.mapa(c.s.mapa, 'da'));
+      if (c.s.dados) sec.appendChild(quadro(c.s.dados));
+      if (c.s.ecras) sec.appendChild(ecras(c.s.ecras));
+      if (c.s.html) sec.appendChild(el('div', 'sit-html', c.s.html));
+      var fr = c.s.frases || c[eu.toLowerCase()].frases; if (fr) { var cf = el('div', 'sit-col'); cf.appendChild(el('p', 'fr-t', 'Exemplos de frases')); cf.appendChild(lista('ul', 'fr-l', fr)); sec.appendChild(cf); }   /* quem está sozinho tem os mesmos inícios de frase que na aula */
+      var g = el('div', 'sit-dlg gd'); sec.appendChild(g);
+      (c.s.dlg || c.dlg).forEach(function (f, i) {   /* s.dlg: o diálogo do treino, quando é partido em falas mais curtas */
+        if (f[0] !== eu) { nos.push(fala((D.nomesS || c.nomes || D.nomes)[f[0]], f[1])); if (c.s.foto && c.s.foto[2] === i) nos.push(foto(c.s.foto, 'sit-med peq')); return; }
+        var w = el('div', 'gd-a'); if (c.s.imgs && c.s.imgs[k] && c.s.imgs[k].length) w.appendChild(ecras(c.s.imgs[k])); w.appendChild(el('p', 'gd-pista', c.s.passos[k++]));
+        w.appendChild(el('p', 'fl fa', '<b class="qn">Eu:</b> <button type="button" class="gd-ver">Ver a resposta</button><span class="gd-txt" hidden>' + f[1] + '</span>'));
+        nos.push(w);
+      });
+      nos.push(el('p', 'gd-fim', D.casos.length > 1 ? 'Muito bem! Escolha outro número.' : 'Muito bem!'));
+      var rp = el('div', 'gd-fimrep', '<button type="button" class="gd-ver rep">Treinar outra vez</button>'); if (D.casos.length > 1) rp.appendChild(outro()); nos.push(rp);
+      nos.forEach(function (n) { n.hidden = true; g.appendChild(n); });
+      function abre(i) { for (; i < nos.length; i++) { nos[i].hidden = false; if (nos[i].classList.contains('gd-a')) return nos[i]; } return nos[nos.length - 1]; }
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('.gd-ver'); if (!b) return;
+        if (b.classList.contains('rep')) { mostrar(); conteudo.scrollIntoView({ behavior: ver, block: 'start' }); return; }
+        var a = b.closest('.gd-a'); b.remove(); a.querySelector('.gd-txt').hidden = false;
+        var u = abre(nos.indexOf(a) + 1), r = u.getBoundingClientRect();
+        if (r.bottom > innerHeight - 12) window.scrollBy({ top: Math.min(r.bottom - innerHeight + 24, a.querySelector('.gd-pista').getBoundingClientRect().top - 12), behavior: ver });
+      });
+      abre(0);
+    }
+
+    var ex = raiz.querySelector('.sit-exemplo');
+    if (ex && D.exemplos) D.exemplos.forEach(function (e) { ex.appendChild(ajuda('Ver um exemplo: ' + e[0], 'Esconder o exemplo: ' + e[0], (e[3] ? [el('p', 'ctx', '<i>' + e[3] + '</i>')] : []).concat(dialogo(e[1], e[2])))); });
+    else if (ex) { var a = ajuda('Ver um exemplo', 'Esconder o exemplo', (D.exemploCtx ? [el('p', 'ctx', '<i>' + D.exemploCtx + '</i>')] : []).concat(dialogo(D.exemplo))); ex.appendChild(a); }
+
+    var esc = { n: D.casos.length > 1 ? null : 0, papel: null };
+    function mostrar() {
+      conteudo.innerHTML = ''; aviso.textContent = '';
+      if (esc.n === null || !esc.papel) {
+        conteudo.hidden = true;
+        if (esc.papel) aviso.textContent = 'Escolha também um número.';
+        else if (esc.n !== null) aviso.textContent = (D.casos.length > 1 ? 'Escolha também' : 'Escolha') + ': Aluno A, Aluno B ou Sozinho(a).';
+        return;
+      }
+      conteudo.hidden = false;
+      var sec = el('section', 'bloco'), c = D.casos[esc.n];
+      if (esc.papel === 's') sozinho(c, sec); else papel(c, esc.papel, sec);
+      conteudo.appendChild(sec);
+    }
+    [['.sit-num', 'n', 'data-n'], ['.sit-papel', 'papel', 'data-papel']].forEach(function (z) {
+      var bts = raiz.querySelectorAll(z[0] + ' button');
+      bts.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute(z[2]); if (z[1] === 'n') v = +v;
+          if (esc[z[1]] === v) return;   /* tocar outra vez no que já está escolhido não apaga nada */
+          esc[z[1]] = v;
+          bts.forEach(function (y) { var on = y === b; y.classList.toggle('sel', on); y.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          mostrar();
+          if (!conteudo.hidden) conteudo.scrollIntoView({ behavior: ver, block: 'start' });
+        });
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>

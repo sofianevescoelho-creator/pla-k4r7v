@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-PT" translate="no">
 <head>
+<meta name="format-detection" content="telephone=no">
 <meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1593,6 +1594,80 @@ section.exercicio > .som.ouvir{margin:0 0 6px;}
 
 </style>
 
+<style>
+#painel-sit .sit-pil{display:inline-block;margin:0 0 12px;padding:3px 16px;border-radius:999px;background:var(--accent);border:1px solid var(--accent);color:#fff;font-size:1.05rem;font-weight:700;line-height:1.5}
+/* Situações em pares, dez. 2026 */
+#painel-sit .sit-papel{max-width:520px;}
+#painel-sit .sit-papel button[data-papel="s"]{grid-column:1 / -1;}
+#painel-sit .sit-aviso{margin:12px 0 0;font-weight:700;color:var(--vazio);}
+#painel-sit .sit-aviso:empty{display:none;}
+#painel-sit .sit-exemplo{margin:0 0 20px;}
+#painel-sit .sit-exemplo .sit-ajuda{margin:0;}
+#painel-sit .sit-cx .sit-passos{margin:10px 0 0;padding-left:26px;}
+#painel-sit .sit-cx .sit-passos li{margin:7px 0 0;padding-left:2px;}
+#painel-sit .sit-cx .sit-passos + p{margin-top:10px;}
+#painel-sit .poso-ver{margin:0 0 20px;}
+#painel-sit .ajudas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;}
+#painel-sit .ajudas .sit-ajuda{margin:0;}
+#painel-sit .ajudas .sit-ajuda:has(> .sit-dlg:not([hidden])){flex-basis:100%;}
+#painel-sit .sit-dlg .qn{color:var(--accent-dark);}
+#painel-sit .sit-dlg p.aj-rep{color:var(--muted);margin-top:12px;}
+#painel-sit .sit-dlg p.aj-rep + p{margin-top:2px;}
+#painel-sit .sit-dlg p.aj-fim{margin-top:18px;}
+#painel-sit .sit-dlg p.ctx{margin:0 0 8px;}
+#painel-sit .pg-t{margin:16px 0 8px;font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .pg-ops{display:flex;flex-wrap:wrap;gap:8px;max-width:560px;border-radius:12px;}
+#painel-sit .pg-ops button{font-family:inherit;font-size:1.05rem;min-height:46px;padding:8px 14px;border-radius:10px;border:2px solid var(--border);background:var(--paper);color:var(--ink);cursor:pointer;line-height:1.3;text-align:left;}
+#painel-sit .pg-ops.col{flex-direction:column;align-items:stretch;}
+#painel-sit .pg-ops button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff;}
+#painel-sit .pg-ops button.bem{border-color:var(--ok);background:var(--ok);color:#fff;}
+#painel-sit .pg-ops button.mal{border-color:var(--bad);background:var(--bad);color:#fff;}
+#painel-sit .pg-ops button.bem::before{content:"✓ ";} #painel-sit .pg-ops button.mal::before{content:"✗ ";}
+#painel-sit .pg-ops button:disabled{cursor:default;} #painel-sit .pg-ops button:disabled:not(.bem):not(.mal){opacity:.6;}
+#painel-sit .pg-ops.vazio{outline:2px dashed var(--vazio);outline-offset:5px;}
+#painel-sit .sit-perg .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;}
+#painel-sit .sit-bt{font-family:inherit;font-size:1.02rem;font-weight:700;min-height:46px;padding:8px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:0;}
+#painel-sit .sit-bt.sec{background:var(--paper);color:var(--accent-dark);font-weight:400;}
+#painel-sit .sit-bt:disabled{opacity:.5;cursor:default;}
+#painel-sit .sit-res{margin:14px 0 0;min-height:1.5em;font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .sit-res.certa{color:var(--ok);} #painel-sit .sit-res.errada{color:var(--bad);} #painel-sit .sit-res.vazio{color:var(--vazio);}
+#painel-sit .sit-dep .sit-ajuda{margin:10px 0 0;}
+#painel-sit .gd{margin:0;padding:14px 16px;}
+#painel-sit .gd > p.fl{margin:14px 0 0;} #painel-sit .gd > p.fl:first-child{margin-top:0;}
+#painel-sit .gd .gd-a{margin:14px 0 0;padding-left:12px;border-left:4px solid var(--accent);}
+#painel-sit .gd .gd-pista{margin:0 0 6px;color:var(--muted);}
+#painel-sit .gd .gd-a .fl{margin:0;}
+#painel-sit .gd .gd-ver{font-family:inherit;font-size:1rem;min-height:44px;padding:6px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--accent-dark);cursor:pointer;}
+#painel-sit .gd p.gd-fim{margin:20px 0 0;font-weight:700;color:var(--accent-dark);}
+#painel-sit .gd .gd-fimrep{margin:12px 0 0;}
+#painel-sit .gd [hidden]{display:none !important;}
+#painel-sit .sit-med.peq{max-width:150px;margin:10px 0 0;} #painel-sit .sit-med.peq figcaption{font-size:.95rem;}
+#painel-sit .agd{max-width:420px;margin:0 0 18px;border:2px solid var(--accent);border-radius:10px;overflow:hidden;background:#fff;}
+#painel-sit .agd .agd-t{margin:0;padding:8px 14px;background:var(--accent);color:#fff;font-weight:700;}
+#painel-sit .agd .agd-v{margin:0;padding:9px 14px;display:flex;justify-content:space-between;font-size:1.08rem;} #painel-sit .agd .agd-v + .agd-v{border-top:1px solid var(--border);}
+#painel-sit .ag-num{white-space:nowrap;}
+#painel-sit .agd .agd-n{margin:0;padding:8px 14px;border-top:1px solid var(--border);color:var(--muted,#5b5b50);font-size:.98rem;}
+#painel-sit .sit-onde{margin:0 0 10px;font-weight:700;color:var(--accent);}
+#painel-sit .sit-exemplo .sit-ajuda + .sit-ajuda{margin-top:10px;}
+#painel-sit .sit-outro{margin:14px 0 0;} #painel-sit .gd .gd-fimrep{display:flex;flex-wrap:wrap;gap:10px;} #painel-sit .gd-fimrep .sit-outro{margin:0;}
+#painel-sit .gd-a .sit-ecras{grid-template-columns:minmax(0,1fr);max-width:340px;margin:0 0 10px;}
+#painel-sit .sit-ecras .mc{position:absolute;border:3px solid #ffd21f;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none;} #painel-sit .bloco > .sit-ecras{margin:0 0 20px;}
+#painel-sit .ec-w{position:relative;} #painel-sit .ec-op{margin:4px 0 6px;font-size:1.05rem;font-weight:700;text-align:center;color:var(--ink);}
+#painel-sit .glossario:not(.aberto) .gl:not(:last-child)::after{content:"\00a0·";color:var(--muted);}   /* o ponto fica sempre no fim da linha */
+#painel-sit .sit-passos .sit-ecras{margin:10px 0 18px -22px;max-width:360px;grid-template-columns:minmax(0,1fr);}
+#painel-sit .cp-sn{display:grid;gap:10px;max-width:420px;}
+#painel-sit .cp-ln{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+#painel-sit .cp-sl{font-size:1.08rem;}
+#painel-sit .cp-ln .pg-ops{flex-wrap:nowrap;}
+#painel-sit .cp-ln .pg-ops button{min-width:68px;text-align:center;}
+#painel-sit .cp-med{border-radius:12px;}
+#painel-sit .cp-med.vazio{outline:2px dashed var(--vazio);outline-offset:5px;}
+#painel-sit .cp-med .cp-toque.bem{fill:rgba(46,125,50,.4);stroke:var(--ok);} #painel-sit .cp-med .cp-toque.mal{fill:rgba(180,40,40,.35);stroke:var(--bad);}
+#painel-sit .sit-dep .cp-dep{margin:18px 0 10px;font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .sit-dep .poso-ver{margin:0 0 12px;} #painel-sit .sit-dep .sit-ajuda{margin:16px 0 0;}
+#painel-sit .cp-med{max-width:280px;}
+#painel-sit .cp-vistas button.tem::after{content:" ●";font-size:.8em;} #painel-sit .cp-vistas button.bem::after{content:" ✓";} #painel-sit .cp-vistas button.mal::after{content:" ✗";}
+</style>
 </head>
 <body class="notranslate">
 <div class="wrap">
@@ -1603,7 +1678,7 @@ section.exercicio > .som.ouvir{margin:0 0 6px;}
 <nav class="tabs" role="tablist" aria-label="Secções"><button class="tab-btn active" id="tab-cab" role="tab" aria-selected="true" aria-controls="painel-cab" data-painel="cab" type="button" tabindex="0">No médico de família</button><button class="tab-btn" id="tab-p1" role="tab" aria-selected="false" aria-controls="painel-p1" data-painel="p1" type="button" tabindex="-1">Praticar 1</button><button class="tab-btn" id="tab-ana" role="tab" aria-selected="false" aria-controls="painel-ana" data-painel="ana" type="button" tabindex="-1">No oftalmologista</button><button class="tab-btn" id="tab-p2" role="tab" aria-selected="false" aria-controls="painel-p2" data-painel="p2" type="button" tabindex="-1">Praticar 2</button><button class="tab-btn" id="tab-med" role="tab" aria-selected="false" aria-controls="painel-med" data-painel="med" type="button" tabindex="-1">O médico diz</button><button class="tab-btn" id="tab-p3" role="tab" aria-selected="false" aria-controls="painel-p3" data-painel="p3" type="button" tabindex="-1">Praticar 3</button><button class="tab-btn" id="tab-sit" role="tab" aria-selected="false" aria-controls="painel-sit" data-painel="sit" type="button" tabindex="-1">Situações</button><button class="tab-btn" id="tab-sin" role="tab" aria-selected="false" aria-controls="painel-sin" data-painel="sin" type="button" tabindex="-1">Síntese</button></nav>
 
 <div class="tab-panel ativo" id="painel-cab" role="tabpanel" aria-labelledby="tab-cab">
-<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: clique em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>espirrar</b><span class="gl-en" hidden><i lang="en">to sneeze</i></span></span></span> <span class="gl"><span class="gl-w"><b>tossir</b><span class="gl-en" hidden><i lang="en">to cough</i></span></span></span> <span class="gl"><span class="gl-w"><b>ter os olhos irritados</b><span class="gl-en" hidden><i lang="en">to have sore eyes</i></span></span></span> <span class="gl"><span class="gl-w"><b>passar uma receita</b><span class="gl-en" hidden><i lang="en">to write a prescription</i></span></span></span> <span class="gl"><span class="gl-w"><b>levar a vacina</b><span class="gl-en" hidden><i lang="en">to have the vaccine</i> <span class="gl-av">— Deve levar a vacina contra a gripe. = <i lang="en">You should have the flu jab.</i></span></span></span></span></div></div></section>
+<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>espirrar</b><span class="gl-en" hidden><i lang="en">to sneeze</i></span></span></span> <span class="gl"><span class="gl-w"><b>tossir</b><span class="gl-en" hidden><i lang="en">to cough</i></span></span></span> <span class="gl"><span class="gl-w"><b>ter os olhos irritados</b><span class="gl-en" hidden><i lang="en">to have sore eyes</i></span></span></span> <span class="gl"><span class="gl-w"><b>passar uma receita</b><span class="gl-en" hidden><i lang="en">to write a prescription</i></span></span></span> <span class="gl"><span class="gl-w"><b>levar a vacina</b><span class="gl-en" hidden><i lang="en">to have the vaccine</i> <span class="gl-av">— Deve levar a vacina contra a gripe. = <i lang="en">You should have the flu jab.</i></span></span></span></span></div></div></section>
 <section class="bloco"><h2 class="tit-bloco">Sr. Cabral</h2>
 <figure class="foto-rua"><img data-img="consulta" alt="Num gabinete do centro de saúde, o médico, de bata branca, ouve o doente, um senhor de cachecol com um lenço de papel na mão, sentado ao lado da secretária." width="1536" height="1024"></figure>
 <p class="dial-contexto">O Sr. Cabral está no centro de saúde, numa consulta com o Dr. Campos.</p>
@@ -1632,7 +1707,7 @@ section.exercicio > .som.ouvir{margin:0 0 6px;}
 <section class="bloco exercicio" id="ex-4" data-tipo="lacunas"><div class="ex-cab"><h2 class="ex-t">Exercício 4</h2></div><p class="instrucao">Escolha a forma correta do verbo.</p><div class="lista-frases"><p class="texto-lac">O Sr. Cabral vai ao centro de saúde porque não se <span class="lac" data-r="b"><button type="button" class="btn-op" data-v="a" aria-pressed="false">sinto</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">sente</button></span> bem. <span class="lac" data-r="b"><button type="button" class="btn-op" data-v="a" aria-pressed="false">Sinto-me</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">Sente-se</button></span> cansado e <span class="lac" data-r="a"><button type="button" class="btn-op" data-v="a" aria-pressed="false">dói-lhe</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">dói-me</button></span> a cabeça. Está sempre a espirrar e a tossir. Tem um pouco de febre e os olhos irritados. <span class="lac" data-r="b"><button type="button" class="btn-op" data-v="a" aria-pressed="false">Doem-lhe</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">Dói-lhe</button></span> o corpo todo. O Dr. Campos diz que ele <span class="lac" data-r="a"><button type="button" class="btn-op" data-v="a" aria-pressed="false">tem</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">está</button></span> gripe. O Sr. Cabral <span class="lac" data-r="a"><button type="button" class="btn-op" data-v="a" aria-pressed="false">deve</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">devo</button></span> tomar os comprimidos três vezes ao dia, depois das refeições. Em janeiro, <span class="lac" data-r="b"><button type="button" class="btn-op" data-v="a" aria-pressed="false">vou</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">vai</button></span> levar a vacina contra a gripe.</p></div><div class="botoes"><button type="button" class="verificar">Verificar</button><button type="button" class="secundario mostrar">Mostrar soluções</button><button type="button" class="secundario limpar">Limpar</button></div><div class="resultado" role="status" aria-live="polite"></div><div class="progresso"><span class="prog"><span class="prog-fill"></span></span><span class="contagem">0 / 0</span></div></section>
 </div>
 <div class="tab-panel" id="painel-ana" role="tabpanel" aria-labelledby="tab-ana">
-<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: clique em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>ver mal ao perto</b><span class="gl-en" hidden><i lang="en">to have trouble seeing close up</i></span></span></span> <span class="gl"><span class="gl-w"><b>afastar</b><span class="gl-en" hidden><i lang="en">to move (something) further away</i></span></span></span> <span class="gl"><span class="gl-w"><b>há uns seis meses</b><span class="gl-en" hidden><i lang="en">for about six months</i></span></span></span> <span class="gl"><span class="gl-w"><b>cada vez pior</b><span class="gl-en" hidden><i lang="en">worse and worse</i></span></span></span> <span class="gl"><span class="gl-w"><b>tapar</b><span class="gl-en" hidden><i lang="en">to cover</i></span></span></span> <span class="gl"><span class="gl-w"><b>encostar</b><span class="gl-en" hidden><i lang="en">to rest (against)</i> <span class="gl-av">— Encoste o queixo aqui e a testa ali. = <i lang="en">Rest your chin here and your forehead there.</i></span></span></span></span> <span class="gl"><span class="gl-w"><b>o queixo</b><span class="gl-en" hidden><i lang="en">chin</i></span></span></span> <span class="gl"><span class="gl-w"><b>a testa</b><span class="gl-en" hidden><i lang="en">forehead</i></span></span></span> <span class="gl"><span class="gl-w"><b>Pronto.</b><span class="gl-en" hidden><i lang="en">Right.</i></span></span></span> <span class="gl"><span class="gl-w"><b>a vista cansada</b><span class="gl-en" hidden><i lang="en">age-related long-sightedness</i></span></span></span></div></div></section>
+<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>ver mal ao perto</b><span class="gl-en" hidden><i lang="en">to have trouble seeing close up</i></span></span></span> <span class="gl"><span class="gl-w"><b>afastar</b><span class="gl-en" hidden><i lang="en">to move (something) further away</i></span></span></span> <span class="gl"><span class="gl-w"><b>há uns seis meses</b><span class="gl-en" hidden><i lang="en">for about six months</i></span></span></span> <span class="gl"><span class="gl-w"><b>cada vez pior</b><span class="gl-en" hidden><i lang="en">worse and worse</i></span></span></span> <span class="gl"><span class="gl-w"><b>tapar</b><span class="gl-en" hidden><i lang="en">to cover</i></span></span></span> <span class="gl"><span class="gl-w"><b>encostar</b><span class="gl-en" hidden><i lang="en">to rest (against)</i> <span class="gl-av">— Encoste o queixo aqui e a testa ali. = <i lang="en">Rest your chin here and your forehead there.</i></span></span></span></span> <span class="gl"><span class="gl-w"><b>o queixo</b><span class="gl-en" hidden><i lang="en">chin</i></span></span></span> <span class="gl"><span class="gl-w"><b>a testa</b><span class="gl-en" hidden><i lang="en">forehead</i></span></span></span> <span class="gl"><span class="gl-w"><b>Pronto.</b><span class="gl-en" hidden><i lang="en">Right.</i></span></span></span> <span class="gl"><span class="gl-w"><b>a vista cansada</b><span class="gl-en" hidden><i lang="en">age-related long-sightedness</i></span></span></span></div></div></section>
 <section class="bloco"><h2 class="tit-bloco">D. Ana</h2>
 <figure class="foto-rua"><img data-img="oftalmo" alt="Num consultório de oftalmologia, o médico, de bata branca, roda uma lente do aparelho por onde a doente está a olhar. Ao fundo, a tabela das letras." width="1536" height="1024"></figure>
 <p class="dial-contexto">A D. Ana está no oftalmologista, o médico dos olhos.</p>
@@ -1658,19 +1733,20 @@ section.exercicio > .som.ouvir{margin:0 0 6px;}
 <section class="bloco exercicio" id="ex-6" data-tipo="lacunas"><div class="ex-cab"><h2 class="ex-t">Exercício 6</h2></div><p class="instrucao">Escolha a forma correta do verbo.</p><div class="lista-frases"><p class="texto-lac"><span class="lac" data-r="a"><button type="button" class="btn-op" data-v="a" aria-pressed="false">Tape</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">Tapa</button></span> o olho esquerdo e <span class="lac" data-r="b"><button type="button" class="btn-op" data-v="a" aria-pressed="false">lê</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">leia</button></span> as letras, por favor. (…) <span class="lac" data-r="b"><button type="button" class="btn-op" data-v="a" aria-pressed="false">Encosta</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">Encoste</button></span> o queixo aqui e a testa ali. <span class="lac" data-r="a"><button type="button" class="btn-op" data-v="a" aria-pressed="false">Olhe</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">Olha</button></span> para a luz. (…) Pronto. A senhora tem vista cansada. (…) <span class="lac" data-r="a"><button type="button" class="btn-op" data-v="a" aria-pressed="false">Marque</button><button type="button" class="btn-op" data-v="b" aria-pressed="false">Marca</button></span> outra consulta daqui a um ano.</p></div><div class="botoes"><button type="button" class="verificar">Verificar</button><button type="button" class="secundario mostrar">Mostrar soluções</button><button type="button" class="secundario limpar">Limpar</button></div><div class="resultado" role="status" aria-live="polite"></div><div class="progresso"><span class="prog"><span class="prog-fill"></span></span><span class="contagem">0 / 0</span></div></section>
 </div>
 <div class="tab-panel" id="painel-med" role="tabpanel" aria-labelledby="tab-med">
-<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: clique em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>pesar-se</b><span class="gl-en" hidden><i lang="en">to weigh yourself</i></span></span></span> <span class="gl"><span class="gl-w"><b>medir a tensão</b><span class="gl-en" hidden><i lang="en">to check your blood pressure</i></span></span></span> <span class="gl"><span class="gl-w"><b>a radiografia / o raio X</b><span class="gl-en" hidden><i lang="en">X-ray</i></span></span></span> <span class="gl"><span class="gl-w"><b>a ecografia</b><span class="gl-en" hidden><i lang="en">ultrasound scan</i></span></span></span> <span class="gl"><span class="gl-w"><b>a ressonância magnética</b><span class="gl-en" hidden><i lang="en">MRI scan</i></span></span></span> <span class="gl"><span class="gl-w"><b>fazer dieta</b><span class="gl-en" hidden><i lang="en">to go on a diet</i></span></span></span> <span class="gl"><span class="gl-w"><b>ter cuidado com a alimentação</b><span class="gl-en" hidden><i lang="en">to watch what you eat</i></span></span></span></div></div></section>
+<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>pesar-se</b><span class="gl-en" hidden><i lang="en">to weigh yourself</i></span></span></span> <span class="gl"><span class="gl-w"><b>medir a tensão</b><span class="gl-en" hidden><i lang="en">to check your blood pressure</i></span></span></span> <span class="gl"><span class="gl-w"><b>a radiografia / o raio X</b><span class="gl-en" hidden><i lang="en">X-ray</i></span></span></span> <span class="gl"><span class="gl-w"><b>a ecografia</b><span class="gl-en" hidden><i lang="en">ultrasound scan</i></span></span></span> <span class="gl"><span class="gl-w"><b>a ressonância magnética</b><span class="gl-en" hidden><i lang="en">MRI scan</i></span></span></span> <span class="gl"><span class="gl-w"><b>fazer dieta</b><span class="gl-en" hidden><i lang="en">to go on a diet</i></span></span></span> <span class="gl"><span class="gl-w"><b>ter cuidado com a alimentação</b><span class="gl-en" hidden><i lang="en">to watch what you eat</i></span></span></span></div></div></section>
 <section class="bloco"><h2 class="tit-bloco">O médico pergunta</h2><ul class="fr-l"><li>O que sente?</li><li>Como se sente?</li><li>Está melhor? <span class="nota-s">(na segunda consulta)</span></li></ul></section>
 <section class="bloco"><h2 class="tit-bloco">O médico diz</h2><p class="md-frase">O(a) senhor(a) deve… / precisa de…</p><div class="md-grelha"><figure><img data-img="tensao" alt="Uma senhora sentada à mesa mede a tensão com um aparelho no braço." width="700" height="700"><figcaption>medir a tensão</figcaption></figure><figure><img data-img="pesar" alt="Um homem descalço em cima de uma balança, na casa de banho." width="700" height="700"><figcaption>pesar-se</figcaption></figure><figure><img data-img="analises" alt="Uma enfermeira tira sangue do braço de um homem." width="700" height="700"><figcaption>fazer análises</figcaption></figure><figure><img data-img="radiografia" alt="Uma senhora encostada ao aparelho de raio X; ao lado, o técnico." width="700" height="700"><figcaption>fazer uma radiografia / um raio X</figcaption></figure><figure><img data-img="ecografia" alt="Uma médica passa a sonda na barriga de um homem deitado; ao lado, o ecrã com a imagem." width="700" height="700"><figcaption>fazer uma ecografia</figcaption></figure><figure><img data-img="ressonancia" alt="Uma senhora deitada à frente da máquina de ressonância; o técnico dá-lhe uns auscultadores." width="700" height="700"><figcaption>fazer uma ressonância magnética</figcaption></figure><figure><img data-img="dieta" alt="Um homem mede a barriga com uma fita métrica; na mesa, um prato de salada." width="700" height="700"><figcaption>fazer dieta</figcaption></figure><figure><img data-img="alimentacao" alt="Numa cantina, uma senhora afasta um prato de batatas fritas e escolhe peixe grelhado com legumes." width="700" height="700"><figcaption>ter cuidado com a alimentação</figcaption></figure><figure><img data-img="ex_comprimido" alt="Uma caixa de comprimidos aberta." width="700" height="700"><figcaption>tomar comprimidos<span>(um anti-inflamatório, um anti-histamínico…)</span></figcaption></figure><figure><img data-img="injecao" alt="Uma injeção no braço." width="700" height="700"><figcaption>levar uma injeção</figcaption></figure></div><ul class="fr-l"><li>As melhoras!</li></ul></section>
 </div>
 <div class="tab-panel" id="painel-p3" role="tabpanel" aria-labelledby="tab-p3">
-<section class="bloco voc-ex"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: clique em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>partido(a)</b><span class="gl-en" hidden><i lang="en">broken</i></span></span></span> <span class="gl"><span class="gl-w"><b>ouvir mal</b><span class="gl-en" hidden><i lang="en">to have trouble hearing</i></span></span></span> <span class="gl"><span class="gl-w"><b>seco(a)</b><span class="gl-en" hidden><i lang="en">dry</i></span></span></span> <span class="gl"><span class="gl-w"><b>a ferida</b><span class="gl-en" hidden><i lang="en">sore</i></span></span></span> <span class="gl"><span class="gl-w"><b>o atestado</b><span class="gl-en" hidden><i lang="en">medical certificate</i></span></span></span></div></div></section>
+<section class="bloco voc-ex"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>partido(a)</b><span class="gl-en" hidden><i lang="en">broken</i></span></span></span> <span class="gl"><span class="gl-w"><b>ouvir mal</b><span class="gl-en" hidden><i lang="en">to have trouble hearing</i></span></span></span> <span class="gl"><span class="gl-w"><b>seco(a)</b><span class="gl-en" hidden><i lang="en">dry</i></span></span></span> <span class="gl"><span class="gl-w"><b>a ferida</b><span class="gl-en" hidden><i lang="en">sore</i></span></span></span> <span class="gl"><span class="gl-w"><b>o atestado</b><span class="gl-en" hidden><i lang="en">medical certificate</i></span></span></span></div></div></section>
 <section class="bloco exercicio" id="ex-7" data-tipo="ligar"><div class="ex-cab"><h2 class="ex-t">Exercício 7</h2></div><p class="instrucao">Ligue cada frase ao médico correto.</p><div class="ligar" data-multi="0"><svg class="lg-svg" aria-hidden="true" focusable="false"></svg><div class="lg-col lg-esq"><button type="button" class="lg-it lg-e" data-r="ped" aria-pressed="false"><span class="lg-txt"><span class="n-q">1.</span> O meu filho tem febre há dois dias e não quer comer.</span></button><button type="button" class="lg-it lg-e" data-r="den" aria-pressed="false"><span class="lg-txt"><span class="n-q">2.</span> Tenho um dente partido e dói-me muito quando bebo água fria.</span></button><button type="button" class="lg-it lg-e" data-r="oft" aria-pressed="false"><span class="lg-txt"><span class="n-q">3.</span> Os meus óculos já não servem. Vejo mal ao longe.</span></button><button type="button" class="lg-it lg-e" data-r="oto" aria-pressed="false"><span class="lg-txt"><span class="n-q">4.</span> Dói-me o ouvido direito e oiço mal.</span></button><button type="button" class="lg-it lg-e" data-r="der" aria-pressed="false"><span class="lg-txt"><span class="n-q">5.</span> Tenho a pele das mãos muito seca e com feridas.</span></button><button type="button" class="lg-it lg-e" data-r="gin" aria-pressed="false"><span class="lg-txt"><span class="n-q">6.</span> Estou grávida e preciso de fazer uma ecografia.</span></button><button type="button" class="lg-it lg-e" data-r="ort" aria-pressed="false"><span class="lg-txt"><span class="n-q">7.</span> Dói-me muito o joelho quando subo escadas.</span></button><button type="button" class="lg-it lg-e" data-r="mf" aria-pressed="false"><span class="lg-txt"><span class="n-q">8.</span> Preciso de um atestado para o trabalho.</span></button></div><div class="lg-col lg-dir"><button type="button" class="lg-it lg-d" data-id="ort" data-cor="1" aria-pressed="false"><span class="lg-txt"><span class="n-q">A)</span> ortopedista</span></button><button type="button" class="lg-it lg-d" data-id="ped" data-cor="2" aria-pressed="false"><span class="lg-txt"><span class="n-q">B)</span> pediatra</span></button><button type="button" class="lg-it lg-d" data-id="oto" data-cor="3" aria-pressed="false"><span class="lg-txt"><span class="n-q">C)</span> otorrino</span></button><button type="button" class="lg-it lg-d" data-id="mf" data-cor="4" aria-pressed="false"><span class="lg-txt"><span class="n-q">D)</span> médico(a) de família</span></button><button type="button" class="lg-it lg-d" data-id="den" data-cor="5" aria-pressed="false"><span class="lg-txt"><span class="n-q">E)</span> dentista</span></button><button type="button" class="lg-it lg-d" data-id="der" data-cor="6" aria-pressed="false"><span class="lg-txt"><span class="n-q">F)</span> dermatologista</span></button><button type="button" class="lg-it lg-d" data-id="oft" data-cor="1" aria-pressed="false"><span class="lg-txt"><span class="n-q">G)</span> oftalmologista</span></button><button type="button" class="lg-it lg-d" data-id="gin" data-cor="2" aria-pressed="false"><span class="lg-txt"><span class="n-q">H)</span> gineco­logista / obstetra</span></button></div></div><p class="lg-aria sr-only" aria-live="polite"></p><div class="botoes"><button type="button" class="verificar">Verificar</button><button type="button" class="secundario mostrar">Mostrar soluções</button><button type="button" class="secundario limpar">Limpar</button></div><div class="resultado" role="status" aria-live="polite"></div><div class="progresso"><span class="prog"><span class="prog-fill"></span></span><span class="contagem">0 / 0</span></div></section>
-<section class="bloco voc-ex"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: clique em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>medir a tensão</b><span class="gl-en" hidden><i lang="en">to take (someone's) blood pressure</i> <span class="gl-av">— Vou medir-lhe a tensão. = <i lang="en">I'm going to take your blood pressure.</i></span></span></span></span> <span class="gl"><span class="gl-w"><b>receitar</b><span class="gl-en" hidden><i lang="en">to prescribe</i></span></span></span> <span class="gl"><span class="gl-w"><b>o analgésico</b><span class="gl-en" hidden><i lang="en">painkiller</i></span></span></span></div></div></section>
-<section class="bloco exercicio" id="ex-8" data-tipo="construir"><div class="ex-cab"><h2 class="ex-t">Exercício 8</h2></div><p class="instrucao">Construa a conversa. Toque na fala que vem a seguir.</p><div class="cv-conversa"></div><div class="cv-zona"><p class="cv-pergunta">O que vem a seguir?</p><div class="cv-opcoes"></div></div><div class="botoes"><button type="button" class="verificar">Verificar</button><button type="button" class="secundario mostrar">Mostrar soluções</button><button type="button" class="secundario limpar">Limpar</button></div><div class="resultado" role="status" aria-live="polite"></div><div class="progresso"><span class="prog"><span class="prog-fill"></span></span><span class="contagem">0 / 0</span></div></section>
+<section class="bloco voc-ex"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>medir a tensão</b><span class="gl-en" hidden><i lang="en">to take (someone's) blood pressure</i> <span class="gl-av">— Vou medir-lhe a tensão. = <i lang="en">I'm going to take your blood pressure.</i></span></span></span></span> <span class="gl"><span class="gl-w"><b>receitar</b><span class="gl-en" hidden><i lang="en">to prescribe</i></span></span></span> <span class="gl"><span class="gl-w"><b>o analgésico</b><span class="gl-en" hidden><i lang="en">painkiller</i></span></span></span></div></div></section>
+<section class="bloco exercicio" id="ex-8" data-tipo="construir"><div class="ex-cab"><h2 class="ex-t">Exercício 8</h2></div><p class="instrucao">Escolha a fala correta para continuar a conversa.</p><div class="cv-conversa"></div><div class="cv-zona"><p class="cv-pergunta">O que vem a seguir?</p><div class="cv-opcoes"></div></div><div class="botoes"><button type="button" class="verificar">Verificar</button><button type="button" class="secundario mostrar">Mostrar soluções</button><button type="button" class="secundario limpar">Limpar</button></div><div class="resultado" role="status" aria-live="polite"></div><div class="progresso"><span class="prog"><span class="prog-fill"></span></span><span class="contagem">0 / 0</span></div></section>
 </div>
 <div class="tab-panel" id="painel-sit" role="tabpanel" aria-labelledby="tab-sit">
-<section class="bloco"><p class="instrucao">Trabalhe com um colega. Escolham o mesmo número. Um colega é o paciente e o outro é o médico.</p><div class="sit-ajuda sit-exemplo"></div><div class="sit-num"><button type="button" data-n="0" aria-pressed="false">1</button><button type="button" data-n="1" aria-pressed="false">2</button><button type="button" data-n="2" aria-pressed="false">3</button><button type="button" data-n="3" aria-pressed="false">4</button><button type="button" data-n="4" aria-pressed="false">5</button><button type="button" data-n="5" aria-pressed="false">6</button></div><div class="sit-papel"><button type="button" data-papel="paciente" aria-pressed="false">Sou o paciente</button><button type="button" data-papel="medico" aria-pressed="false">Sou o médico</button></div></section>
-<div class="sit-conteudo" hidden></div>
+<section class="bloco"><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>as tonturas</b><span class="gl-en" hidden><i lang="en">dizziness</i></span></span></span> <span class="gl"><span class="gl-w"><b>os vómitos</b><span class="gl-en" hidden><i lang="en">vomiting</i></span></span></span> <span class="gl"><span class="gl-w"><b>a barriga</b><span class="gl-en" hidden><i lang="en">tummy, belly</i></span></span></span> <span class="gl"><span class="gl-w"><b>o peito</b><span class="gl-en" hidden><i lang="en">chest</i></span></span></span> <span class="gl"><span class="gl-w"><b>as costas</b><span class="gl-en" hidden><i lang="en">back</i></span></span></span> <span class="gl"><span class="gl-w"><b>a expetoração</b><span class="gl-en" hidden><i lang="en">phlegm</i></span></span></span> <span class="gl"><span class="gl-w"><b>estar a tossir</b><span class="gl-en" hidden><i lang="en">to be coughing</i></span></span></span> <span class="gl"><span class="gl-w"><b>respirar</b><span class="gl-en" hidden><i lang="en">to breathe</i></span></span></span> <span class="gl"><span class="gl-w"><b>o xarope</b><span class="gl-en" hidden><i lang="en">(cough) syrup</i></span></span></span> <span class="gl"><span class="gl-w"><b>o exame (médico)</b><span class="gl-en" hidden><i lang="en">medical test</i></span></span></span> <span class="gl"><span class="gl-w"><b>a radiografia</b><span class="gl-en" hidden><i lang="en">X-ray</i></span></span></span> <span class="gl"><span class="gl-w"><b>a ecografia</b><span class="gl-en" hidden><i lang="en">ultrasound scan</i></span></span></span> <span class="gl"><span class="gl-w"><b>a ressonância magnética</b><span class="gl-en" hidden><i lang="en">MRI scan</i></span></span></span> <span class="gl"><span class="gl-w"><b>as análises</b><span class="gl-en" hidden><i lang="en">lab tests (blood, urine…)</i></span></span></span> <span class="gl"><span class="gl-w"><b>medir a tensão</b><span class="gl-en" hidden><i lang="en">to check your blood pressure</i></span></span></span> <span class="gl"><span class="gl-w"><b>as urgências</b><span class="gl-en" hidden><i lang="en">A&amp;E, emergency department</i></span></span></span> <span class="gl"><span class="gl-w"><b>As melhoras!</b><span class="gl-en" hidden><i lang="en">Get well soon!</i></span></span></span></div></div></section>
+<div class="sit-par" id="sit-med"><section class="bloco"><span class="sit-pil">Situação 1</span><p class="instrucao">Trabalhe com um colega. Escolham o mesmo número. O Aluno A é o médico e começa a conversa. O Aluno B é o paciente. Depois, troquem de papel e escolham outro número.<br>Está sozinho(a)? Escolha um número e toque em «Sozinho(a)».</p><div class="sit-exemplo"></div><div class="sit-num"><button type="button" data-n="0" aria-pressed="false">1</button><button type="button" data-n="1" aria-pressed="false">2</button><button type="button" data-n="2" aria-pressed="false">3</button><button type="button" data-n="3" aria-pressed="false">4</button><button type="button" data-n="4" aria-pressed="false">5</button><button type="button" data-n="5" aria-pressed="false">6</button></div><div class="sit-papel"><button type="button" data-papel="a" aria-pressed="false">Aluno A: sou o(a) médico(a)</button><button type="button" data-papel="b" aria-pressed="false">Aluno B: sou o(a) paciente</button><button type="button" data-papel="s" aria-pressed="false">Sozinho(a): sou o(a) paciente</button></div><p class="sit-aviso" role="status" aria-live="polite"></p></section>
+<div class="sit-conteudo" hidden></div></div>
 </div>
 <div class="tab-panel" id="painel-sin" role="tabpanel" aria-labelledby="tab-sin">
 <section class="bloco"><h2 class="tit-bloco">1. O paciente diz</h2><ul class="fr-l"><li>Não me sinto bem.</li><li>Dói-me a cabeça.</li><li>Doem-me as costas.</li><li>Estou sempre a espirrar e a tossir.</li><li>Tenho os olhos irritados.</li><li>Tenho um pouco de febre.</li><li>Vejo mal ao perto.</li><li>Estou cada vez pior.</li><li>Como devo tomar os comprimidos?</li><li>Preciso de mais alguma coisa?</li></ul></section><section class="bloco"><h2 class="tit-bloco">2. O médico pergunta</h2><ul class="fr-l"><li>O que sente?</li><li>Como se sente?</li><li>O que é que se passa?</li><li>Dói-lhe mais alguma coisa?</li><li>Há quanto tempo?</li><li>Tem febre?</li><li>Está melhor? <span class="nota-s">(na segunda consulta)</span></li></ul></section><section class="bloco"><h2 class="tit-bloco">3. O médico diz</h2><ul class="fr-l"><li>Vou passar uma receita.</li><li>O(a) senhor(a) deve… / precisa de…<ul><li>medir a tensão</li><li>pesar-se</li><li>fazer análises</li><li>fazer uma radiografia / um raio X</li><li>fazer uma ecografia</li><li>fazer uma ressonância magnética</li><li>fazer dieta</li><li>ter cuidado com a alimentação</li><li>tomar comprimidos (um anti-inflamatório, um anti-histamínico…)</li><li>levar uma injeção</li><li>descansar</li><li>beber muitos líquidos</li></ul></li><li>As melhoras!</li></ul></section>
@@ -2136,221 +2212,319 @@ function iniciarConstruir(sec) {
 </script>
 
 <script>
-/* ---------- Aba Situações: médico e paciente, em pares ---------- */
+/* Na consulta: o corpo com as manchas (paciente) e o corpo onde o médico marca o que ouve */
 (function () {
   'use strict';
-  var painel = document.getElementById('painel-sit');
-  if (!painel) return;
-  var IMG = window.IMG || {};
-  /* Figuras do corpo (pixéis da fotografia original). Zonas: cada uma com um ou mais círculos [x, y, raio]. */
+  var IMG = window.IMG || {}, NS = 'http://www.w3.org/2000/svg';
+  /* resto: a elipse [zona, x, y, rx, ry] que apanha os toques que não acertam em nenhum círculo (a cara toda conta como cabeça)
+     zonas: um ou mais círculos [x, y, raio, alcance do toque], em pixéis da fotografia original */
   var FIG = {
     frente: { w: 760, h: 1140, zonas: {
-      cabeca: [[376, 88, 48]], ouvidos: [[325, 122, 14], [432, 122, 14]], pescoco: [[374, 205, 34]], peito: [[376, 300, 95]], barriga: [[376, 500, 90]],
+      cabeca: [[376, 66, 44], [376, 125, 44]], ouvidos: [[325, 122, 14, 22], [432, 122, 14, 22]], pescoco: [[374, 205, 34]], peito: [[376, 290, 90]], barriga: [[376, 495, 100]],
       bracos: [[232, 392, 40], [520, 392, 40]], maos: [[128, 592, 50], [622, 592, 50]],
       joelhos: [[304, 830, 38], [442, 830, 38]], pernas: [[305, 940, 32], [450, 940, 32]], pes: [[275, 1078, 42], [472, 1078, 42]] } },
     costas: { w: 760, h: 980, zonas: { cabeca: [[378, 92, 58]], costas: [[378, 300, 110], [378, 460, 100]] } },
-    cara: { w: 760, h: 1140, zonas: {
+    cara: { w: 760, h: 1140, resto: ['cabeca', 390, 480, 265, 375], zonas: {
       cabeca: [[390, 230, 120]], ouvidos: [[170, 490, 45], [170, 580, 45], [612, 490, 45], [612, 580, 45]], olhos: [[310, 470, 42], [495, 470, 42]],
       nariz: [[405, 575, 36]], boca: [[402, 680, 48]] } }
   };
-  var CONS = {
-    descansar: ['descansar', 'descansar'], liquidos: ['liquidos', 'beber muitos líquidos'],
-    radiografia: ['radiografia', 'fazer uma radiografia'], radiografia_joelho: [IMG.radiografia_joelho ? 'radiografia_joelho' : 'radiografia', 'fazer uma radiografia'], comprimidos: ['ex_comprimido', 'tomar comprimidos'],
-    tensao: ['tensao', 'medir a tensão'], analises: ['analises', 'fazer análises'],
-    ecografia: ['ecografia', 'fazer uma ecografia'], xarope: ['xarope', 'tomar xarope']
-  };
-  var SINT = [['febre', 'febre'], ['tosse', 'tosse'], ['tonturas', 'tonturas'], ['espirros', 'espirros'], ['olhos', 'olhos irritados']];
-  var FOTO_SIN = { febre: 'sin_febre', tosse: 'sin_tosse', tonturas: 'sin_tonturas' };
-  var FIM = [['P', 'Muito obrigado(a), doutor(a).'], ['M', 'De nada. As melhoras!']];
-  /* M = médico, P = paciente. figs: figuras que o paciente vê; dor: zonas com manchas (por figura). */
-  var SIT = [
-    { figs: ['frente', 'costas'], dor: { frente: ['cabeca'], costas: ['costas'] }, manchas: [['frente', 376, 80, 55], ['costas', 378, 340, 100]], sin: ['febre', 'tosse'], cons: ['descansar', 'liquidos'],
-      dlg: [['M', 'Bom dia. Então, o que sente?'], ['P', 'Bom dia, doutor(a). Dói-me a cabeça.'], ['M', 'Dói-lhe mais alguma coisa?'], ['P', 'Sim, doem-me as costas.'], ['M', 'Há quanto tempo?'], ['P', 'Há dois dias.'], ['M', 'Tem febre?'], ['P', 'Sim, tenho febre. E tenho tosse.'], ['M', 'Tem tonturas?'], ['P', 'Não, não tenho.'], ['M', 'É uma gripe. Deve descansar e beber muitos líquidos.']] },
-    { figs: ['frente'], dor: { frente: ['joelhos'] }, manchas: [['frente', 442, 830, 38]], sin: [], cons: ['radiografia_joelho', 'comprimidos'],
-      dlg: [['M', 'Boa tarde. Então, o que sente?'], ['P', 'Boa tarde, doutor(a). Dói-me o joelho.'], ['M', 'Dói-lhe mais alguma coisa?'], ['P', 'Não, só o joelho.'], ['M', 'Há quanto tempo?'], ['P', 'Há uma semana.'], ['M', 'Tem febre?'], ['P', 'Não, não tenho febre.'], ['M', 'Precisa de fazer uma radiografia. E deve tomar comprimidos para as dores.']] },
-    { figs: ['frente'], dor: { frente: ['cabeca'] }, manchas: [['frente', 376, 80, 55]], sin: ['tonturas'], cons: ['analises', 'tensao'],
-      dlg: [['M', 'Bom dia. Então, o que sente?'], ['P', 'Bom dia, doutor(a). Dói-me a cabeça.'], ['M', 'Dói-lhe mais alguma coisa?'], ['P', 'Não. Mas tenho tonturas.'], ['M', 'Há quanto tempo?'], ['P', 'Desde segunda-feira.'], ['M', 'Tem febre?'], ['P', 'Não, não tenho.'], ['M', 'Precisa de fazer análises. E deve medir a tensão todos os dias.']] },
-    { figs: ['cara'], dor: { cara: ['ouvidos'] }, manchas: [['cara', 177, 548, 20]], sin: ['febre'], cons: ['comprimidos', 'descansar'],
-      dlg: [['M', 'Boa tarde. Então, o que sente?'], ['P', 'Boa tarde, doutor(a). Dói-me o ouvido.'], ['M', 'Dói-lhe mais alguma coisa?'], ['P', 'Não, só o ouvido.'], ['M', 'Há quanto tempo?'], ['P', 'Desde ontem.'], ['M', 'Tem febre?'], ['P', 'Sim, tenho febre.'], ['M', 'Tem tosse?'], ['P', 'Não, não tenho.'], ['M', 'Deve tomar comprimidos para as dores e para a febre. E deve descansar.']] },
-    { figs: ['frente'], dor: { frente: ['barriga'] }, manchas: [['frente', 376, 515, 60]], sin: ['febre'], cons: ['ecografia', 'liquidos'],
-      dlg: [['M', 'Bom dia. Então, o que sente?'], ['P', 'Bom dia, doutor(a). Dói-me a barriga.'], ['M', 'Dói-lhe mais alguma coisa?'], ['P', 'Não, só a barriga.'], ['M', 'Há quanto tempo?'], ['P', 'Há dois dias.'], ['M', 'Tem febre?'], ['P', 'Sim, tenho um pouco de febre.'], ['M', 'Tem tonturas?'], ['P', 'Não, não tenho.'], ['M', 'Precisa de fazer uma ecografia. E deve beber muitos líquidos.']] },
-    { figs: ['frente'], dor: { frente: ['peito'] }, manchas: [['frente', 376, 300, 70]], sin: ['tosse'], cons: ['radiografia', 'xarope'],
-      dlg: [['M', 'Boa tarde. Então, o que sente?'], ['P', 'Boa tarde, doutor(a). Dói-me o peito.'], ['M', 'Dói-lhe mais alguma coisa?'], ['P', 'Não. Mas tenho muita tosse.'], ['M', 'Há quanto tempo?'], ['P', 'Há uma semana.'], ['M', 'Tem febre?'], ['P', 'Não, não tenho febre.'], ['M', 'Precisa de fazer uma radiografia ao peito. E deve tomar um xarope para a tosse.']] }
-  ];
-  var EXEMPLO = [['Médico', 'Bom dia. Então, o que sente?'], ['Paciente', 'Bom dia, doutor. Dói-me a garganta.'], ['Médico', 'Dói-lhe mais alguma coisa?'],
-    ['Paciente', 'Não. Mas estou sempre a espirrar e tenho os olhos irritados.'], ['Médico', 'Tem febre?'], ['Paciente', 'Não, não tenho febre.'],
-    ['Médico', 'E tosse?'], ['Paciente', 'Também não.'], ['Médico', 'O senhor tem uma alergia. Deve tomar um anti-histamínico. E precisa de fazer análises.'],
-    ['Paciente', 'Muito obrigado, doutor.'], ['Médico', 'De nada. As melhoras!']];
-  var PERG = ['Então, o que sente?', 'Dói-lhe mais alguma coisa?', 'Há quanto tempo?', 'Tem febre?', 'Tem tosse?', 'Tem tonturas?', 'Está sempre a espirrar?', 'Tem os olhos irritados?', 'Pode repetir, por favor?'];
   var ALT = { frente: 'O corpo de um homem, de frente.', costas: 'O mesmo homem, de costas.', cara: 'A cara do mesmo homem.' };
   var VISTA = { frente: 'Frente', costas: 'Costas', cara: 'Cara' };
-  var NS = 'http://www.w3.org/2000/svg';
-
-  function par(cls, html) { var p = document.createElement('p'); p.className = cls; p.innerHTML = html; return p; }
-  function caixaSit(linhas) { var box = document.createElement('div'); box.className = 'sit-cx'; linhas.forEach(function (t) { box.appendChild(par('', t)); }); return box; }
-  function ajuda(abrir, fechar, linhas) {
-    var w = document.createElement('div'); w.className = 'sit-ajuda';
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'sit-ver'; b.textContent = abrir; b.setAttribute('aria-expanded', 'false');
-    var d = document.createElement('div'); d.className = 'sit-dlg'; d.hidden = true;
-    linhas.forEach(function (f) { d.appendChild(par('', f)); });
-    b.addEventListener('click', function () { var abre = d.hidden; d.hidden = !abre; b.textContent = abre ? fechar : abrir; b.setAttribute('aria-expanded', abre ? 'true' : 'false'); });
-    w.appendChild(b); w.appendChild(d); return w;
-  }
-  var NOME = { M: 'Médico', P: 'Paciente' };
-  function falas(s, quem) {
-    return s.dlg.concat(FIM).filter(function (f) { return !quem || f[0] === quem; })
-      .map(function (f) { return quem ? '— ' + f[1] : '<span class="quem">' + NOME[f[0]] + ':</span> ' + f[1]; });
-  }
-  function imagem(k, alt) { var im = document.createElement('img'); if (IMG[k]) im.src = IMG[k]; im.alt = alt || ''; im.setAttribute('data-k', k); return im; }
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  function botao(c, h) { var b = el('button', c, h); b.type = 'button'; return b; }
+  function imagem(k, alt) { var im = el('img'); if (IMG[k]) im.src = IMG[k]; im.alt = alt || ''; return im; }
   function figura(k) {
-    var f = FIG[k], fig = document.createElement('figure'); fig.className = 'cp-fig'; fig.setAttribute('data-fig', k);
-    var im = imagem(k, ALT[k]); im.width = f.w; im.height = f.h; fig.appendChild(im);
-    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + f.w + ' ' + f.h); svg.setAttribute('aria-hidden', 'true');
-    fig.appendChild(svg); return fig;
+    var f = FIG[k], fig = el('figure', 'cp-fig'), im = imagem(k, ALT[k]); fig.setAttribute('data-fig', k); im.width = f.w; im.height = f.h; fig.appendChild(im);
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + f.w + ' ' + f.h); svg.setAttribute('aria-hidden', 'true'); fig.appendChild(svg); return fig;
   }
-  function circulo(svg, c, cls) {
-    var e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', c[0]); e.setAttribute('cy', c[1]); e.setAttribute('r', c[2]); e.setAttribute('class', cls);
-    svg.appendChild(e); return e;
-  }
+  function circulo(svg, c, cls) { var e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', c[0]); e.setAttribute('cy', c[1]); e.setAttribute('r', c[2]); e.setAttribute('class', cls); svg.appendChild(e); return e; }
 
-  var caixaEx = painel.querySelector('.sit-exemplo');
-  if (caixaEx) {
-    var a = ajuda('Ver um exemplo', 'Esconder o exemplo', EXEMPLO.map(function (f) { return '<span class="quem">' + f[0] + ':</span> ' + f[1]; }));
-    while (a.firstChild) caixaEx.appendChild(a.firstChild);
-  }
-  var conteudo = painel.querySelector('.sit-conteudo');
-  var escolha = { n: null, papel: null };
-
-  function paciente(s, sec) {
-    var linhas = ['Está numa consulta. Não se sente bem.',
-      'As manchas vermelhas mostram onde lhe dói.' + (s.sin.length ? ' As fotografias mostram os seus sintomas.' : ''),
-      'Diga ao médico o que sente. No fim, oiça os conselhos do médico.', '(Não olhe para o telemóvel do colega.)'];
-    sec.appendChild(caixaSit(linhas));
-    var figs = document.createElement('div'); figs.className = 'cp-figs ' + (s.figs.length > 1 ? 'dois' : 'um');
-    s.figs.forEach(function (k) {
+  /* o que o paciente vê: F = { figs, manchas: [[figura, x, y, raio, nome]], sin: [[imagem, descrição]] } */
+  function figuras(F) {
+    var w = el('div'), g = el('div', 'cp-figs ' + (F.figs.length > 1 ? 'dois' : 'um'));
+    F.figs.forEach(function (k) {
       var fig = figura(k), svg = fig.querySelector('svg');
-      s.manchas.forEach(function (m) { if (m[0] === k) circulo(svg, m.slice(1), 'cp-mancha'); });
-      figs.appendChild(fig);
+      F.manchas.forEach(function (m) { if (m[0] === k) circulo(svg, m.slice(1, 4), 'cp-mancha'); }); g.appendChild(fig);
     });
-    sec.appendChild(figs);
-    if (s.sin.length) {
-      var g = document.createElement('div'); g.className = 'sit-sin' + (s.sin.length === 1 ? ' um' : '');
-      s.sin.forEach(function (k) { g.appendChild(imagem(FOTO_SIN[k], '')); });
-      sec.appendChild(g);
-    }
-    sec.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', falas(s)));
-    sec.appendChild(par('sit-fim', 'Troquem de papel e escolham outro número.'));
+    w.appendChild(g);
+    if (F.sin.length) { var s = el('div', 'sit-sin' + (F.sin.length === 1 ? ' um' : '')); F.sin.forEach(function (k) { s.appendChild(imagem(k[0], k[1])); }); w.appendChild(s); }
+    return w;
   }
 
-  function medico(s, sec) {
-    sec.appendChild(caixaSit(['O seu colega não se sente bem.',
-      'Pergunte ao colega o que sente. Toque no corpo onde lhe dói e toque nos sintomas.',
-      'No fim, toque em «Verificar».', '(Não mostre o seu telemóvel.)']));
-    var feito = false, marcas = {};   /* marcas['fig|zona|i'] = elemento */
-    var vistas = document.createElement('div'); vistas.className = 'cp-vistas';
-    var med = document.createElement('div'); med.className = 'cp-med';
-    var figs = {};
-    ['frente', 'costas', 'cara'].forEach(function (k, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = VISTA[k]; b.setAttribute('aria-pressed', i ? 'false' : 'true');
-      if (!i) b.classList.add('sel');
-      b.addEventListener('click', function () {
-        Object.keys(figs).forEach(function (q) { figs[q].hidden = q !== k; });
-        vistas.querySelectorAll('button').forEach(function (x) { var on = x === b; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      });
-      vistas.appendChild(b);
-      var fig = figura(k); fig.hidden = !!i; figs[k] = fig; med.appendChild(fig);
+  function medico(c, x, sec, API) {
+    var Q = x.corpo, cx = el('div', 'sit-perg'); sec.appendChild(cx);
+    var certas = Q.dor.slice().sort(), feito = false, marcas = {}, figs = {}, erros = 0, ultimo = null;
+    cx.appendChild(el('p', 'instrucao', Q.inst));
+    cx.appendChild(el('p', 'pg-t', '1. ' + Q.t1));
+    var vistas = el('div', 'cp-vistas'), med = el('div', 'cp-med'); cx.appendChild(vistas); cx.appendChild(med);
+    function vista(k) { Object.keys(figs).forEach(function (q) { figs[q].hidden = q !== k; }); vistas.querySelectorAll('button').forEach(function (b) { var on = b.getAttribute('data-v') === k; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+    ['frente', 'costas', 'cara'].forEach(function (k) {
+      var b = botao('', VISTA[k]); b.setAttribute('data-v', k); b.addEventListener('click', function () { vista(k); }); vistas.appendChild(b);
+      var fig = figura(k); figs[k] = fig; med.appendChild(fig);
       fig.addEventListener('click', function (e) {
         if (feito) return;
-        var im = fig.querySelector('img'), r = im.getBoundingClientRect(), f = FIG[k];
-        var esc = r.width / f.w, x = (e.clientX - r.left) / esc, y = (e.clientY - r.top) / esc;
-        var melhor = null, dist = 1e9;
-        Object.keys(f.zonas).forEach(function (z) {
-          f.zonas[z].forEach(function (c, ci) {
-            var d = Math.sqrt((x - c[0]) * (x - c[0]) + (y - c[1]) * (y - c[1]));
-            var lim = Math.max(c[2], 24 / esc);
-            if (d <= lim && d < dist) { dist = d; melhor = [z, ci, c]; }
-          });
-        });
-        if (!melhor) return;
-        var chave = k + '|' + melhor[0] + '|' + melhor[1];
-        if (marcas[chave]) { marcas[chave].remove(); delete marcas[chave]; }
-        else marcas[chave] = circulo(fig.querySelector('svg'), melhor[2], 'cp-toque');
-        limparRes();
+        var r = fig.querySelector('img').getBoundingClientRect(), f = FIG[k], esc = r.width / f.w, X = (e.clientX - r.left) / esc, Y = (e.clientY - r.top) / esc, melhor = null, dist = 1e9;
+        Object.keys(f.zonas).forEach(function (z) { f.zonas[z].forEach(function (q, i) {
+          var d = Math.sqrt((X - q[0]) * (X - q[0]) + (Y - q[1]) * (Y - q[1])); if (d <= Math.max(q[2], q[3] || 24 / esc) && d < dist) { dist = d; melhor = [z, i]; }
+        }); });
+        var o = f.resto; if (!melhor && o && Math.pow((X - o[1]) / o[3], 2) + Math.pow((Y - o[2]) / o[4], 2) <= 1) melhor = [o[0], 0];
+        if (melhor) { marca(k, melhor[0], melhor[1]); limpa(); }
       });
     });
-    sec.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', PERG.map(function (q) { return '— ' + q; })));
-    sec.appendChild(par('cp-tit', 'Onde dói?'));
-    sec.appendChild(vistas); sec.appendChild(med);
-    sec.appendChild(par('cp-tit', 'Que sintomas tem?'));
-    var ops = document.createElement('div'); ops.className = 'sin-ops';
-    SINT.forEach(function (o) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = o[1]; b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-s', o[0]);
-      b.addEventListener('click', function () { if (feito) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); limparRes(); });
-      ops.appendChild(b);
-    });
-    sec.appendChild(ops);
-    var bt = document.createElement('div'); bt.className = 'botoes';
-    var bV = document.createElement('button'); bV.type = 'button'; bV.className = 'verificar'; bV.textContent = 'Verificar'; bt.appendChild(bV);
-    sec.appendChild(bt);
-    var res = par('im-res cp-res', ''); res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite'); sec.appendChild(res);
-    var depois = document.createElement('div'); sec.appendChild(depois);
-    function limparRes() { if (!feito) { res.className = 'im-res cp-res'; res.textContent = ''; } }
-    function igual(a, b) { a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function (v, i) { return v === b[i]; }); }
+    vista('frente');
+    function marca(k, z, i) { var ch = k + '|' + z + '|' + i; if (marcas[ch]) { marcas[ch].remove(); delete marcas[ch]; } else marcas[ch] = circulo(figs[k].querySelector('svg'), FIG[k].zonas[z][i], 'cp-toque'); sinais(); }
+    /* um sinal no botão de cada vista que tem marcas; depois de «Verificar», cada marca fica a verde ou a vermelho */
+    function sinais(cor) {
+      var v = {};
+      Object.keys(marcas).forEach(function (m) { var p = m.split('|'), ok = certas.indexOf(p[1]) >= 0; marcas[m].setAttribute('class', 'cp-toque' + (cor ? ok ? ' bem' : ' mal' : '')); v[p[0]] = !cor ? 'tem' : v[p[0]] === 'tem mal' || !ok ? 'tem mal' : 'tem bem'; });
+      vistas.querySelectorAll('button').forEach(function (b) { b.classList.remove('tem', 'bem', 'mal'); (v[b.getAttribute('data-v')] || '').split(' ').forEach(function (z) { if (z) b.classList.add(z); }); });
+    }
+    cx.appendChild(el('p', 'pg-t', '2. ' + Q.t2));
+    var tab = el('div', 'cp-sn'), grupos = Q.sint.map(function (s) {
+      var l = el('div', 'cp-ln'), g = el('div', 'pg-ops'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', s[0]); l.appendChild(el('span', 'cp-sl', s[0]));
+      ['sim', 'não'].forEach(function (t) { var b = botao('', t); b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () {
+        if (feito) return; var on = b.getAttribute('aria-pressed') !== 'true'; g.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', on ? 'true' : 'false'); limpa(); }); g.appendChild(b); });
+      l.appendChild(g); tab.appendChild(l); return g;
+    }); cx.appendChild(tab);
+    var bt = el('div', 'botoes'), bV = botao('sit-bt', 'Verificar'), bM = botao('sit-bt sec', 'Mostrar soluções'), bL = botao('sit-bt sec', 'Limpar');
+    [bV, bM, bL].forEach(function (b) { bt.appendChild(b); }); cx.appendChild(bt);
+    var res = el('p', 'sit-res'); res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite'); cx.appendChild(res);
+    var fim = el('div', 'sit-dep'); cx.appendChild(fim);
+    function diz(cls, t) { res.className = 'sit-res' + (cls ? ' ' + cls : ''); res.textContent = t; if (t) { var r = res.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) res.scrollIntoView({ behavior: API.ver, block: 'center' }); } }
+    function limpa() { res.className = 'sit-res'; res.textContent = ''; med.classList.remove('vazio'); sinais(); grupos.forEach(function (g) { g.classList.remove('vazio'); g.querySelectorAll('button').forEach(function (y) { y.classList.remove('mal', 'bem'); }); }); }
+    function sel(g) { return g.querySelector('button[aria-pressed="true"]'); }
+    function fecha(b) { feito = b; grupos.forEach(function (g) { g.querySelectorAll('button').forEach(function (y) { y.disabled = b; }); }); bV.disabled = b; bM.disabled = b; }
+    function abre(errou) {   /* os conselhos: com tudo certo, à 2.ª tentativa errada (diferente) ou com «Mostrar soluções» */
+      if (fim.firstChild) return;
+      function quadro(l) { var d = el('div', 'poso poso-ver'); l.forEach(function (t) { d.appendChild(el('span', 'poso-l', t)); }); fim.appendChild(d); }
+      fim.appendChild(el('p', 'cp-dep', errou ? 'Depois, diga ao paciente:' : Q.dep)); if (Q.pre && Q.pre.length) quadro(Q.pre);
+      var g = el('div', 'cp-cons'); Q.cons.forEach(function (k) { var f = el('figure'); f.appendChild(imagem(k[0], '')); f.appendChild(el('figcaption', '', k[1])); g.appendChild(f); }); fim.appendChild(g);
+      fim.appendChild(el('p', 'cp-dep', Q.dep2)); quadro(Q.dados);
+    }
+    function zonas() { var z = {}; Object.keys(marcas).forEach(function (m) { z[m.split('|')[1]] = 1; }); return Object.keys(z).sort(); }
     bV.addEventListener('click', function () {
-      if (feito) return;
-      var zonas = {};
-      Object.keys(marcas).forEach(function (c) { zonas[c.split('|')[1]] = 1; });
-      zonas = Object.keys(zonas);
-      if (!zonas.length) { res.className = 'im-res cp-res errada'; res.textContent = 'Pergunte ao colega onde lhe dói e toque no corpo.'; return; }
-      var precisa = {};
-      Object.keys(s.dor).forEach(function (k) { s.dor[k].forEach(function (z) { precisa[z] = 1; }); });
-      var okDor = igual(zonas, Object.keys(precisa));
-      var sins = [].slice.call(ops.querySelectorAll('button[aria-pressed="true"]')).map(function (b) { return b.getAttribute('data-s'); });
-      var okSin = igual(sins, s.sin);
-      if (!okDor || !okSin) {
-        res.className = 'im-res cp-res errada';
-        res.textContent = !okDor && !okSin ? 'Há erros nos sítios onde dói e nos sintomas. Pergunte outra vez ao colega.'
-          : !okDor ? 'Há um erro nos sítios onde dói. Pergunte outra vez ao colega.' : 'Há um erro nos sintomas. Pergunte outra vez ao colega.';
+      limpa(); var z = zonas(), vaz = 0;
+      if (!z.length) { vaz++; med.classList.add('vazio'); }
+      grupos.forEach(function (g) { if (!sel(g)) { vaz++; g.classList.add('vazio'); } });
+      if (vaz) { diz('vazio', 'Ainda faltam respostas.'); return; }
+      var ok1 = z.join() === certas.join(), ok2 = true, soFalta = !ok1 && z.every(function (d) { return certas.indexOf(d) >= 0; }); sinais(true);
+      grupos.forEach(function (g, i) { var b = sel(g), ok = (b.textContent === 'sim') === !!Q.sint[i][1]; b.classList.add(ok ? 'bem' : 'mal'); if (!ok) ok2 = false; });
+      if (ok1 && ok2) { fecha(true); diz('certa', '✓ Muito bem!'); abre(); return; }
+      var k = z.join() + '#' + grupos.map(function (g) { return sel(g).textContent; }).join(); if (k !== ultimo) { erros++; ultimo = k; }
+      diz('errada', '✗ ' + (soFalta ? 'Falta um sítio na pergunta 1.' + (ok2 ? '' : ' Há um erro na pergunta 2.') : !ok1 && !ok2 ? 'Há erros nas perguntas 1 e 2.' : 'Há um erro na pergunta ' + (ok1 ? 2 : 1) + '.') + ' Pergunte outra vez ao colega.'); if (erros >= 2) abre(true);
+    });
+    function tira() { Object.keys(marcas).forEach(function (m) { marcas[m].remove(); }); marcas = {}; sinais(); }
+    bM.addEventListener('click', function () {
+      limpa(); tira(); Q.sol.forEach(function (s) { marca(s[0], s[1], s[2]); }); vista(Q.sol[0][0]); sinais(true);
+      grupos.forEach(function (g, i) { g.querySelectorAll('button').forEach(function (b) { var s = (b.textContent === 'sim') === !!Q.sint[i][1]; b.setAttribute('aria-pressed', s ? 'true' : 'false'); if (s) b.classList.add('bem'); }); });
+      fecha(true); abre(); diz('', 'Soluções mostradas.');
+    });
+    bL.addEventListener('click', function () { fecha(false); erros = 0; ultimo = null; fim.innerHTML = ''; tira(); limpa(); vista('frente'); grupos.forEach(function (g) { g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); }); });
+  }
+  window.SIT_CORPO = { figuras: figuras, medico: medico, FIG: FIG };
+})();
+</script>
+<script>window.SIT_PARES = [{"id": "sit-med", "nomes": {"A": "Médico", "B": "Paciente"}, "eu": "B", "outro": "o médico", "aparte": {"A": [["Não percebeu?", ["Desculpe, podia repetir, por favor?"]]], "B": [["Não percebeu?", ["Desculpe, podia repetir, por favor?"]], ["Se o médico pergunta por outro sintoma:", ["Não, não tenho."]]]}, "exemplo": [["A", "Bom dia. Então, o que sente?"], ["B", "Bom dia, doutor. <span style=\"white-space:nowrap\">Dói-me</span> a garganta."], ["A", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["B", "Não. Mas estou sempre a espirrar e tenho os olhos irritados."], ["A", "Há quanto tempo?"], ["B", "Há três semanas."], ["A", "Tem febre?"], ["B", "Não, não tenho febre."], ["A", "E tosse?"], ["B", "Também não."], ["A", "O senhor tem uma alergia. Deve tomar um anti-histamínico. E precisa de fazer análises."], ["B", "Quando é que devo tomar o anti-histamínico?"], ["A", "À noite."], ["B", "Muito obrigado, doutor. Bom dia!"], ["A", "De nada. As melhoras!"]], "casos": [{"a": {"passos": ["Comece a conversa: «Bom dia. Então, o que sente?»", "Oiça e toque no corpo. Depois, pergunte se lhe dói mais alguma coisa. Se o paciente diz «sim», toque outra vez no corpo.", "Pergunte há quanto tempo.", "Pergunte se tem febre e se tem tosse. Escolha «sim» ou «não».", "Toque em «Verificar». Depois, leia o quadro, veja as fotografias e diga ao paciente o que tem e o que deve fazer.", "O paciente faz uma pergunta. Responda. (A resposta está por baixo das fotografias.)", "O paciente agradece. Diga: «De nada. As melhoras!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É médico(a). O seu colega é o paciente e não se sente bem.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "frases": ["Dói-lhe mais alguma coisa?", "Há quanto tempo?", "Tem…?", "O(a) senhor(a) tem… Deve…"], "corpo": {"inst": "Oiça o paciente, toque no corpo e escolha «sim» ou «não».", "t1": "Onde dói? Toque em «Frente», «Costas» ou «Cara» e depois no corpo.", "t2": "O que diz o paciente?", "sint": [["febre", 1], ["tosse", 1]], "dor": ["cabeca", "costas"], "sol": [["frente", "cabeca", 0], ["costas", "costas", 0]], "cons": [["descansar", "descansar"], ["liquidos", "beber muitos líquidos"]], "dados": ["📅 descansar: 3 dias"], "pre": ["🤒 gripe"], "dep": "Agora diga ao paciente:", "dep2": "O paciente faz uma pergunta. Responda:"}}, "b": {"passos": ["Diga «bom dia». Diga o que lhe dói (a cabeça).", "Responda (sim, também as costas).", "Diga há quanto tempo. Por exemplo: «Há quatro dias.»", "Responda às perguntas do médico: tem febre, tem tosse.", "Oiça o que deve fazer. Pergunte durante quantos dias é preciso descansar.", "Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no médico. Não se sente bem. As manchas vermelhas mostram onde lhe dói. As fotografias mostram os seus sintomas.", "O médico começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "figs": {"figs": ["frente", "costas"], "manchas": [["frente", 376, 60, 36, "cabeça"], ["costas", 378, 340, 100, "costas"]], "sin": [["sin_febre", "febre"], ["sin_tosse", "tosse"]]}, "frases": ["Dói-me… / Doem-me…", "Há… dias.", "Sim, tenho… / Não, não tenho.", "Durante quantos dias…?"], "inst": "Oiça o médico e escolha a opção correta.", "q": [["O que é que deve fazer?", ["descansar e tomar comprimidos", "descansar e beber muitos líquidos", "descansar e tomar um xarope"], 1, "col"], ["Durante quantos dias deve descansar?", ["três dias", "dois dias", "cinco dias"], 0]]}, "dlg": [["A", "Bom dia. Então, o que sente?"], ["B", "Bom dia, doutor(a). <span style=\"white-space:nowrap\">Dói-me</span> a cabeça.", "Então, o que sente?"], ["A", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["B", "Sim, <span style=\"white-space:nowrap\">doem-me</span> as costas.", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["A", "Há quanto tempo?"], ["B", "Há dois dias.", "Há quanto tempo?"], ["A", "Tem febre?"], ["B", "Sim, tenho febre.", "Tem febre?"], ["A", "Tem tosse?"], ["B", "Sim, tenho tosse.", "Tem tosse?"], ["A", "O(a) senhor(a) tem gripe. Deve descansar e beber muitos líquidos.", "Depois de «Verificar», leia o quadro e veja as fotografias:", "O(a) senhor(a) tem… Deve… e…"], ["B", "Durante quantos dias devo descansar?", "Depois dos conselhos do médico:"], ["A", "Deve descansar durante três dias.", "O paciente faz uma pergunta:"], ["B", "Muito obrigado(a), doutor(a). Bom dia!", "No fim:"], ["A", "De nada. As melhoras!", "No fim:"]], "s": {"cx": ["Está no médico. Não se sente bem. As manchas vermelhas mostram onde lhe dói. As fotografias mostram os seus sintomas.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "passos": ["Diga «bom dia». Diga o que lhe dói (a cabeça).", "Responda (sim, também as costas).", "Diga há quanto tempo. Por exemplo: «Há quatro dias.»", "Responda à pergunta (tem febre).", "Responda à pergunta (tem tosse).", "Pergunte durante quantos dias é preciso descansar.", "Agradeça e diga «bom dia»."], "figs": {"figs": ["frente", "costas"], "manchas": [["frente", 376, 60, 36, "cabeça"], ["costas", 378, 340, 100, "costas"]], "sin": [["sin_febre", "febre"], ["sin_tosse", "tosse"]]}}}, {"a": {"passos": ["Comece a conversa: «Boa tarde. Então, o que sente?»", "Oiça e toque no corpo. Depois, pergunte se lhe dói mais alguma coisa. Se o paciente diz «sim», toque outra vez no corpo.", "Pergunte há quanto tempo.", "Pergunte se tem febre e se lhe dói quando anda. Escolha «sim» ou «não».", "Toque em «Verificar». Depois, veja as fotografias e diga ao paciente o que deve fazer.", "O paciente faz uma pergunta. Responda. (A resposta está por baixo das fotografias.)", "O paciente agradece. Diga: «De nada. As melhoras!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É médico(a). O seu colega é o paciente e não se sente bem.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "frases": ["Dói-lhe mais alguma coisa?", "Há quanto tempo?", "Tem…? / Dói-lhe quando…?", "Precisa de… E deve…"], "corpo": {"inst": "Oiça o paciente, toque no corpo e escolha «sim» ou «não».", "t1": "Onde dói? Toque em «Frente», «Costas» ou «Cara» e depois no corpo.", "t2": "O que diz o paciente?", "sint": [["febre", 0], ["dói quando anda", 1]], "dor": ["joelhos"], "sol": [["frente", "joelhos", 1]], "cons": [["radiografia_joelho", "fazer uma radiografia ao joelho"], ["ex_comprimido", "tomar comprimidos para as dores"]], "dados": ["🕒 comprimidos: 1 de manhã e 1 à noite"], "pre": [], "dep": "Agora diga ao paciente:", "dep2": "O paciente faz uma pergunta. Responda:"}}, "b": {"passos": ["Diga «boa tarde». Diga o que lhe dói.", "Responda (não, só o joelho).", "Diga há quanto tempo. Por exemplo: «Há duas semanas.»", "Responda às perguntas do médico: não tem febre, dói quando anda.", "Oiça o que deve fazer. Pergunte como tomar os comprimidos.", "Agradeça e diga «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no médico. Não se sente bem. A mancha vermelha mostra onde lhe dói. Dói quando anda. Não tem febre.", "O médico começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "figs": {"figs": ["frente"], "manchas": [["frente", 442, 830, 38, "joelho"]], "sin": []}, "frases": ["Dói-me…", "Não, dói-me só…", "Há…", "Não, não tenho. / Sim, … quando ando.", "Como devo tomar…?"], "inst": "Oiça o médico e escolha a opção correta.", "q": [["Que exame precisa de fazer?", ["uma ecografia", "uma ressonância magnética", "uma radiografia"], 2], ["Como deve tomar os comprimidos?", ["um de manhã e um à noite", "um de manhã e um à tarde", "um à tarde e um à noite"], 0]]}, "dlg": [["A", "Boa tarde. Então, o que sente?"], ["B", "Boa tarde, doutor(a). <span style=\"white-space:nowrap\">Dói-me</span> o joelho.", "Então, o que sente?"], ["A", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["B", "Não, <span style=\"white-space:nowrap\">dói-me</span> só o joelho.", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["A", "Há quanto tempo?"], ["B", "Há uma semana.", "Há quanto tempo?"], ["A", "Tem febre?"], ["B", "Não, não tenho.", "Tem febre?"], ["A", "<span style=\"white-space:nowrap\">Dói-lhe</span> quando anda?"], ["B", "Sim, <span style=\"white-space:nowrap\">dói-me</span> quando ando.", "<span style=\"white-space:nowrap\">Dói-lhe</span> quando anda?"], ["A", "Precisa de fazer uma radiografia ao joelho. E deve tomar comprimidos para as dores.", "Depois de «Verificar», veja as fotografias:", "Precisa de… E deve…"], ["B", "Como devo tomar os comprimidos?", "Depois dos conselhos do médico:"], ["A", "Deve tomar um de manhã e um à noite.", "O paciente faz uma pergunta:"], ["B", "Muito obrigado(a), doutor(a). Boa tarde!", "No fim:"], ["A", "De nada. As melhoras!", "No fim:"]], "s": {"cx": ["Está no médico. Não se sente bem. A mancha vermelha mostra onde lhe dói. Dói quando anda. Não tem febre.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "passos": ["Diga «boa tarde». Diga o que lhe dói.", "Responda (não, só o joelho).", "Diga há quanto tempo. Por exemplo: «Há duas semanas.»", "Responda à pergunta (não tem febre).", "Responda à pergunta (dói quando anda).", "Pergunte como tomar os comprimidos.", "Agradeça e diga «boa tarde»."], "figs": {"figs": ["frente"], "manchas": [["frente", 442, 830, 38, "joelho"]], "sin": []}}}, {"a": {"passos": ["Comece a conversa: «Bom dia. Então, o que sente?»", "Oiça e toque no corpo. Depois, pergunte se lhe dói mais alguma coisa. Se o paciente diz «sim», toque outra vez no corpo.", "Pergunte há quanto tempo.", "Pergunte se tem febre e se tem tonturas. Escolha «sim» ou «não».", "Toque em «Verificar». Depois, leia o quadro e veja as fotografias. Diga: «Vou <span style=\"white-space:nowrap\">medir-lhe</span> a tensão.» Depois, diga como está a tensão e o que o paciente deve fazer.", "O paciente faz uma pergunta. Responda. (A resposta está por baixo das fotografias.)", "O paciente agradece. Diga: «De nada. As melhoras!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É médico(a). O seu colega é o paciente e não se sente bem.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "frases": ["Dói-lhe mais alguma coisa?", "Há quanto tempo?", "Tem…?", "Vou medir-lhe a tensão. (…) Está…", "Precisa de… E deve…"], "corpo": {"inst": "Oiça o paciente, toque no corpo e escolha «sim» ou «não».", "t1": "Onde dói? Toque em «Frente», «Costas» ou «Cara» e depois no corpo.", "t2": "O que diz o paciente?", "sint": [["febre", 0], ["tonturas", 1]], "dor": ["cabeca"], "sol": [["frente", "cabeca", 0]], "cons": [["analises", "fazer análises"], ["tensao", "medir a tensão todos os dias"]], "dados": ["📅 medir a tensão: 7 dias"], "pre": ["🩺 medir a tensão agora: está um pouco alta"], "dep": "Agora diga ao paciente:", "dep2": "O paciente faz uma pergunta. Responda:"}}, "b": {"passos": ["Diga «bom dia». Diga o que lhe dói.", "Responda (não, só a cabeça).", "Diga há quanto tempo. Por exemplo: «Há uma semana.»", "Responda às perguntas do médico: não tem febre, tem tonturas.", "Oiça o que deve fazer. Pergunte durante quantos dias é preciso medir a tensão.", "Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no médico. Não se sente bem. A mancha vermelha mostra onde lhe dói. A fotografia mostra o seu sintoma. Não tem febre.", "O médico começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "figs": {"figs": ["frente"], "manchas": [["frente", 376, 60, 36, "cabeça"]], "sin": [["sin_tonturas", "tonturas"]]}, "frases": ["Dói-me…", "Não, dói-me só…", "Há…", "Não, não tenho. / Sim, tenho…", "Durante quantos dias…?"], "inst": "Oiça o médico e escolha a opção correta.", "q": [["Como está a sua tensão?", ["um pouco baixa", "um pouco alta", "muito alta"], 1], ["Durante quantos dias deve medir a tensão?", ["cinco dias", "dez dias", "sete dias"], 2]]}, "dlg": [["A", "Bom dia. Então, o que sente?"], ["B", "Bom dia, doutor(a). <span style=\"white-space:nowrap\">Dói-me</span> a cabeça.", "Então, o que sente?"], ["A", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["B", "Não, <span style=\"white-space:nowrap\">dói-me</span> só a cabeça.", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["A", "Há quanto tempo?"], ["B", "Há três dias.", "Há quanto tempo?"], ["A", "Tem febre?"], ["B", "Não, não tenho.", "Tem febre?"], ["A", "Tem tonturas?"], ["B", "Sim, tenho tonturas.", "Tem tonturas?"], ["A", "Vou <span style=\"white-space:nowrap\">medir-lhe</span> a tensão. (…) Está um pouco alta. Precisa de fazer análises. E deve medir a tensão todos os dias.", "Depois de «Verificar», leia o quadro e veja as fotografias:", "Vou <span style=\"white-space:nowrap\">medir-lhe</span> a tensão. (…) Está… Precisa de… E deve…"], ["B", "Durante quantos dias devo medir a tensão?", "Depois dos conselhos do médico:"], ["A", "Deve medir a tensão durante sete dias.", "O paciente faz uma pergunta:"], ["B", "Muito obrigado(a), doutor(a). Bom dia!", "No fim:"], ["A", "De nada. As melhoras!", "No fim:"]], "s": {"cx": ["Está no médico. Não se sente bem. A mancha vermelha mostra onde lhe dói. A fotografia mostra o seu sintoma. Não tem febre.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "passos": ["Diga «bom dia». Diga o que lhe dói.", "Responda (não, só a cabeça).", "Diga há quanto tempo. Por exemplo: «Há uma semana.»", "Responda à pergunta (não tem febre).", "Responda à pergunta (tem tonturas).", "Pergunte durante quantos dias é preciso medir a tensão.", "Agradeça e diga «bom dia»."], "figs": {"figs": ["frente"], "manchas": [["frente", 376, 60, 36, "cabeça"]], "sin": [["sin_tonturas", "tonturas"]]}}}, {"a": {"passos": ["Comece a conversa: «Boa tarde. Então, o que sente?»", "Oiça e toque no corpo. Depois, pergunte se lhe dói mais alguma coisa. Se o paciente diz «sim», toque outra vez no corpo.", "Pergunte há quanto tempo.", "Pergunte se tem febre e se tem tosse. Escolha «sim» ou «não».", "Toque em «Verificar». Depois, veja as fotografias e diga ao paciente o que deve fazer.", "O paciente faz uma pergunta. Responda. (A resposta está por baixo das fotografias.)", "O paciente agradece. Diga: «De nada. As melhoras!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É médico(a). O seu colega é o paciente e não se sente bem.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "frases": ["Dói-lhe mais alguma coisa?", "Há quanto tempo?", "Tem…?", "Deve… E deve…"], "corpo": {"inst": "Oiça o paciente, toque no corpo e escolha «sim» ou «não».", "t1": "Onde dói? Toque em «Frente», «Costas» ou «Cara» e depois no corpo.", "t2": "O que diz o paciente?", "sint": [["febre", 1], ["tosse", 0]], "dor": ["ouvidos"], "sol": [["cara", "ouvidos", 0]], "cons": [["ex_comprimido", "tomar comprimidos para as dores e para a febre"], ["descansar", "descansar"]], "dados": ["🕒 comprimidos: 3 vezes por dia, depois das refeições"], "pre": [], "dep": "Agora diga ao paciente:", "dep2": "O paciente faz uma pergunta. Responda:"}}, "b": {"passos": ["Diga «boa tarde». Diga o que lhe dói.", "Responda (não, só o ouvido).", "Diga há quanto tempo. Por exemplo: «Há três dias.»", "Responda às perguntas do médico: tem febre, não tem tosse.", "Oiça o que deve fazer. Pergunte quantas vezes por dia é preciso tomar os comprimidos.", "Agradeça e diga «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no médico. Não se sente bem. A mancha vermelha mostra onde lhe dói. A fotografia mostra o seu sintoma. Não tem tosse.", "O médico começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "figs": {"figs": ["cara"], "manchas": [["cara", 184, 528, 20, "ouvido"]], "sin": [["sin_febre", "febre"]]}, "frases": ["Dói-me…", "Não, dói-me só…", "Há…", "Sim, tenho… / Não, não tenho.", "Quantas vezes por dia…?"], "inst": "Oiça o médico e escolha a opção correta.", "q": [["O que é que deve fazer?", ["tomar comprimidos e fazer análises", "tomar comprimidos e beber muitos líquidos", "tomar comprimidos e descansar"], 2, "col"], ["Quantas vezes por dia deve tomar os comprimidos?", ["duas vezes", "três vezes", "uma vez"], 1]]}, "dlg": [["A", "Boa tarde. Então, o que sente?"], ["B", "Boa tarde, doutor(a). <span style=\"white-space:nowrap\">Dói-me</span> o ouvido.", "Então, o que sente?"], ["A", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["B", "Não, <span style=\"white-space:nowrap\">dói-me</span> só o ouvido.", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["A", "Há quanto tempo?"], ["B", "Há dois dias.", "Há quanto tempo?"], ["A", "Tem febre?"], ["B", "Sim, tenho febre.", "Tem febre?"], ["A", "Tem tosse?"], ["B", "Não, não tenho.", "Tem tosse?"], ["A", "Deve tomar comprimidos para as dores e para a febre. E deve descansar.", "Depois de «Verificar», veja as fotografias:", "Deve… E deve…"], ["B", "Quantas vezes por dia devo tomar os comprimidos?", "Depois dos conselhos do médico:"], ["A", "Deve tomar os comprimidos três vezes por dia, depois das refeições.", "O paciente faz uma pergunta:"], ["B", "Muito obrigado(a), doutor(a). Boa tarde!", "No fim:"], ["A", "De nada. As melhoras!", "No fim:"]], "s": {"cx": ["Está no médico. Não se sente bem. A mancha vermelha mostra onde lhe dói. A fotografia mostra o seu sintoma. Não tem tosse.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "passos": ["Diga «boa tarde». Diga o que lhe dói.", "Responda (não, só o ouvido).", "Diga há quanto tempo. Por exemplo: «Há três dias.»", "Responda à pergunta (tem febre).", "Responda à pergunta (não tem tosse).", "Pergunte quantas vezes por dia é preciso tomar os comprimidos.", "Agradeça e diga «boa tarde»."], "figs": {"figs": ["cara"], "manchas": [["cara", 184, 528, 20, "ouvido"]], "sin": [["sin_febre", "febre"]]}}}, {"a": {"passos": ["Comece a conversa: «Bom dia. Então, o que sente?»", "Oiça e toque no corpo. Depois, pergunte se lhe dói mais alguma coisa. Se o paciente diz «sim», toque outra vez no corpo.", "Pergunte há quanto tempo.", "Pergunte se tem febre e se tem vómitos. Escolha «sim» ou «não».", "Toque em «Verificar». Depois, leia o quadro, veja as fotografias e diga aonde o paciente tem de ir e o que precisa de fazer.", "O paciente faz uma pergunta. Responda. (A resposta está por baixo das fotografias.)", "O paciente agradece. Diga: «De nada. As melhoras!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É médico(a). O seu colega é o paciente e não se sente bem.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "frases": ["Dói-lhe mais alguma coisa?", "Há quanto tempo?", "Tem…?", "Tem de… Precisa de… e…"], "corpo": {"inst": "Oiça o paciente, toque no corpo e escolha «sim» ou «não».", "t1": "Onde dói? Toque em «Frente», «Costas» ou «Cara» e depois no corpo.", "t2": "O que diz o paciente?", "sint": [["febre", 1], ["vómitos", 0]], "dor": ["barriga"], "sol": [["frente", "barriga", 0]], "cons": [["analises", "fazer análises"], ["ecografia", "fazer uma ecografia"]], "dados": ["✉️ levar esta carta"], "pre": ["🏥 ir agora às urgências"], "dep": "Agora diga ao paciente:", "dep2": "O paciente faz uma pergunta. Responda:"}}, "b": {"passos": ["Diga «bom dia». Diga o que lhe dói.", "Responda (não, só a barriga).", "Diga há quanto tempo. Por exemplo: «Há três dias.»", "Responda às perguntas do médico: tem febre, não tem vómitos.", "Oiça o que deve fazer. Pergunte o que é preciso levar.", "Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no médico. Não se sente bem. A mancha vermelha mostra onde lhe dói. A fotografia mostra o seu sintoma. Não tem vómitos.", "O médico começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "figs": {"figs": ["frente"], "manchas": [["frente", 376, 515, 60, "barriga"]], "sin": [["sin_febre", "febre"]]}, "frases": ["Dói-me…", "Não, dói-me só…", "Há…", "Sim, tenho… / Não, não tenho.", "O que é que devo levar?"], "inst": "Oiça o médico e escolha a opção correta.", "q": [["Aonde tem de ir agora?", ["às urgências", "à farmácia", "ao laboratório"], 0], ["O que é que deve levar?", ["a receita do médico", "a carta do médico", "o atestado do médico"], 1]]}, "dlg": [["A", "Bom dia. Então, o que sente?"], ["B", "Bom dia, doutor(a). <span style=\"white-space:nowrap\">Dói-me</span> a barriga.", "Então, o que sente?"], ["A", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["B", "Não, <span style=\"white-space:nowrap\">dói-me</span> só a barriga.", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["A", "Há quanto tempo?"], ["B", "Há dois dias.", "Há quanto tempo?"], ["A", "Tem febre?"], ["B", "Sim, tenho febre.", "Tem febre?"], ["A", "Tem vómitos?"], ["B", "Não, não tenho.", "Tem vómitos?"], ["A", "Tem de ir agora às urgências. Precisa de fazer análises e uma ecografia.", "Depois de «Verificar», leia o quadro e veja as fotografias:", "Tem de… Precisa de… e…"], ["B", "O que é que devo levar?", "Depois dos conselhos do médico:"], ["A", "Deve levar esta carta.", "O paciente faz uma pergunta:"], ["B", "Muito obrigado(a), doutor(a). Bom dia!", "No fim:"], ["A", "De nada. As melhoras!", "No fim:"]], "s": {"cx": ["Está no médico. Não se sente bem. A mancha vermelha mostra onde lhe dói. A fotografia mostra o seu sintoma. Não tem vómitos.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "passos": ["Diga «bom dia». Diga o que lhe dói.", "Responda (não, só a barriga).", "Diga há quanto tempo. Por exemplo: «Há três dias.»", "Responda à pergunta (tem febre).", "Responda à pergunta (não tem vómitos).", "Pergunte o que é preciso levar.", "Agradeça e diga «bom dia»."], "figs": {"figs": ["frente"], "manchas": [["frente", 376, 515, 60, "barriga"]], "sin": [["sin_febre", "febre"]]}}}, {"a": {"passos": ["Comece a conversa: «Boa tarde. Então, o que sente?»", "Oiça e toque no corpo. Depois, pergunte se lhe dói mais alguma coisa. Se o paciente diz «sim», toque outra vez no corpo.", "Pergunte há quanto tempo.", "Pergunte se tem febre e se respira bem. Escolha «sim» ou «não».", "Toque em «Verificar». Depois, veja as fotografias e diga ao paciente o que deve fazer.", "O paciente faz uma pergunta. Responda. (A resposta está por baixo das fotografias.)", "O paciente agradece. Diga: «De nada. As melhoras!»"], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["É médico(a). O seu colega é o paciente e não se sente bem.", "Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>."], "frases": ["Dói-lhe mais alguma coisa?", "Há quanto tempo?", "Tem…? / Respira bem?", "Precisa de… E deve…"], "corpo": {"inst": "Oiça o paciente, toque no corpo e escolha «sim» ou «não».", "t1": "Onde dói? Toque em «Frente», «Costas» ou «Cara» e depois no corpo.", "t2": "O que diz o paciente?", "sint": [["febre", 0], ["respira bem", 1]], "dor": ["peito"], "sol": [["frente", "peito", 0]], "cons": [["radiografia", "fazer uma radiografia ao peito"], ["xarope", "tomar um xarope para a tosse, durante 5 dias"]], "dados": ["📅 radiografia: amanhã de manhã"], "pre": [], "dep": "Agora diga ao paciente:", "dep2": "O paciente faz uma pergunta. Responda:"}}, "b": {"passos": ["Diga «boa tarde». Diga que tem muita tosse, com expetoração, e que lhe dói o peito.", "Responda (não). Diga que lhe dói só quando está a tossir.", "Diga há quanto tempo. Por exemplo: «Há três semanas.»", "Responda às perguntas do médico: não tem febre, respira bem.", "Oiça o que deve fazer. Pergunte quando é preciso fazer a radiografia.", "Agradeça e diga «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está no médico. Não se sente bem. A mancha vermelha mostra onde lhe dói. A fotografia mostra o seu sintoma. Tem expetoração. Dói só quando está a tossir. Respira bem. Não tem febre.", "O médico começa a conversa. Antes de começar, leia as perguntas em baixo.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "figs": {"figs": ["frente"], "manchas": [["frente", 376, 300, 70, "peito"]], "sin": [["sin_tosse", "tosse"]]}, "frases": ["Tenho…, com…, e dói-me…", "…quando estou a tossir.", "Há…", "Não, não tenho. / Sim, respiro…", "Quando é que devo…?"], "inst": "Oiça o médico e escolha a opção correta.", "q": [["Durante quantos dias deve tomar o xarope?", ["sete dias", "cinco dias", "dez dias"], 1], ["Quando é que deve fazer a radiografia?", ["amanhã à tarde", "hoje à tarde", "amanhã de manhã"], 2]]}, "dlg": [["A", "Boa tarde. Então, o que sente?"], ["B", "Boa tarde, doutor(a). Tenho muita tosse, com expetoração, e <span style=\"white-space:nowrap\">dói-me</span> o peito.", "Então, o que sente?"], ["A", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["B", "Não. <span style=\"white-space:nowrap\">Dói-me</span> só quando estou a tossir.", "<span style=\"white-space:nowrap\">Dói-lhe</span> mais alguma coisa?"], ["A", "Há quanto tempo?"], ["B", "Há quatro semanas.", "Há quanto tempo?"], ["A", "Tem febre?"], ["B", "Não, não tenho.", "Tem febre?"], ["A", "Respira bem?"], ["B", "Sim, respiro bem.", "Respira bem?"], ["A", "Precisa de fazer uma radiografia ao peito. E deve tomar um xarope para a tosse, durante cinco dias.", "Depois de «Verificar», veja as fotografias:", "Precisa de… E deve…"], ["B", "Quando é que devo fazer a radiografia?", "Depois dos conselhos do médico:"], ["A", "Deve fazer a radiografia amanhã de manhã.", "O paciente faz uma pergunta:"], ["B", "Muito obrigado(a), doutor(a). Boa tarde!", "No fim:"], ["A", "De nada. As melhoras!", "No fim:"]], "s": {"cx": ["Está no médico. Não se sente bem. A mancha vermelha mostra onde lhe dói. A fotografia mostra o seu sintoma. Tem expetoração. Dói só quando está a tossir. Respira bem. Não tem febre.", "Não use <i>tu</i>. Responda com <b>frases completas, com o verbo</b>. Por exemplo: «Tenho quarenta anos.», e não só «Quarenta anos.»."], "passos": ["Diga «boa tarde». Diga que tem muita tosse, com expetoração, e que lhe dói o peito.", "Responda (não). Diga que lhe dói só quando está a tossir.", "Diga há quanto tempo. Por exemplo: «Há três semanas.»", "Responda à pergunta (não tem febre).", "Responda à pergunta (respira bem).", "Pergunte quando é preciso fazer a radiografia.", "Agradeça e diga «boa tarde»."], "figs": {"figs": ["frente"], "manchas": [["frente", 376, 300, 70, "peito"]], "sin": [["sin_tosse", "tosse"]]}}}]}];</script>
+<script>
+/* ===== Situações em pares da 6454: Aluno A, Aluno B e Sozinho(a) (dez. 2026). Os textos estão em window.SIT_PARES ===== */
+(function () {
+  'use strict';
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  function botao(c, h) { var b = el('button', c, h); b.type = 'button'; return b; }
+  (window.SIT_PARES || []).forEach(function (D) {
+    var raiz = document.getElementById(D.id); if (!raiz) return;
+    var conteudo = raiz.querySelector('.sit-conteudo'), aviso = raiz.querySelector('.sit-aviso');
+    var ver = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    var IMG = window.IMG || {};
+
+    /* um botão que mostra e esconde um quadro; abrir um fecha o outro do mesmo grupo */
+    function ajuda(abrir, fechar, nos) {
+      var w = el('div', 'sit-ajuda'), b = botao('sit-ver', abrir), d = el('div', 'sit-dlg');
+      b.setAttribute('aria-expanded', 'false'); d.hidden = true;
+      nos.forEach(function (n) { d.appendChild(n); });
+      w._fecha = function () { d.hidden = true; b.textContent = abrir; b.setAttribute('aria-expanded', 'false'); };
+      b.addEventListener('click', function () {
+        if (!d.hidden) { w._fecha(); return; }
+        if (w.parentNode) [].forEach.call(w.parentNode.children, function (o) { if (o !== w && o._fecha) o._fecha(); });
+        d.hidden = false; b.textContent = fechar; b.setAttribute('aria-expanded', 'true');
+      });
+      w.appendChild(b); w.appendChild(d); return w;
+    }
+    function fala(quem, txt) { return el('p', 'fl', '<b class="qn">' + quem + ':</b> ' + txt); }
+    function dialogo(dlg, nomes) { return dlg.map(function (f) { return fala((nomes || D.nomes)[f[0]], f[1]); }); }
+    /* só as falas de um papel; uma fala que depende do colega leva um rótulo a cinzento (3.º elemento) */
+    function sohPapel(c, p) {
+      var nos = [];
+      c.dlg.forEach(function (f) { if (f[0] !== p) return; if (f[4]) { nos.push(el('p', 'aj-rep', f[4][0])); nos.push(el('p', '', '— ' + f[4][1])); } if (f[2]) nos.push(el('p', 'aj-rep', f[2])); nos.push(el('p', '', '— ' + (f[3] || f[1]))); });   /* 4.º elemento: texto próprio na ajuda, quando a fala diz a resposta que o aluno tem de descobrir; 5.º: [rótulo, fala] só da ajuda, antes desta */
+      (c[p.toLowerCase()].aparte || D.aparte[p]).forEach(function (a) { nos.push(el('p', 'aj-rep aj-fim', a[0])); a[1].forEach(function (t) { nos.push(el('p', '', '— ' + t)); }); });
+      return nos;
+    }
+    function lista(tag, cls, itens) { var u = el(tag, cls); itens.forEach(function (t) { u.appendChild(el('li', '', t)); }); return u; }
+    function caixa(x) {
+      var b = el('div', 'sit-cx');
+      x.cx.forEach(function (t) { b.appendChild(el('p', '', t)); });
+      if (x.passos) b.appendChild(lista('ol', 'sit-passos', x.passos));
+      (x.depois || []).forEach(function (t) { b.appendChild(el('p', '', t)); });
+      return b;
+    }
+    function foto(f, cls) {
+      var g = el('figure', cls || 'sit-med'), im = el('img');
+      im.src = IMG[f[0]] || ''; im.alt = f[1].replace(/<[^>]+>/g, ''); g.appendChild(im); g.appendChild(el('figcaption', '', f[1])); return g;
+    }
+
+    /* os ecrãs da máquina, numerados pela ordem */
+    function ecras(L) { var g = el('div', 'sit-ecras'); L.forEach(function (k, i) { var fg = el('figure'), f = el('div', 'ec-w'), im = el('img'); fg.appendChild(f); f.appendChild(el('span', 'n-ecra', k[2] || i + 1)); im.src = IMG[k[0]] || ''; im.alt = k[1]; f.appendChild(im); if (k[3]) { var mc = el('span', 'mc'); mc.style.cssText = 'left:' + k[3][0] + '%;top:' + k[3][1] + '%;width:' + k[3][2] + '%;height:' + k[3][3] + '%'; f.appendChild(mc); } if (k[4]) fg.appendChild(el('figcaption', 'ec-op', k[4])); g.appendChild(fg); }); return g; }   /* k: [imagem, descrição, número, moldura à volta da opção a escolher (%), nome da opção por baixo] */
+    function quadro(L) { var d = el('div', 'poso poso-ver'); L.forEach(function (t) { d.appendChild(el('span', 'poso-l', t)); }); return d; }
+    /* perguntas de escolha: com um erro, perguntar outra vez ao colega */
+    function perguntas(c, x, sec) {
+      var cx = el('div', 'sit-perg'); sec.appendChild(cx);
+      cx.appendChild(el('p', 'instrucao', x.inst));
+      var BT = 'button, .alvo', grupos = [], tits = [], feito = false;
+      x.q.forEach(function (q, i) {
+        var t = el('p', 'pg-t', (x.q.length > 1 ? (i + 1) + '. ' : '') + q[0]), g = el('div', 'pg-ops' + (q[3] ? ' ' + q[3] : ''));
+        function toca(b) {
+          if (feito) return;
+          var on = b.getAttribute('aria-pressed') !== 'true';
+          g.querySelectorAll(BT).forEach(function (y) { y.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', on ? 'true' : 'false'); limpaMarcas(i); diz('', '');
+        }
+        if (q[1].sitio) { g = window.SIT_MAPA.escolha(q[1], toca); q[2] = g._i; }   /* pergunta que se responde no mapa */
+        g.setAttribute('role', 'group'); g.setAttribute('aria-label', q[0].replace(/<[^>]+>/g, ''));
+        if (Array.isArray(q[1])) q[1].forEach(function (o, j) {
+          var b = botao('', o); b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-i', j);
+          b.addEventListener('click', function () { toca(b); });
+          g.appendChild(b);
+        });
+        tits.push(t); grupos.push(g); cx.appendChild(t); cx.appendChild(g);
+      });
+      var bt = el('div', 'botoes'), bV = botao('sit-bt', 'Verificar'), bM = botao('sit-bt sec', 'Mostrar soluções'), bL = botao('sit-bt sec', 'Limpar');
+      [bV, bM, bL].forEach(function (b) { bt.appendChild(b); }); cx.appendChild(bt);
+      var res = el('p', 'sit-res'); res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite'); cx.appendChild(res);
+      function diz(cls, t) { res.className = 'sit-res' + (cls ? ' ' + cls : ''); res.textContent = t; if (t) { var r = res.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) res.scrollIntoView({ behavior: ver, block: 'center' }); } }
+      function limpaMarcas(i) { grupos[i].classList.remove('vazio'); grupos[i].querySelectorAll(BT).forEach(function (y) { y.classList.remove('mal', 'bem'); }); }
+      function marcada(g) { return g.querySelector('[aria-pressed="true"]'); }
+      function fecha(b) { feito = b; grupos.forEach(function (g) { if (g._feito) g._feito(b); g.querySelectorAll('button').forEach(function (y) { y.disabled = b; }); }); bV.disabled = b; bM.disabled = b; }
+      bV.addEventListener('click', function () {
+        var mal = [], vaz = 0;
+        grupos.forEach(function (g, i) { limpaMarcas(i); if (!marcada(g)) { vaz++; g.classList.add('vazio'); } });
+        if (vaz) { diz('vazio', 'Ainda faltam respostas.'); return; }
+        grupos.forEach(function (g, i) { var m = marcada(g), ok = +m.getAttribute('data-i') === x.q[i][2]; m.classList.add(ok ? 'bem' : 'mal'); if (!ok) mal.push(i + 1); });
+        if (mal.length) {
+          diz('errada', '✗ ' + (x.q.length === 1 ? 'Não é essa a resposta.' : mal.length > 1 ? 'Há erros nas perguntas ' + mal.slice(0, -1).join(', ') + ' e ' + mal[mal.length - 1] + '.' : 'Há um erro na pergunta ' + mal[0] + '.') + ' Pergunte outra vez ao colega.');
+          return;
+        }
+        fecha(true); diz('certa', '✓ Muito bem!');
+      });
+      bM.addEventListener('click', function () {
+        grupos.forEach(function (g, i) { limpaMarcas(i); g.querySelectorAll(BT).forEach(function (y, j) { var s = j === x.q[i][2]; y.setAttribute('aria-pressed', s ? 'true' : 'false'); if (s) y.classList.add('bem'); }); });
+        fecha(true); diz('', 'Soluções mostradas.');
+      });
+      bL.addEventListener('click', function () {
+        fecha(false); diz('', '');
+        grupos.forEach(function (g, i) { limpaMarcas(i); g.querySelectorAll(BT).forEach(function (y) { y.setAttribute('aria-pressed', 'false'); }); });
+      });
+    }
+
+    function onde(sec, t) { sec.appendChild(el('p', 'sit-onde', (D.titulo ? D.titulo + ' · ' : '') + (D.casos.length > 1 ? 'Número ' + (esc.n + 1) + ' · ' : '') + t)); }   /* em que número e papel está: os botões ficam fora do ecrã */
+    /* volta aos botões, sem nada escolhido: ninguém abre por engano o papel que tinha no número anterior */
+    function outro() {
+      var um = D.casos.length === 1, b = botao('sit-ver sit-outro', um ? '↑ Trocar de papel' : '↑ Escolher outro número');
+      b.addEventListener('click', function () {
+        esc.n = um ? 0 : null; esc.papel = null; raiz.querySelectorAll('.sit-num button, .sit-papel button').forEach(function (y) { y.classList.remove('sel'); y.setAttribute('aria-pressed', 'false'); });
+        mostrar(); raiz.querySelector(um ? '.sit-papel' : '.sit-num').scrollIntoView({ behavior: ver, block: 'center' });
+      });
+      return b;
+    }
+    function papel(c, p, sec) {
+      var x = c[p], P = p.toUpperCase();
+      onde(sec, 'Aluno ' + P);
+      function frases() { var f = el('div', 'sit-col'); f.appendChild(el('p', 'fr-t', 'Exemplos de frases')); f.appendChild(lista('ul', 'fr-l', x.frases)); sec.appendChild(f); }
+      var aj = el('div', 'ajudas');
+      if (x.imgs) {   /* cada passo com os seus ecrãs por baixo; os inícios das frases e as duas ajudas ficam antes dos passos, à vista desde o início */
+        sec.appendChild(caixa({ cx: x.cx })); frases(); sec.appendChild(aj);
+        var cp = caixa({ cx: [], passos: x.passos, depois: x.depois }); cp.querySelectorAll('.sit-passos > li').forEach(function (li, i) { if ((x.imgs[i] || []).length) li.appendChild(ecras(x.imgs[i])); }); sec.appendChild(cp);
+      } else sec.appendChild(caixa(x));
+      if (x.figs) sec.appendChild(window.SIT_CORPO.figuras(x.figs));
+      if (x.mapa) sec.appendChild(window.SIT_MAPA.mapa(x.mapa, 'da'));
+      if (x.foto) sec.appendChild(foto(x.foto));
+      if (x.agenda) { var g = el('div', 'agd'); g.appendChild(el('p', 'agd-t', x.agenda[0])); x.agenda[1].forEach(function (v) { g.appendChild(el('p', 'agd-v', '<b>' + v[0] + '</b><span>' + v[1] + '</span>')); }); if (x.agenda[2]) g.appendChild(el('p', 'agd-n', x.agenda[2])); sec.appendChild(g); }
+      if (x.dados) sec.appendChild(quadro(x.dados));
+      if (x.html) sec.appendChild(el('div', 'sit-html', x.html));
+      if (x.frases && !x.imgs) frases();
+      if (x.ecras) sec.appendChild(ecras(x.ecras));   /* depois dos exemplos de frases, para os inícios das frases ficarem perto dos passos */
+      if (!aj.parentNode) sec.appendChild(aj);
+      aj.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', sohPapel(c, P)));
+      aj.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', dialogo(c.dlg, c.nomes)));   /* os dois alunos têm sempre o diálogo completo à mão (Sofia, 24 dez. 2026) */
+      if (x.corpo) window.SIT_CORPO.medico(c, x, sec, { ajuda: ajuda, dialogo: dialogo, ver: ver });
+      else if (x.q) perguntas(c, x, sec);
+      sec.appendChild(el('p', 'sit-fim', 'No fim da conversa, troquem de papel' + (D.casos.length > 1 ? ' e escolham outro número.' : '.')));
+      sec.appendChild(outro());
+    }
+
+    /* treino de quem está sozinho: lê a fala do outro, lê o passo, responde em voz alta e vê uma resposta */
+    function sozinho(c, sec) {
+      var eu = D.eu, nos = [], k = 0;
+      onde(sec, 'Sozinho(a)');
+      sec.appendChild(caixa({ cx: c.s.cx.concat(['Leia o que diz ' + (c.outro || D.outro) + '. Depois, leia o passo e responda em voz alta. Toque em «Ver a resposta». Há outras respostas corretas.']) }));
+      if (c.s.figs) sec.appendChild(window.SIT_CORPO.figuras(c.s.figs));
+      if (c.s.mapa) sec.appendChild(window.SIT_MAPA.mapa(c.s.mapa, 'da'));
+      if (c.s.dados) sec.appendChild(quadro(c.s.dados));
+      if (c.s.ecras) sec.appendChild(ecras(c.s.ecras));
+      if (c.s.html) sec.appendChild(el('div', 'sit-html', c.s.html));
+      var fr = c.s.frases || c[eu.toLowerCase()].frases; if (fr) { var cf = el('div', 'sit-col'); cf.appendChild(el('p', 'fr-t', 'Exemplos de frases')); cf.appendChild(lista('ul', 'fr-l', fr)); sec.appendChild(cf); }   /* quem está sozinho tem os mesmos inícios de frase que na aula */
+      var g = el('div', 'sit-dlg gd'); sec.appendChild(g);
+      (c.s.dlg || c.dlg).forEach(function (f, i) {   /* s.dlg: o diálogo do treino, quando é partido em falas mais curtas */
+        if (f[0] !== eu) { nos.push(fala((D.nomesS || c.nomes || D.nomes)[f[0]], f[1])); if (c.s.foto && c.s.foto[2] === i) nos.push(foto(c.s.foto, 'sit-med peq')); return; }
+        var w = el('div', 'gd-a'); if (c.s.imgs && c.s.imgs[k] && c.s.imgs[k].length) w.appendChild(ecras(c.s.imgs[k])); w.appendChild(el('p', 'gd-pista', c.s.passos[k++]));
+        w.appendChild(el('p', 'fl fa', '<b class="qn">Eu:</b> <button type="button" class="gd-ver">Ver a resposta</button><span class="gd-txt" hidden>' + f[1] + '</span>'));
+        nos.push(w);
+      });
+      nos.push(el('p', 'gd-fim', D.casos.length > 1 ? 'Muito bem! Escolha outro número.' : 'Muito bem!'));
+      var rp = el('div', 'gd-fimrep', '<button type="button" class="gd-ver rep">Treinar outra vez</button>'); if (D.casos.length > 1) rp.appendChild(outro()); nos.push(rp);
+      nos.forEach(function (n) { n.hidden = true; g.appendChild(n); });
+      function abre(i) { for (; i < nos.length; i++) { nos[i].hidden = false; if (nos[i].classList.contains('gd-a')) return nos[i]; } return nos[nos.length - 1]; }
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('.gd-ver'); if (!b) return;
+        if (b.classList.contains('rep')) { mostrar(); conteudo.scrollIntoView({ behavior: ver, block: 'start' }); return; }
+        var a = b.closest('.gd-a'); b.remove(); a.querySelector('.gd-txt').hidden = false;
+        var u = abre(nos.indexOf(a) + 1), r = u.getBoundingClientRect();
+        if (r.bottom > innerHeight - 12) window.scrollBy({ top: Math.min(r.bottom - innerHeight + 24, a.querySelector('.gd-pista').getBoundingClientRect().top - 12), behavior: ver });
+      });
+      abre(0);
+    }
+
+    var ex = raiz.querySelector('.sit-exemplo');
+    if (ex && D.exemplos) D.exemplos.forEach(function (e) { ex.appendChild(ajuda('Ver um exemplo: ' + e[0], 'Esconder o exemplo: ' + e[0], (e[3] ? [el('p', 'ctx', '<i>' + e[3] + '</i>')] : []).concat(dialogo(e[1], e[2])))); });
+    else if (ex) { var a = ajuda('Ver um exemplo', 'Esconder o exemplo', (D.exemploCtx ? [el('p', 'ctx', '<i>' + D.exemploCtx + '</i>')] : []).concat(dialogo(D.exemplo))); ex.appendChild(a); }
+
+    var esc = { n: D.casos.length > 1 ? null : 0, papel: null };
+    function mostrar() {
+      conteudo.innerHTML = ''; aviso.textContent = '';
+      if (esc.n === null || !esc.papel) {
+        conteudo.hidden = true;
+        if (esc.papel) aviso.textContent = 'Escolha também um número.';
+        else if (esc.n !== null) aviso.textContent = (D.casos.length > 1 ? 'Escolha também' : 'Escolha') + ': Aluno A, Aluno B ou Sozinho(a).';
         return;
       }
-      feito = true; bV.disabled = true;
-      ops.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
-      res.className = 'im-res cp-res certa'; res.textContent = 'Muito bem! Agora veja as fotografias e diga ao colega o que deve fazer.';
-      var g = document.createElement('div'); g.className = 'cp-cons';
-      s.cons.forEach(function (c) {
-        var fg = document.createElement('figure'); fg.appendChild(imagem(CONS[c][0], ''));
-        var cap = document.createElement('figcaption'); cap.textContent = CONS[c][1]; fg.appendChild(cap); g.appendChild(fg);
-      });
-      depois.appendChild(g);
-      var dl = ajuda('Ver o diálogo', 'Esconder o diálogo', falas(s)); dl.style.margin = '18px 0 0'; depois.appendChild(dl);
-      depois.appendChild(par('sit-fim', 'Troquem de papel e escolham outro número.'));
-      var rr = res.getBoundingClientRect();
-      if (rr.bottom > window.innerHeight || rr.top < 0) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  }
-
-  function mostrar() {
-    conteudo.innerHTML = '';
-    if (escolha.n === null || !escolha.papel) { conteudo.hidden = true; return; }
-    conteudo.hidden = false;
-    var s = SIT[escolha.n], sec = document.createElement('section'); sec.className = 'bloco';
-    if (escolha.papel === 'paciente') paciente(s, sec); else medico(s, sec);
-    conteudo.appendChild(sec);
-  }
-  function ligar(sel, chave, ler) {
-    var bts = painel.querySelectorAll(sel + ' button');
-    bts.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var mudou = escolha[chave] !== ler(b);
-        escolha[chave] = ler(b);
-        bts.forEach(function (x) { var on = x === b; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        mostrar();
-        if (mudou && !conteudo.hidden && conteudo.scrollIntoView) conteudo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      conteudo.hidden = false;
+      var sec = el('section', 'bloco'), c = D.casos[esc.n];
+      if (esc.papel === 's') sozinho(c, sec); else papel(c, esc.papel, sec);
+      conteudo.appendChild(sec);
+    }
+    [['.sit-num', 'n', 'data-n'], ['.sit-papel', 'papel', 'data-papel']].forEach(function (z) {
+      var bts = raiz.querySelectorAll(z[0] + ' button');
+      bts.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute(z[2]); if (z[1] === 'n') v = +v;
+          if (esc[z[1]] === v) return;   /* tocar outra vez no que já está escolhido não apaga nada */
+          esc[z[1]] = v;
+          bts.forEach(function (y) { var on = y === b; y.classList.toggle('sel', on); y.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          mostrar();
+          if (!conteudo.hidden) conteudo.scrollIntoView({ behavior: ver, block: 'start' });
+        });
       });
     });
-  }
-  ligar('.sit-num', 'n', function (b) { return +b.getAttribute('data-n'); });
-  ligar('.sit-papel', 'papel', function (b) { return b.getAttribute('data-papel'); });
+  });
 })();
 </script>
 
