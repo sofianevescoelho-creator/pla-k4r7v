@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-PT" translate="no">
 <head>
+<meta name="format-detection" content="telephone=no">
 <meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1211,14 +1212,125 @@
   }, true);
 })();
 </script>
+<style>
+/* base das Situações (da página «Na farmácia»), para as páginas que não a tinham */
+#painel-sit .sit-num{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px;margin:0 0 24px;}
+#painel-sit .sit-papel{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;}
+#painel-sit .sit-num button,#painel-sit .sit-papel button{font-family:inherit;font-size:1.05rem;min-height:48px;padding:8px 6px;border-radius:8px;border:1px solid var(--accent);background:var(--paper);color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;}
+#painel-sit .sit-num button{font-weight:700;}
+#painel-sit .sit-num button.sel,#painel-sit .sit-papel button.sel{background:var(--accent);color:#fff;}
+#painel-sit .sit-col{background:var(--bank-bg);border-radius:10px;padding:12px 14px;margin:6px 0 24px;}
+#painel-sit .sit-fim{margin:24px 0 0;padding-top:14px;border-top:1px solid var(--border);font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .sit-cx{border:2px solid var(--accent);background:#f3f6ea;border-radius:10px;padding:10px 14px;margin:0 0 18px;font-size:1.12rem;line-height:1.45;}
+#painel-sit .sit-cx p{margin:0;}
+#painel-sit .sit-cx p + p{margin-top:8px;}
+#painel-sit .sit-q{margin:0 0 10px;font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .sit-med{margin:0 0 12px;max-width:300px;}
+#painel-sit .sit-med img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff;}
+#painel-sit .sit-med figcaption{margin-top:6px;font-weight:700;font-size:1.05rem;color:var(--accent-dark);}
+#painel-sit .poso{display:flex;flex-direction:column;gap:4px;border:2px solid var(--border);border-radius:10px;padding:10px 14px;background:#fff;font-family:inherit;font-size:1.08rem;line-height:1.35;text-align:left;color:inherit;width:100%;}
+#painel-sit .poso-ver{border-color:var(--accent);max-width:420px;}
+#painel-sit .sit-ver{font-family:inherit;font-size:.95rem;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--paper);color:var(--accent-dark);cursor:pointer;}
+#painel-sit .sit-ver[aria-expanded="true"]{background:var(--accent);color:#fff;}
+#painel-sit .sit-ajuda{margin:0 0 24px;}
+#painel-sit .sit-dlg{background:var(--bank-bg);border-radius:10px;padding:12px 14px;margin:10px 0 0;line-height:1.45;}
+#painel-sit .sit-dlg p{margin:0;}
+#painel-sit .sit-dlg p + p{margin-top:6px;}
+#painel-sit .fr-t{margin:0 0 6px;display:inline-block;padding:2px 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:1.05rem;}
+#painel-sit .fr-l{margin:0;padding-left:20px;}
+#painel-sit .fr-l li{margin:6px 0;font-size:1.05rem;line-height:1.45;}
+#painel-sit .sit-pil{display:inline-block;padding:3px 16px;border-radius:999px;background:var(--accent);border:1px solid var(--accent);color:#fff;font-size:1.05rem;font-weight:700;line-height:1.5;}
+#painel-sit .poso-l{display:block;}
+#painel-sit .sit-num{grid-template-columns:repeat(6,minmax(0,1fr));}
+#painel-sit p.instrucao{margin:0 0 14px;}
+#painel-sit .sit-pil{margin:0 0 12px;}
+
+#painel-sit .glossario:not(.aberto) .gl + .gl::before{content:none;} #painel-sit .glossario:not(.aberto) .gl .gl-w::after{content:none;} #painel-sit .glossario:not(.aberto) .gl .gl-w{display:inline;white-space:nowrap;}
+@media (max-width:379px){#painel-sit .glossario:not(.aberto) .gl .gl-w{white-space:normal;}}
+/* Situações em pares, dez. 2026 */
+#painel-sit .sit-papel{max-width:520px;}
+#painel-sit .sit-papel button[data-papel="s"]{grid-column:1 / -1;}
+#painel-sit .sit-aviso{margin:12px 0 0;font-weight:700;color:var(--vazio);}
+#painel-sit .sit-aviso:empty{display:none;}
+#painel-sit .sit-exemplo{margin:0 0 20px;}
+#painel-sit .sit-exemplo .sit-ajuda{margin:0;}
+#painel-sit .sit-cx .sit-passos{margin:10px 0 0;padding-left:26px;}
+#painel-sit .sit-cx .sit-passos li{margin:7px 0 0;padding-left:2px;}
+#painel-sit .sit-cx .sit-passos + p{margin-top:10px;}
+#painel-sit .poso-ver{margin:0 0 20px;}
+#painel-sit .ajudas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;}
+#painel-sit .ajudas .sit-ajuda{margin:0;}
+#painel-sit .ajudas .sit-ajuda:has(> .sit-dlg:not([hidden])){flex-basis:100%;}
+#painel-sit .sit-dlg .qn{color:var(--accent-dark);}
+#painel-sit .sit-dlg p.aj-rep{color:var(--muted);margin-top:12px;}
+#painel-sit .sit-dlg p.aj-rep + p{margin-top:2px;}
+#painel-sit .sit-dlg p.aj-fim{margin-top:18px;}
+#painel-sit .sit-dlg p.ctx{margin:0 0 8px;}
+#painel-sit .pg-t{margin:16px 0 8px;font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .pg-ops{display:flex;flex-wrap:wrap;gap:8px;max-width:560px;border-radius:12px;}
+#painel-sit .pg-ops button{font-family:inherit;font-size:1.05rem;min-height:46px;padding:8px 14px;border-radius:10px;border:2px solid var(--border);background:var(--paper);color:var(--ink);cursor:pointer;line-height:1.3;text-align:left;}
+#painel-sit .pg-ops.col{flex-direction:column;align-items:stretch;}
+#painel-sit .pg-ops button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff;}
+#painel-sit .pg-ops button.bem{border-color:var(--ok);background:var(--ok);color:#fff;}
+#painel-sit .pg-ops button.mal{border-color:var(--bad);background:var(--bad);color:#fff;}
+#painel-sit .pg-ops button.bem::before{content:"✓ ";} #painel-sit .pg-ops button.mal::before{content:"✗ ";}
+#painel-sit .pg-ops button:disabled{cursor:default;} #painel-sit .pg-ops button:disabled:not(.bem):not(.mal){opacity:.6;}
+#painel-sit .pg-ops.vazio{outline:2px dashed var(--vazio);outline-offset:5px;}
+#painel-sit .sit-perg .botoes{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;}
+#painel-sit .sit-bt{font-family:inherit;font-size:1.02rem;font-weight:700;min-height:46px;padding:8px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:0;}
+#painel-sit .sit-bt.sec{background:var(--paper);color:var(--accent-dark);font-weight:400;}
+#painel-sit .sit-bt:disabled{opacity:.5;cursor:default;}
+#painel-sit .sit-res{margin:14px 0 0;min-height:1.5em;font-weight:700;color:var(--accent-dark);font-size:1.05rem;}
+#painel-sit .sit-res.certa{color:var(--ok);} #painel-sit .sit-res.errada{color:var(--bad);} #painel-sit .sit-res.vazio{color:var(--vazio);}
+#painel-sit .sit-dep .sit-ajuda{margin:10px 0 0;}
+#painel-sit .gd{margin:0;padding:14px 16px;}
+#painel-sit .gd > p.fl{margin:14px 0 0;} #painel-sit .gd > p.fl:first-child{margin-top:0;}
+#painel-sit .gd .gd-a{margin:14px 0 0;padding-left:12px;border-left:4px solid var(--accent);}
+#painel-sit .gd .gd-pista{margin:0 0 6px;color:var(--muted);}
+#painel-sit .gd .gd-a .fl{margin:0;}
+#painel-sit .gd .gd-ver{font-family:inherit;font-size:1rem;min-height:44px;padding:6px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--accent-dark);cursor:pointer;}
+#painel-sit .gd p.gd-fim{margin:20px 0 0;font-weight:700;color:var(--accent-dark);}
+#painel-sit .gd .gd-fimrep{margin:12px 0 0;}
+#painel-sit .gd [hidden]{display:none !important;}
+#painel-sit .sit-med.peq{max-width:150px;margin:10px 0 0;} #painel-sit .sit-med.peq figcaption{font-size:.95rem;}
+#painel-sit .agd{max-width:420px;margin:0 0 18px;border:2px solid var(--accent);border-radius:10px;overflow:hidden;background:#fff;}
+#painel-sit .agd .agd-t{margin:0;padding:8px 14px;background:var(--accent);color:#fff;font-weight:700;}
+#painel-sit .agd .agd-v{margin:0;padding:9px 14px;display:flex;justify-content:space-between;font-size:1.08rem;} #painel-sit .agd .agd-v + .agd-v{border-top:1px solid var(--border);}
+#painel-sit .ag-num{white-space:nowrap;}
+#painel-sit .agd .agd-n{margin:0;padding:8px 14px;border-top:1px solid var(--border);color:var(--muted,#5b5b50);font-size:.98rem;}
+#painel-sit .sit-onde{margin:0 0 10px;font-weight:700;color:var(--accent);}
+#painel-sit .sit-exemplo .sit-ajuda + .sit-ajuda{margin-top:10px;}
+#painel-sit .sit-outro{margin:14px 0 0;} #painel-sit .gd .gd-fimrep{display:flex;flex-wrap:wrap;gap:10px;} #painel-sit .gd-fimrep .sit-outro{margin:0;}
+#painel-sit .gd-a .sit-ecras{grid-template-columns:minmax(0,1fr);max-width:340px;margin:0 0 10px;}
+#painel-sit .sit-ecras .mc{position:absolute;border:3px solid #ffd21f;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none;} #painel-sit .bloco > .sit-ecras{margin:0 0 20px;}
+#painel-sit .ec-w{position:relative;} #painel-sit .ec-op{margin:4px 0 6px;font-size:1.05rem;font-weight:700;text-align:center;color:var(--ink);}
+#painel-sit .glossario:not(.aberto) .gl:not(:last-child)::after{content:"\00a0·";color:var(--muted);}   /* o ponto fica sempre no fim da linha */
+#painel-sit .sit-passos .sit-ecras{margin:10px 0 18px -22px;max-width:360px;grid-template-columns:minmax(0,1fr);}
+
+#painel-sit .volt-inicio{text-align:center;margin:40px 0 0;} #painel-sit .volt-inicio button{font-family:inherit;font-size:.95rem;min-height:44px;padding:9px 18px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent-dark);cursor:pointer;}
+#painel-sit .bloco > .glossario{margin:0 0 20px;} #painel-sit .ag-dados{display:block;margin:12px 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:8px;} #painel-sit .ag-dados b{color:var(--accent-dark);}
+#painel-sit .sit-dlg p.aj-nota + p{margin-top:18px;} #painel-sit .ajudas .sit-ajuda{display:contents;} #painel-sit .ajudas .sit-dlg{flex:0 0 100%;box-sizing:border-box;order:1;margin-top:0;} #painel-sit .pg-ops button{min-width:48px;} @media (max-width:359px){#painel-sit .ajudas .sit-ver{padding-left:10px;padding-right:10px;}#painel-sit .sit-num{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}}
+</style>
+<style id="volt-css">
+/* Botões para recuar (Regras_PLA_3, secção 11): copiados da 6455 */
+.volt-idx{display:inline-flex;align-items:center;min-height:44px;font-family:inherit;color:var(--accent-dark);text-decoration:none;-webkit-tap-highlight-color:transparent;}
+.volt-topo{font-size:.95rem;padding:0 2px;margin:-8px 0 4px;}
+.volt-topo:hover,.volt-topo:focus-visible{text-decoration:underline;}
+.volt-inicio{text-align:center;margin:40px 0 0;}
+.volt-inicio button{font-family:inherit;font-size:.95rem;min-height:44px;padding:9px 18px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent-dark);cursor:pointer;}
+.volt-fim{max-width:900px;margin:28px auto 0;text-align:center;}
+.volt-grande{justify-content:center;font-size:1.05rem;font-weight:700;min-height:48px;padding:10px 24px;border-radius:8px;background:var(--accent);color:#fff;}
+.volt-grande:hover,.volt-grande:focus-visible{opacity:.92;}
+</style>
 </head>
 <body class="notranslate">
 <div class="wrap">
+<a class="volt-idx volt-topo" href="index.html">← Voltar ao índice</a>
 <header>
 <h1>Nos correios</h1>
 <p><span class="ha">UFCD 6454 — O corpo humano, saúde e serviços</span><span class="hs"> · </span><span class="hb">Formadora: Sofia Coelho</span></p>
 </header>
-<nav class="tabs" role="tablist" aria-label="Secções"><button class="tab-btn active" id="tab-cor" role="tab" aria-selected="true" aria-controls="painel-cor" data-painel="cor" type="button" tabindex="0">Nos correios</button><button class="tab-btn" id="tab-p1" role="tab" aria-selected="false" aria-controls="painel-p1" data-painel="p1" type="button" tabindex="-1">Praticar 1</button><button class="tab-btn" id="tab-p2" role="tab" aria-selected="false" aria-controls="painel-p2" data-painel="p2" type="button" tabindex="-1">Praticar 2</button></nav>
+<nav class="tabs" role="tablist" aria-label="Secções"><button class="tab-btn active" id="tab-cor" role="tab" aria-selected="true" aria-controls="painel-cor" data-painel="cor" type="button" tabindex="0">Nos correios</button><button class="tab-btn" id="tab-p1" role="tab" aria-selected="false" aria-controls="painel-p1" data-painel="p1" type="button" tabindex="-1">Praticar 1</button><button class="tab-btn" id="tab-p2" role="tab" aria-selected="false" aria-controls="painel-p2" data-painel="p2" type="button" tabindex="-1">Praticar 2</button><button class="tab-btn" id="tab-sit" role="tab" aria-selected="false" aria-controls="painel-sit" data-painel="sit" type="button" tabindex="-1">Situações</button></nav>
 
 <div class="tab-panel ativo" id="painel-cor" role="tabpanel" aria-labelledby="tab-cor">
 <section class="bloco">
@@ -1233,7 +1345,7 @@
 </div>
 </section>
 <section class="bloco">
-<div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: clique em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>o remetente</b><span class="gl-en" hidden><i lang="en">sender</i></span></span></span><span class="gl"><span class="gl-w"><b>o destinatário</b><span class="gl-en" hidden><i lang="en">addressee, recipient</i></span></span></span><span class="gl"><span class="gl-w"><b>o talão</b><span class="gl-en" hidden><i lang="en">receipt, proof of postage</i></span></span></span><span class="gl"><span class="gl-w"><b>levantar (uma encomenda)</b><span class="gl-en" hidden><i lang="en">to pick up (a parcel)</i></span></span></span><span class="gl"><span class="gl-w"><b>entregar em mão</b><span class="gl-en" hidden><i lang="en">to hand-deliver</i></span></span></span></div></div>
+<div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>o remetente</b><span class="gl-en" hidden><i lang="en">sender</i></span></span></span><span class="gl"><span class="gl-w"><b>o destinatário</b><span class="gl-en" hidden><i lang="en">addressee, recipient</i></span></span></span><span class="gl"><span class="gl-w"><b>o talão</b><span class="gl-en" hidden><i lang="en">receipt, proof of postage</i></span></span></span><span class="gl"><span class="gl-w"><b>levantar (uma encomenda)</b><span class="gl-en" hidden><i lang="en">to pick up (a parcel)</i></span></span></span><span class="gl"><span class="gl-w"><b>entregar em mão</b><span class="gl-en" hidden><i lang="en">to hand-deliver</i></span></span></span></div></div>
 </section>
 <section class="bloco">
 <h2 class="tit-bloco">Enviar uma carta ou uma encomenda</h2>
@@ -1298,7 +1410,7 @@
 <section class="bloco">
 <h2 class="tit-bloco">Nos correios (2)</h2>
 <figure class="dlg-foto foto-ouv"><img data-img="cliente" alt="Uma cliente preenche um formulário no balcão dos correios. A funcionária, de polo vermelho dos CTT, está do outro lado do balcão. Ao lado há uma encomenda." width="846" height="564" loading="lazy"></figure>
-<div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: clique em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>entregar em mão</b><span class="gl-en" hidden><i lang="en">to hand-deliver</i></span></span></span><span class="gl"><span class="gl-w"><b>levantar (uma encomenda)</b><span class="gl-en" hidden><i lang="en">to pick up (a parcel)</i></span></span></span></div></div>
+<div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>entregar em mão</b><span class="gl-en" hidden><i lang="en">to hand-deliver</i></span></span></span><span class="gl"><span class="gl-w"><b>levantar (uma encomenda)</b><span class="gl-en" hidden><i lang="en">to pick up (a parcel)</i></span></span></span></div></div>
 <p class="nota-ouvir">Oiça primeiro sem ler. Faça os exercícios. No fim, veja o texto e oiça outra vez enquanto lê.</p>
 <div class="ouvir-linha">
 <button class="btn-som rot grande-rot" type="button" aria-label="Ouvir" data-say="CAPLE_97"><span aria-hidden="true">🔊</span> Ouvir</button>
@@ -1367,6 +1479,11 @@
 </div>
 </section>
 </div>
+<div class="tab-panel" id="painel-sit" role="tabpanel" aria-labelledby="tab-sit">
+<div class="sit-par" id="sit-correios"><section class="bloco"><span class="sit-pil">Situação 1</span><p class="instrucao">Trabalhe com um colega. Escolham o mesmo número. O Aluno A é o(a) funcionário(a) dos correios e começa a conversa. O Aluno B é o(a) cliente. Depois, troquem de papel e escolham outro número.<br>Está sozinho(a)? Escolha um número e toque em «Sozinho(a)».</p><div class="glossario"><div class="gl-topo"><h3>Vocabulário</h3><button type="button" class="ver-ingles" aria-expanded="false" data-abrir="Mostrar inglês" data-fechar="Esconder inglês">Mostrar inglês</button></div><p class="gl-nota">Para ver o significado: toque em «Mostrar inglês» ou procure num dicionário. <a href="https://www.infopedia.pt/dicionarios/portugues-ingles" target="_blank" rel="noopener">Infopédia</a> · <a href="https://www.linguee.pt/portugues-ingles/" target="_blank" rel="noopener">Linguee</a></p><div class="gl-lista"><span class="gl"><span class="gl-w"><b>ter pressa</b><span class="gl-en" hidden><i lang="en">to be in a hurry</i></span></span></span> <span class="gl"><span class="gl-w"><b>em cima ≠ em baixo</b><span class="gl-en" hidden><i lang="en">at the top <span style="font-style:normal">≠</span> at the bottom</i></span></span></span> <span class="gl"><span class="gl-w"><b>à esquerda ≠ à direita</b><span class="gl-en" hidden><i lang="en">on the left <span style="font-style:normal">≠</span> on the right</i></span></span></span> <span class="gl"><span class="gl-w"><b>o aviso</b><span class="gl-en" hidden><i lang="en">(delivery) notice, slip</i></span></span></span> <span class="gl"><span class="gl-w"><b>levantar uma encomenda</b><span class="gl-en" hidden><i lang="en">to pick up a parcel</i></span></span></span> <span class="gl"><span class="gl-w"><b>a partir de</b><span class="gl-en" hidden><i lang="en">from (a time) onwards</i></span></span></span> <span class="gl"><span class="gl-w"><b>Lamento.</b><span class="gl-en" hidden><i lang="en">I'm sorry.</i></span></span></span> <span class="gl"><span class="gl-w"><b>a prenda</b><span class="gl-en" hidden><i lang="en">present, gift</i></span></span></span> <span class="gl"><span class="gl-w"><b>dever</b><span class="gl-en" hidden><i lang="en">should, must</i></span></span></span> <span class="gl"><span class="gl-w"><b>médio(a) ≠ grande</b><span class="gl-en" hidden><i lang="en">medium <span style="font-style:normal">≠</span> large</i></span></span></span> <span class="gl"><span class="gl-w"><b>a caixa</b><span class="gl-en" hidden><i lang="en">box</i></span></span></span> <span class="gl"><span class="gl-w"><b>dentro da caixa</b><span class="gl-en" hidden><i lang="en">inside the box</i></span></span></span> <span class="gl"><span class="gl-w"><b>o valor</b><span class="gl-en" hidden><i lang="en">value</i></span></span></span> <span class="gl"><span class="gl-w"><b>a declaração</b><span class="gl-en" hidden><i lang="en">(customs) declaration</i></span></span></span> <span class="gl"><span class="gl-w"><b>preencher</b><span class="gl-en" hidden><i lang="en">to fill in</i></span></span></span> <span class="gl"><span class="gl-w"><b>assinar</b><span class="gl-en" hidden><i lang="en">to sign</i></span></span></span> <span class="gl"><span class="gl-w"><b>Já está.</b><span class="gl-en" hidden><i lang="en">Done.</i></span></span></span> <span class="gl"><span class="gl-w"><b>a assinatura</b><span class="gl-en" hidden><i lang="en">signature</i></span></span></span> <span class="gl"><span class="gl-w"><b>o talão</b><span class="gl-en" hidden><i lang="en">receipt, proof of postage</i></span></span></span> <span class="gl"><span class="gl-w"><b>o número de seguimento</b><span class="gl-en" hidden><i lang="en">tracking number</i></span></span></span> <span class="gl"><span class="gl-w"><b>estar à espera de</b><span class="gl-en" hidden><i lang="en">to be waiting for</i></span></span></span> <span class="gl"><span class="gl-w"><b>levar um documento</b><span class="gl-en" hidden><i lang="en">to take a document with you</i></span></span></span> <span class="gl"><span class="gl-w"><b>o senhorio</b><span class="gl-en" hidden><i lang="en">landlord</i></span></span></span> <span class="gl"><span class="gl-w"><b>o advogado</b><span class="gl-en" hidden><i lang="en">lawyer</i></span></span></span> <span class="gl"><span class="gl-w"><b>o aviso de receção</b><span class="gl-en" hidden><i lang="en">proof of delivery (a slip signed by the person who gets the letter)</i></span></span></span> <span class="gl"><span class="gl-w"><b>o remetente ≠ o destinatário</b><span class="gl-en" hidden><i lang="en">sender <span style="font-style:normal">≠</span> recipient</i></span></span></span></div></div><div class="sit-exemplo"></div><div class="sit-num" role="group" aria-label="Número"><button type="button" data-n="0" aria-pressed="false" aria-label="Número 1">1</button><button type="button" data-n="1" aria-pressed="false" aria-label="Número 2">2</button><button type="button" data-n="2" aria-pressed="false" aria-label="Número 3">3</button><button type="button" data-n="3" aria-pressed="false" aria-label="Número 4">4</button><button type="button" data-n="4" aria-pressed="false" aria-label="Número 5">5</button><button type="button" data-n="5" aria-pressed="false" aria-label="Número 6">6</button></div><div class="sit-papel" role="group" aria-label="Papel"><button type="button" data-papel="a" aria-pressed="false">Aluno A: sou o(a) funcionário(a)</button><button type="button" data-papel="b" aria-pressed="false">Aluno B: sou o(a) cliente</button><button type="button" data-papel="s" aria-pressed="false">Sozinho(a): sou o(a) cliente</button></div><p class="sit-aviso" role="status" aria-live="polite"></p></section>
+<div class="sit-conteudo" hidden></div></div>
+</div>
+
 </div>
 
 <script>
@@ -1419,6 +1536,12 @@ window.CLIPS_VOZ = {"CAPLE_97": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAP
   var AVISO_VAZIO = { texto: 'Ainda faltam respostas.', nivel: 'nivel-vazio' };
   var MOSTRADAS = 'Soluções mostradas.';
   function semRespostas(elCont) { return !!elCont && /^0\s*\//.test(elCont.textContent); }
+  function avisoFalta(certas, total, elCont) {   /* respostas em falta: «1 de 3 pontos. Faltam 2 respostas.» (Regras_PLA_3, secção 4) */
+    var n = /^(\d+)\s*\//.exec(elCont ? elCont.textContent : ''), v = n ? total - +n[1] : 0;
+    if (v <= 0) return null;
+    if (v === total) return AVISO_VAZIO;
+    return { texto: certas + ' de ' + total + ' pontos. ' + (v === 1 ? 'Falta 1 resposta.' : 'Faltam ' + v + ' respostas.'), nivel: 'nivel-vazio' };
+  }
   function mensagemResultado(certas, total) {
     var pct = Math.round((certas / total) * 100), msg, nivel;
     if (pct === 100) { msg = '🎉 Perfeito! Muito bem!'; nivel = 'nivel-alto'; }
@@ -1575,8 +1698,7 @@ window.CLIPS_VOZ = {"CAPLE_97": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAP
         if (s._chip.getAttribute('data-v') === s.getAttribute('data-r')) { s.classList.add('certa'); certas++; }
         else s.classList.add('errada');
       });
-      var m = mensagemResultado(certas, total);
-      if (semRespostas(elCont)) m = AVISO_VAZIO;
+      var m = avisoFalta(certas, total, elCont) || mensagemResultado(certas, total);
       elRes.textContent = m.texto; elRes.className = 'resultado ' + m.nivel;
     });
     bM.addEventListener('click', function () {
@@ -1709,8 +1831,7 @@ window.CLIPS_VOZ = {"CAPLE_97": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAP
         if (e._d.getAttribute('data-id') === e.getAttribute('data-r')) { e.classList.add('certa'); certas++; }
         else e.classList.add('errada');
       });
-      var m = mensagemResultado(certas, total);
-      if (semRespostas(elCont)) m = AVISO_VAZIO;
+      var m = avisoFalta(certas, total, elCont) || mensagemResultado(certas, total);
       elRes.textContent = m.texto; elRes.className = 'resultado ' + m.nivel;
       render();
     });
@@ -1786,7 +1907,7 @@ window.CLIPS_VOZ = {"CAPLE_97": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAP
         op.classList.remove('selecionada');
         if (sel === l.getAttribute('data-r')) { op.classList.add('certa'); certas++; } else { op.classList.add('errada'); marcas(l, true, true); }
       });
-      var m = semRespostas(elCont) ? AVISO_VAZIO : mensagemResultado(certas, total);
+      var m = avisoFalta(certas, total, elCont) || mensagemResultado(certas, total);
       elRes.textContent = m.texto; elRes.className = 'resultado ' + m.nivel;
     });
     bM.addEventListener('click', function () {
@@ -1988,8 +2109,7 @@ window.CLIPS_VOZ = {"CAPLE_97": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAP
         linha.classList.add(ok ? 'certa' : 'errada');
         if (ok) certas++;
       });
-      var m = mensagemResultado(certas, total);
-      if (semRespostas(elCont)) m = AVISO_VAZIO;
+      var m = avisoFalta(certas, total, elCont) || mensagemResultado(certas, total);
       elRes.textContent = m.texto; elRes.className = 'resultado ' + m.nivel;
     });
     /* quando há mais do que uma ordem correta, mostram-se todas, lado a lado e com o mesmo ✓: nenhuma é «alternativa» */
@@ -2165,7 +2285,7 @@ window.CLIPS_VOZ = {"CAPLE_97": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAP
         if (sel.length !== r.length) tudoCerto = false;
         if (tudoCerto) pontos++;
       });
-      var m = semRespostas(elCont) ? AVISO_VAZIO : mensagemResultado(pontos, total);
+      var m = avisoFalta(pontos, total, elCont) || mensagemResultado(pontos, total);
       elRes.textContent = m.texto; elRes.className = 'resultado ' + m.nivel;
     });
     bM.addEventListener('click', function () {
@@ -2294,6 +2414,238 @@ window.CLIPS_VOZ = {"CAPLE_97": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAP
 
 
 
+<div class="volt-fim"><a class="volt-idx volt-grande" href="index.html">← Voltar ao índice</a></div>
 <footer class="rodape-direitos" style="margin:32px auto 0;padding:0 16px 20px;text-align:center;font-size:13.5px;line-height:1.4;font-family:inherit;color:#6b6b6b;background:none;border:0">Materiais de Sofia Ribeiro Coelho. Os áudios indicados no texto pertencem às respetivas editoras.</footer>
+<script>window.SIT_PARES = [{"id": "sit-correios", "nomes": {"A": "Aluno A", "B": "Aluno B"}, "eu": "B", "outro": "o funcionário", "aparte": {"A": [["Não percebeu?", ["Desculpe, podia repetir, por favor?"]], ["Não sabe a resposta?", ["Desculpe, não sei."]]], "B": [["Não percebeu?", ["Desculpe, podia repetir, por favor?"]], ["Não sabe a resposta?", ["Desculpe, não sei."]]]}, "casos": [{"a": {"passos": ["Comece a conversa: diga «bom dia» e «faça favor».", "Pergunte para onde é a carta.", "Pergunte que correio quer: normal, azul ou registado.", "Diga em que dia é que a carta chega. Dê ao cliente o envelope com o selo (pode ser uma folha do caderno).", "O cliente pergunta onde é que escreve a morada dele. Responda: «Deve escrever…»", "O cliente escreve a morada e pergunta quanto é. Responda.", "O cliente paga e agradece. Diga «de nada» e «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Trabalha nos correios. Um(a) cliente quer falar consigo. Não use <i>tu</i>.", "<span class=\"ag-dados\"><b>A carta chega:</b> na <span class=\"ag-num\">segunda-feira</span><br><b>Morada do cliente:</b> em cima, à esquerda<br><b>Preço:</b> 1,30 €</span>", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>Chega</b> na <span class=\"ag-num\">quinta-feira</span>.», e não só «Na <span class=\"ag-num\">quinta-feira</span>.».", "Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["A carta é:", ["para Braga", "para Faro", "para Évora"], 1], ["O cliente quer:", ["correio normal", "correio azul", "correio registado"], 0]]}, "b": {"passos": ["Diga «bom dia». Peça um envelope e um selo.", "Diga para onde é a carta (Faro).", "Diga que correio quer (normal). Diga que não tem pressa.", "Diga «está bem». Pergunte onde é que escreve a sua morada: «Onde é que escrevo a minha…?»", "Escreva a sua morada no envelope, nesse sítio, e diga «já está». Pergunte quanto é.", "Dê o dinheiro: «Aqui tem.» Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está nos correios. Quer enviar uma carta. <b>Precisa de um envelope e de um selo.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>É</b> para Viseu.», e não só «Para Viseu.».", "O funcionário começa a conversa. Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o funcionário e escolha a opção correta.", "q": [["A carta chega:", ["na <span class=\"ag-num\">sexta-feira</span>", "na <span class=\"ag-num\">terça-feira</span>", "na <span class=\"ag-num\">segunda-feira</span>"], 2], ["Preço:", ["1,30 €", "3,10 €", "3,30 €"], 0]]}, "dlg": [["A", "Bom dia! Faça favor."], ["B", "Bom dia. Queria um envelope e um selo."], ["A", "Para onde é a carta?"], ["B", "É para Faro."], ["A", "Quer correio normal, azul ou registado?"], ["B", "Queria correio normal, por favor. Não tenho pressa."], ["A", "Muito bem. A carta chega na <span class=\"ag-num\">segunda-feira</span>. Aqui está o envelope com o selo."], ["B", "Está bem. Onde é que escrevo a minha morada?", "Depois de saber quando é que a carta chega:", "", ["Ainda não sabe quando é que a carta chega?", "Quando é que a carta chega?"]], ["A", "Deve escrever em cima, à esquerda.", "O cliente pergunta onde é que escreve a morada dele:"], ["B", "Já está. Quanto é?", "Depois de escrever a morada:"], ["A", "É um euro e trinta cêntimos.", "O cliente pergunta quanto é:"], ["B", "Aqui tem. Muito obrigado(a). Bom dia!", "No fim:"], ["A", "De nada. Bom dia!", "No fim:"]], "s": {"cx": ["Está nos correios. Quer enviar uma carta. <b>Precisa de um envelope e de um selo.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>É</b> para Viseu.», e não só «Para Viseu.»."], "passos": ["Diga «bom dia». Peça um envelope e um selo.", "Diga para onde é a carta (Faro).", "Diga que correio quer (normal). Diga que não tem pressa.", "Diga «está bem». Pergunte onde é que escreve a sua morada: «Onde é que escrevo a minha…?»", "Escreva a sua morada numa folha do caderno, nesse sítio, e diga «já está». Pergunte quanto é.", "Dê o dinheiro: «Aqui tem.» Agradeça e diga «bom dia»."]}, "nomes": {"A": "Aluno A", "B": "Aluno B"}, "nomesS": {"A": "Funcionário", "B": "Cliente"}, "outro": "o funcionário"}, {"a": {"passos": ["Comece a conversa: diga «boa tarde» e pergunte: «Posso…?»", "Pergunte ao cliente se tem um documento de identificação.", "Pergunte ao cliente se sabe de onde vem a encomenda.", "Diga «um momento, por favor». Depois, diga que a encomenda ainda não está aqui: «Lamento, mas…»", "O cliente pergunta quando é que pode levantar a encomenda. Responda.", "O cliente pergunta a que horas fecham os correios. Responda.", "O cliente agradece. Diga «de nada» e «até amanhã»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Trabalha nos correios. Um(a) cliente quer falar consigo. Não use <i>tu</i>.", "<span class=\"ag-dados\"><b>Encomenda:</b> ainda não está aqui<br><b>Levantar:</b> amanhã, a partir das 11h00<br><b>Os correios fecham às:</b> 18h00</span>", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>Pode levantar</b> na <span class=\"ag-num\">quinta-feira</span>.», e não só «Na <span class=\"ag-num\">quinta-feira</span>.».", "Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["Documento do cliente:", ["o passaporte", "a carta de condução", "o título de residência"], 2], ["A encomenda vem:", ["de Espanha", "de Itália", "de França"], 1]]}, "b": {"passos": ["Diga «boa tarde». Mostre o aviso e diga o que quer fazer.", "Responda (sim). Mostre o documento e diga o que é (o título de residência).", "Responda (sim). Diga de onde vem a encomenda (Itália).", "Pergunte quando é que pode levantar a encomenda: «Quando é que posso…?»", "Pergunte a que horas fecham os correios.", "Diga em que dia volta aos correios: «Então, volto…» Agradeça e diga «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está nos correios, com um aviso. <b>Quer levantar uma encomenda.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>Vem</b> de Angola.», e não só «De Angola.».", "O funcionário começa a conversa. Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o funcionário e escolha a opção correta.", "q": [["Pode levantar a encomenda:", ["amanhã, a partir das 11h00", "amanhã, a partir das 9h00", "na <span class=\"ag-num\">segunda-feira</span>, a partir das 9h00"], 0], ["Os correios fecham às:", ["19h00", "18h00", "20h00"], 1]]}, "dlg": [["A", "Boa tarde! Posso ajudar?"], ["B", "Boa tarde. Tenho este aviso. Queria levantar uma encomenda."], ["A", "Tem um documento de identificação?"], ["B", "Tenho, sim. Aqui está o título de residência."], ["A", "Sabe de onde vem a encomenda?"], ["B", "Sei, sim. Vem de Itália."], ["A", "Um momento, por favor. (…) Lamento, mas a encomenda ainda não está aqui.", "", "Um momento, por favor. Lamento, mas a encomenda ainda não está aqui."], ["B", "Quando é que posso levantar a encomenda?", "Ainda não sabe quando é que pode levantar a encomenda?"], ["A", "Pode levantar amanhã, a partir das onze horas.", "O cliente pergunta quando é que pode levantar a encomenda:"], ["B", "E a que horas fecham os correios?", "Ainda não sabe a que horas fecham os correios?"], ["A", "Fecham às dezoito horas.", "O cliente pergunta a que horas fecham os correios:"], ["B", "Então, volto amanhã. Muito obrigado(a). Boa tarde!", "No fim:", "Então, volto… (diga o dia). Muito obrigado(a). Boa tarde!"], ["A", "De nada. Até amanhã!", "No fim:"]], "s": {"cx": ["Está nos correios, com um aviso. <b>Quer levantar uma encomenda.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>Vem</b> de Angola.», e não só «De Angola.»."], "passos": ["Diga «boa tarde». Mostre o aviso e diga o que quer fazer.", "Responda (sim). Mostre o documento e diga o que é (o título de residência).", "Responda (sim). Diga de onde vem a encomenda (Itália).", "Pergunte quando é que pode levantar a encomenda: «Quando é que posso…?»", "Pergunte a que horas fecham os correios.", "Diga que volta amanhã: «Então, volto…» Agradeça e diga «boa tarde»."]}, "nomes": {"A": "Aluno A", "B": "Aluno B"}, "nomesS": {"A": "Funcionário", "B": "Cliente"}, "outro": "o funcionário"}, {"a": {"passos": ["Comece a conversa: diga «bom dia» e «faça favor».", "Pergunte o que é a prenda.", "Diga «muito bem». Diga que há caixas para correio verde. Pergunte se quer a caixa média ou a grande: «Quer…?»", "Diga quanto custa essa caixa. Dê a caixa ao cliente (pode ser uma folha do caderno). Pergunte para onde é a prenda.", "O cliente pergunta quando é que a prenda chega. Responda. Depois, dê outra folha do caderno ao cliente e peça para escrever o nome e a morada do destinatário: «Podia…?»", "O cliente paga e agradece. Diga «de nada» e «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Trabalha nos correios. Um(a) cliente quer falar consigo. Não use <i>tu</i>.", "<span class=\"ag-dados\"><b>Caixa média:</b> 4,25 €, com o envio<br><b>Caixa grande:</b> 6,65 €, com o envio<br><b>A prenda chega:</b> na <span class=\"ag-num\">quarta-feira</span></span>", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>Custa</b> sete euros.», e não só «Sete euros.».", "Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["A prenda é:", ["um lenço", "um cinto", "um relógio"], 0], ["A prenda vai:", ["para Setúbal", "para Aveiro", "para Coimbra"], 2]]}, "b": {"passos": ["Diga «bom dia». Diga que quer enviar uma prenda, mas não tem caixa.", "Diga o que é a prenda (um lenço).", "Diga que caixa quer (a média). Pergunte quanto custa.", "Diga para onde é a prenda (Coimbra). Pergunte quando é que ela chega.", "O funcionário pede o nome e a morada da sua amiga (Lígia Marques, Rua Ferreira Borges, número 40, <span class=\"ag-num\">3000-179</span> Coimbra). Escreva na folha e diga «já está». Dê a caixa e o dinheiro: «Aqui tem.» Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está nos correios. <b>Quer enviar uma prenda a uma amiga, mas não tem caixa.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>É</b> para Viseu.», e não só «Para Viseu.».", "O funcionário começa a conversa. Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o funcionário e escolha a opção correta.", "q": [["Preço da caixa média:", ["4,15 €", "4,25 €", "5,15 €"], 1], ["A prenda chega a Coimbra:", ["na <span class=\"ag-num\">quinta-feira</span>", "na <span class=\"ag-num\">sexta-feira</span>", "na <span class=\"ag-num\">quarta-feira</span>"], 2]]}, "dlg": [["A", "Bom dia! Faça favor."], ["B", "Bom dia. Queria enviar uma prenda, mas não tenho caixa."], ["A", "E o que é a prenda?"], ["B", "É um lenço."], ["A", "Muito bem. Temos caixas para correio verde. Quer a média ou a grande?"], ["B", "Quero a média, por favor. Quanto custa?"], ["A", "A média custa quatro euros e vinte e cinco cêntimos, com o envio. Aqui está a caixa. Para onde é a prenda?", "O cliente diz o tamanho da caixa. Escolha a frase:", "A média custa quatro euros e vinte e cinco cêntimos, com o envio. Aqui está a caixa. Para onde é a prenda? <br>— A grande custa seis euros e sessenta e cinco cêntimos, com o envio. Aqui está a caixa. Para onde é a prenda?"], ["B", "É para Coimbra. Quando é que chega?"], ["A", "Chega na <span class=\"ag-num\">quarta-feira</span>. Podia escrever aqui o nome e a morada do destinatário, por favor?", "O cliente pergunta quando é que a prenda chega:"], ["B", "Já está. Aqui tem. Muito obrigado(a). Bom dia!", "Depois de escrever a morada:"], ["A", "De nada. Bom dia!", "No fim:"]], "s": {"cx": ["Está nos correios. <b>Quer enviar uma prenda a uma amiga, mas não tem caixa.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>É</b> para Viseu.», e não só «Para Viseu.»."], "passos": ["Diga «bom dia». Diga que quer enviar uma prenda, mas não tem caixa.", "Diga o que é a prenda (um lenço).", "Diga que caixa quer (a média). Pergunte quanto custa.", "Diga para onde é a prenda (Coimbra). Pergunte quando é que ela chega.", "O funcionário pede o nome e a morada da sua amiga (Lígia Marques, Rua Ferreira Borges, número 40, <span class=\"ag-num\">3000-179</span> Coimbra). Escreva numa folha do caderno e diga «já está». Dê a caixa e o dinheiro: «Aqui tem.» Agradeça e diga «bom dia»."]}, "nomes": {"A": "Aluno A", "B": "Aluno B"}, "nomesS": {"A": "Funcionário", "B": "Cliente"}, "outro": "o funcionário"}, {"a": {"passos": ["Comece a conversa: diga «boa tarde» e pergunte: «Posso…?»", "Pergunte o que é que está dentro da caixa.", "Pergunte qual é o valor dessas coisas.", "Escreva numa folha do caderno: «Dentro da caixa» e «Valor». É a declaração. Dê a folha ao cliente. Peça para preencher e assinar: «Podia…?»", "O cliente pergunta quanto custa. Responda.", "O cliente pergunta quando é que a encomenda chega. Responda.", "O cliente paga. Dê o talão com o número de seguimento (pode ser uma folha do caderno).", "O cliente agradece. Diga «de nada» e «até à próxima»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Trabalha nos correios. Um(a) cliente quer falar consigo. Não use <i>tu</i>.", "<span class=\"ag-dados\"><b>Preço:</b> 38 €<br><b>A encomenda chega:</b> daqui a duas semanas</span>", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>Custa</b> sete euros.», e não só «Sete euros.».", "Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["Dentro da caixa:", ["roupa de criança e um livro", "roupa de criança e sapatos", "sapatos e um livro"], 0], ["Valor:", ["16 €", "66 €", "60 €"], 2]]}, "b": {"passos": ["Diga «boa tarde». Diga o que quer enviar e para que país.", "Diga o que está dentro da caixa (roupa de criança e um livro).", "Diga o valor (60 €).", "O funcionário <span style=\"white-space:nowrap\">dá-lhe</span> uma declaração. Escreva o que está dentro da caixa (roupa de criança e um livro) e o valor (60 €). Assine e diga «já está». Pergunte quanto custa enviar a encomenda.", "Pergunte quando é que a encomenda chega.", "Diga «está bem» e dê o dinheiro: «Aqui tem.»", "Agradeça e diga «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está nos correios, com uma encomenda. <b>Quer enviar a encomenda para Cabo Verde.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>São</b> dez euros.», e não só «Dez euros.».", "O funcionário começa a conversa. Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o funcionário e escolha a opção correta.", "q": [["Preço:", ["28 €", "38 €", "18 €"], 1], ["A encomenda chega:", ["daqui a duas semanas", "daqui a quatro semanas", "daqui a três semanas"], 0]]}, "dlg": [["A", "Boa tarde! Posso ajudar?"], ["B", "Boa tarde. Queria enviar esta encomenda para Cabo Verde."], ["A", "O que é que está dentro da caixa?"], ["B", "É roupa de criança e um livro."], ["A", "E qual é o valor dessas coisas?"], ["B", "São sessenta euros."], ["A", "Muito bem. Podia preencher esta declaração e assinar, por favor?", "Depois de escrever na folha:"], ["B", "Já está. Quanto custa enviar a encomenda?", "Depois de preencher e assinar:"], ["A", "Custa trinta e oito euros.", "O cliente pergunta quanto custa:"], ["B", "E quando é que chega?", "Ainda não sabe quando é que a encomenda chega?"], ["A", "Chega daqui a duas semanas.", "O cliente pergunta quando é que a encomenda chega:"], ["B", "Está bem. Aqui tem.", "Depois de saber o preço e quando é que chega:"], ["A", "Aqui está o talão com o número de seguimento.", "O cliente paga:"], ["B", "Muito obrigado(a). Boa tarde!", "No fim:"], ["A", "De nada. Até à próxima!", "No fim:"]], "s": {"cx": ["Está nos correios, com uma encomenda. <b>Quer enviar a encomenda para Cabo Verde.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>São</b> dez euros.», e não só «Dez euros.»."], "passos": ["Diga «boa tarde». Diga o que quer enviar e para que país.", "Diga o que está dentro da caixa (roupa de criança e um livro).", "Diga o valor (60 €).", "O funcionário <span style=\"white-space:nowrap\">dá-lhe</span> uma declaração. Escreva numa folha do caderno o que está dentro da caixa (roupa de criança e um livro) e o valor (60 €). Assine e diga «já está». Pergunte quanto custa enviar a encomenda.", "Pergunte quando é que a encomenda chega.", "Diga «está bem» e dê o dinheiro: «Aqui tem.»", "Agradeça e diga «boa tarde»."]}, "nomes": {"A": "Aluno A", "B": "Aluno B"}, "nomesS": {"A": "Funcionário", "B": "Cliente"}, "outro": "o funcionário"}, {"a": {"passos": ["Comece a conversa: diga «bom dia» e «faça favor».", "Pergunte ao cliente há quanto tempo está à espera.", "Diga «é muito tempo!». Pergunte ao cliente se tem o número de seguimento.", "Pergunte a morada do cliente: «Qual é a sua…?»", "Diga «um momento, por favor». Escreva a morada da papelaria numa folha do caderno. Depois, diga onde está a encomenda e dê a folha ao cliente: «Aqui está…»", "O cliente pergunta até quando é que pode levantar a encomenda. Responda.", "O cliente pergunta o que é preciso levar. Responda.", "O cliente agradece. Diga «de nada» e «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Trabalha nos correios. Um(a) cliente quer falar consigo. Não use <i>tu</i>.", "<span class=\"ag-dados\"><b>Encomenda:</b> numa papelaria<br><b>Morada da papelaria:</b> Praça Paiva Couceiro, número 6<br><b>Levantar:</b> até <span class=\"ag-num\">terça-feira</span><br><b>É preciso levar:</b> o número de seguimento e um documento de identificação</span>", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>Pode levantar</b> até <span class=\"ag-num\">sexta-feira</span>.», e não só «Até <span class=\"ag-num\">sexta-feira</span>.».", "Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["O cliente está à espera:", ["há seis semanas", "há quatro semanas", "há cinco semanas"], 1], ["Morada do cliente:", ["Rua Morais Soares, número 75", "Rua Morais Soares, número 65", "Rua Morais Soares, número 85"], 2]]}, "b": {"passos": ["Diga «bom dia». Diga que está à espera de uma encomenda, mas que ela não chega.", "Diga há quanto tempo está à espera (quatro semanas).", "Responda (sim). Mostre o papel com o número.", "Diga onde mora (na Rua Morais Soares, número 85).", "O funcionário <span style=\"white-space:nowrap\">dá-lhe</span> uma folha com uma morada. Pergunte até quando é que pode levantar a encomenda: «Até quando é que posso…?»", "Pergunte o que é preciso levar.", "Agradeça e diga «bom dia»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está nos correios, com o número de seguimento de uma encomenda. <b>A encomenda não chega.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>Moro</b> no Porto.», e não só «No Porto.».", "O funcionário começa a conversa. Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o funcionário e escolha a opção correta.", "q": [["A encomenda está:", ["numa papelaria", "num supermercado", "num café"], 0], ["Pode levantar a encomenda:", ["até <span class=\"ag-num\">quarta-feira</span>", "até <span class=\"ag-num\">terça-feira</span>", "até <span class=\"ag-num\">quinta-feira</span>"], 1]]}, "dlg": [["A", "Bom dia! Faça favor."], ["B", "Bom dia. Estou à espera de uma encomenda, mas não chega."], ["A", "Há quanto tempo está à espera?"], ["B", "Estou à espera há quatro semanas."], ["A", "É muito tempo! Tem o número de seguimento?"], ["B", "Tenho, sim. Está aqui."], ["A", "Muito bem. Qual é a sua morada?"], ["B", "Moro na Rua Morais Soares, número oitenta e cinco."], ["A", "Um momento, por favor. (…) A encomenda está numa papelaria. Aqui está a morada.", "Depois de escrever a morada da papelaria na folha:", "A encomenda está numa papelaria. Aqui está a morada.", ["O cliente diz a morada dele:", "Um momento, por favor."]], ["B", "Até quando é que posso levantar a encomenda?", "Ainda não sabe até quando é que pode levantar a encomenda?", "", ["Ainda não sabe onde está a encomenda?", "Onde está a encomenda?"]], ["A", "Pode levantar até <span class=\"ag-num\">terça-feira</span>.", "O cliente pergunta até quando é que pode levantar a encomenda:"], ["B", "E o que é que tenho de levar?", "Ainda não sabe o que tem de levar?"], ["A", "Tem de levar o número de seguimento e um documento de identificação.", "O cliente pergunta o que é preciso levar:"], ["B", "Muito obrigado(a). Bom dia!", "No fim:"], ["A", "De nada. Bom dia!", "No fim:"]], "s": {"cx": ["Está nos correios, com o número de seguimento de uma encomenda. <b>A encomenda não chega.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>Moro</b> no Porto.», e não só «No Porto.»."], "passos": ["Diga «bom dia». Diga que está à espera de uma encomenda, mas que ela não chega.", "Diga há quanto tempo está à espera (quatro semanas).", "Responda (sim). Mostre o papel com o número.", "Diga onde mora (na Rua Morais Soares, número 85).", "O funcionário <span style=\"white-space:nowrap\">dá-lhe</span> uma folha com uma morada. Pergunte até quando é que pode levantar a encomenda: «Até quando é que posso…?»", "Pergunte o que é preciso levar.", "Agradeça e diga «bom dia»."]}, "nomes": {"A": "Aluno A", "B": "Aluno B"}, "nomesS": {"A": "Funcionário", "B": "Cliente"}, "outro": "o funcionário"}, {"a": {"passos": ["Comece a conversa: diga «boa tarde» e pergunte: «Posso…?»", "Pergunte ao cliente se quer correio registado com aviso de receção.", "O cliente pergunta o que é o aviso de receção. Responda: «É um papel com…» Diga também para onde vai o papel (para casa do cliente): «Depois, o papel vai para sua…»", "O cliente pergunta onde é que escreve a morada. Escreva «Destinatário» numa folha do caderno e dê a folha ao cliente. Responda: «Deve escrever…»", "O cliente pergunta quando é que recebe o papel. Responda.", "O cliente pergunta quanto custa. Responda.", "O cliente paga. Dê o talão (pode ser uma folha do caderno).", "O cliente agradece. Diga «de nada» e «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Trabalha nos correios. Um(a) cliente quer falar consigo. Não use <i>tu</i>.", "<span class=\"ag-dados\"><b>Aviso de receção:</b> um papel com a assinatura da pessoa que recebe a carta<br><b>Morada:</b> em «Destinatário»<br><b>O papel chega:</b> daqui a uma semana<br><b>Preço:</b> 5,54 €</span>", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>Custa</b> sete euros.», e não só «Sete euros.».", "Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o cliente e escolha a opção correta.", "q": [["O cliente quer enviar a carta:", ["ao chefe", "ao senhorio", "ao advogado"], 1], ["A carta é:", ["para Almada", "para Sintra", "para a Amadora"], 0]]}, "b": {"passos": ["Diga «boa tarde». Diga o que quer enviar, a quem (ao seu senhorio) e para onde (Almada). Diga que é muito importante.", "Não sabe o que é o aviso de receção. Pergunte: «O que é…?»", "Agora já sabe o que é. Diga que quer: «Então, quero…» Pergunte onde é que escreve a morada do senhorio: «Onde é que escrevo…?»", "Escreva na folha o nome e a morada do seu senhorio (Abílio Neves, Rua Capitão Leitão, número 20, <span class=\"ag-num\">2800-132</span> Almada) e diga «já está». Pergunte quando é que recebe o papel: «Quando é que recebo…?»", "Pergunte quanto custa.", "Dê o dinheiro: «Aqui tem.»", "Agradeça e diga «boa tarde»."], "depois": ["Não olhe para o telemóvel do colega."], "cx": ["Está nos correios, com uma carta muito importante. <b>Quer enviar a carta ao seu senhorio.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>É</b> para Viseu.», e não só «Para Viseu.».", "O funcionário começa a conversa. Antes de começar, leia as duas perguntas em baixo."], "inst": "Oiça o funcionário e escolha a opção correta.", "q": [["Recebe o papel com a assinatura:", ["daqui a dez dias", "daqui a uma semana", "daqui a um mês"], 1], ["Preço:", ["5,54 €", "5,44 €", "4,44 €"], 0]]}, "dlg": [["A", "Boa tarde! Posso ajudar?"], ["B", "Boa tarde. Queria enviar esta carta ao meu senhorio. É para Almada. É muito importante."], ["A", "Quer correio registado com aviso de receção?"], ["B", "O que é o aviso de receção?"], ["A", "É um papel com a assinatura da pessoa que recebe a carta. Depois, o papel vai para sua casa.", "O cliente pergunta o que é o aviso de receção:"], ["B", "Então, quero correio registado com aviso de receção. Onde é que escrevo a morada do senhorio?", "Depois de saber o que é:"], ["A", "Deve escrever aqui, em «Destinatário».", "O cliente pergunta onde é que escreve a morada. Depois de escrever «Destinatário» na folha:"], ["B", "Já está. Quando é que recebo o papel?", "Depois de escrever a morada:"], ["A", "Recebe o papel daqui a uma semana.", "O cliente pergunta quando é que recebe o papel:"], ["B", "E quanto custa?", "Ainda não sabe quanto custa?"], ["A", "Custa cinco euros e cinquenta e quatro cêntimos.", "O cliente pergunta quanto custa:"], ["B", "Aqui tem.", "Depois de saber quanto custa:"], ["A", "Aqui está o talão.", "O cliente paga:"], ["B", "Muito obrigado(a). Boa tarde!", "No fim:"], ["A", "De nada. Boa tarde!", "No fim:"]], "s": {"cx": ["Está nos correios, com uma carta muito importante. <b>Quer enviar a carta ao seu senhorio.</b> Não use <i>tu</i>.", "Responda com <b>frases completas, com o verbo</b>. Por exemplo: «<b>É</b> para Viseu.», e não só «Para Viseu.»."], "passos": ["Diga «boa tarde». Diga o que quer enviar, a quem (ao seu senhorio) e para onde (Almada). Diga que é muito importante.", "Não sabe o que é o aviso de receção. Pergunte: «O que é…?»", "Agora já sabe o que é. Diga que quer: «Então, quero…» Pergunte onde é que escreve a morada do senhorio: «Onde é que escrevo…?»", "Escreva numa folha do caderno o nome e a morada do seu senhorio (Abílio Neves, Rua Capitão Leitão, número 20, <span class=\"ag-num\">2800-132</span> Almada) e diga «já está». Pergunte quando é que recebe o papel: «Quando é que recebo…?»", "Pergunte quanto custa.", "Dê o dinheiro: «Aqui tem.»", "Agradeça e diga «boa tarde»."]}, "nomes": {"A": "Aluno A", "B": "Aluno B"}, "nomesS": {"A": "Funcionário", "B": "Cliente"}, "outro": "o funcionário"}], "exemploCtx": "Nos correios. A cliente tem uma encomenda.", "exemplo": [["A", "Boa tarde! Posso ajudar?"], ["B", "Boa tarde. Queria enviar esta encomenda para Viseu."], ["A", "Quer correio normal ou registado?"], ["B", "Queria correio registado, por favor."], ["A", "Escreva aqui a sua morada e a morada do destinatário, por favor."], ["B", "Já está. Quanto custa?"], ["A", "Custa sete euros."], ["B", "Aqui tem."], ["A", "Aqui está o talão com o número de seguimento."], ["B", "Muito obrigada. Boa tarde!"], ["A", "De nada. Boa tarde!"]]}];</script>
+<script>
+/* ===== Situações em pares da 6454: Aluno A, Aluno B e Sozinho(a) (dez. 2026). Os textos estão em window.SIT_PARES ===== */
+(function () {
+  'use strict';
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  function botao(c, h) { var b = el('button', c, h); b.type = 'button'; return b; }
+  (window.SIT_PARES || []).forEach(function (D) {
+    var raiz = document.getElementById(D.id); if (!raiz) return;
+    var conteudo = raiz.querySelector('.sit-conteudo'), aviso = raiz.querySelector('.sit-aviso');
+    var ver = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    var IMG = window.IMG || {};
+
+    /* um botão que mostra e esconde um quadro; abrir um fecha o outro do mesmo grupo */
+    function ajuda(abrir, fechar, nos) {
+      var w = el('div', 'sit-ajuda'), b = botao('sit-ver', abrir), d = el('div', 'sit-dlg');
+      b.setAttribute('aria-expanded', 'false'); d.hidden = true;
+      nos.forEach(function (n) { d.appendChild(n); });
+      w._fecha = function () { d.hidden = true; b.textContent = abrir; b.setAttribute('aria-expanded', 'false'); };
+      b.addEventListener('click', function () {
+        if (!d.hidden) { w._fecha(); var cima = b.getBoundingClientRect().top; if (cima < 8) window.scrollBy({ top: cima - 8, behavior: ver }); return; }
+        if (w.parentNode) [].forEach.call(w.parentNode.children, function (o) { if (o !== w && o._fecha) o._fecha(); });
+        d.hidden = false; b.textContent = fechar; b.setAttribute('aria-expanded', 'true');
+        var topo = b.getBoundingClientRect().top; if (topo < 8 || d.getBoundingClientRect().top > innerHeight - 160) window.scrollBy({ top: topo - 8, behavior: ver });   /* mostra desde o princípio o quadro que se abriu, mesmo com o botão no fundo do ecrã */
+      });
+      w.appendChild(b); w.appendChild(d); return w;
+    }
+    function fala(quem, txt) { return el('p', 'fl', '<b class="qn">' + quem + ':</b> ' + txt); }
+    function dialogo(dlg, nomes) { return dlg.map(function (f) { return fala((nomes || D.nomes)[f[0]], f[1]); }); }
+    /* só as falas de um papel; uma fala que depende do colega leva um rótulo a cinzento (3.º elemento) */
+    function sohPapel(c, p) {
+      var nos = [el('p', 'aj-rep aj-nota', 'Já sabe a resposta? Passe à frase seguinte.')];
+      c.dlg.forEach(function (f) { if (f[0] !== p) return; if (f[4]) { nos.push(el('p', 'aj-rep', f[4][0])); nos.push(el('p', '', '— ' + f[4][1])); } if (f[2]) nos.push(el('p', 'aj-rep', f[2])); nos.push(el('p', '', '— ' + (f === c.dlg[0] ? f[1] : (f[3] || f[1]).replace(/([.!]) (?=[^.!?]*\?)/g, '$1<br>')))); });   /* 4.º elemento: texto próprio na ajuda, quando a fala diz a resposta que o aluno tem de descobrir; 5.º: [rótulo, fala] só da ajuda, antes desta */
+      (c[p.toLowerCase()].aparte || D.aparte[p]).forEach(function (a) { nos.push(el('p', 'aj-rep aj-fim', a[0])); a[1].forEach(function (t) { nos.push(el('p', '', '— ' + t)); }); });
+      return nos;
+    }
+    function lista(tag, cls, itens) { var u = el(tag, cls); itens.forEach(function (t) { u.appendChild(el('li', '', t)); }); return u; }
+    function caixa(x) {
+      var b = el('div', 'sit-cx');
+      x.cx.forEach(function (t) { b.appendChild(el('p', '', t)); });
+      if (x.passos) b.appendChild(lista('ol', 'sit-passos', x.passos));
+      (x.depois || []).forEach(function (t) { b.appendChild(el('p', '', t)); });
+      return b;
+    }
+    function foto(f, cls) {
+      var g = el('figure', cls || 'sit-med'), im = el('img');
+      im.src = IMG[f[0]] || ''; im.alt = f[1].replace(/<[^>]+>/g, ''); g.appendChild(im); g.appendChild(el('figcaption', '', f[1])); return g;
+    }
+
+    /* os ecrãs da máquina, numerados pela ordem */
+    function ecras(L) { var g = el('div', 'sit-ecras'); L.forEach(function (k, i) { var fg = el('figure'), f = el('div', 'ec-w'), im = el('img'); fg.appendChild(f); f.appendChild(el('span', 'n-ecra', k[2] || i + 1)); im.src = IMG[k[0]] || ''; im.alt = k[1]; f.appendChild(im); if (k[3]) { var mc = el('span', 'mc'); mc.style.cssText = 'left:' + k[3][0] + '%;top:' + k[3][1] + '%;width:' + k[3][2] + '%;height:' + k[3][3] + '%'; f.appendChild(mc); } if (k[4]) fg.appendChild(el('figcaption', 'ec-op', k[4])); g.appendChild(fg); }); return g; }   /* k: [imagem, descrição, número, moldura à volta da opção a escolher (%), nome da opção por baixo] */
+    function quadro(L) { var d = el('div', 'poso poso-ver'); L.forEach(function (t) { d.appendChild(el('span', 'poso-l', t)); }); return d; }
+    /* perguntas de escolha: com um erro, perguntar outra vez ao colega */
+    function perguntas(c, x, sec) {
+      var cx = el('div', 'sit-perg'); sec.appendChild(cx);
+      cx.appendChild(el('p', 'instrucao', x.inst));
+      var BT = 'button, .alvo', grupos = [], tits = [], feito = false;
+      x.q.forEach(function (q, i) {
+        var t = el('p', 'pg-t', (x.q.length > 1 ? (i + 1) + '. ' : '') + q[0]), g = el('div', 'pg-ops' + (q[3] ? ' ' + q[3] : ''));
+        function toca(b) {
+          if (feito) return;
+          var on = b.getAttribute('aria-pressed') !== 'true';
+          g.querySelectorAll(BT).forEach(function (y) { y.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', on ? 'true' : 'false'); limpaMarcas(i); diz('', '');
+        }
+        if (q[1].sitio) { g = window.SIT_MAPA.escolha(q[1], toca); q[2] = g._i; }   /* pergunta que se responde no mapa */
+        g.setAttribute('role', 'group'); g.setAttribute('aria-label', q[0].replace(/<[^>]+>/g, ''));
+        if (Array.isArray(q[1])) q[1].forEach(function (o, j) {
+          var b = botao('', o); b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-i', j);
+          b.addEventListener('click', function () { toca(b); });
+          g.appendChild(b);
+        });
+        tits.push(t); grupos.push(g); cx.appendChild(t); cx.appendChild(g);
+      });
+      var bt = el('div', 'botoes'), bV = botao('sit-bt', 'Verificar'), bM = botao('sit-bt sec', 'Mostrar soluções'), bL = botao('sit-bt sec', 'Limpar');
+      [bV, bM, bL].forEach(function (b) { bt.appendChild(b); }); cx.appendChild(bt);
+      var res = el('p', 'sit-res'); res.setAttribute('role', 'status'); res.setAttribute('aria-live', 'polite'); cx.appendChild(res);
+      function diz(cls, t) { res.className = 'sit-res' + (cls ? ' ' + cls : ''); res.textContent = t; if (t) { var r = res.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) res.scrollIntoView({ behavior: ver, block: 'center' }); } }
+      function limpaMarcas(i) { grupos[i].classList.remove('vazio'); grupos[i].querySelectorAll(BT).forEach(function (y) { y.classList.remove('mal', 'bem'); }); }
+      function marcada(g) { return g.querySelector('[aria-pressed="true"]'); }
+      function fecha(b) { feito = b; grupos.forEach(function (g) { if (g._feito) g._feito(b); g.querySelectorAll('button').forEach(function (y) { y.disabled = b; }); }); bV.disabled = b; bM.disabled = b; }
+      bV.addEventListener('click', function () {
+        var mal = [], vaz = 0;
+        grupos.forEach(function (g, i) { limpaMarcas(i); if (!marcada(g)) { vaz++; g.classList.add('vazio'); } });
+        if (vaz) { diz('vazio', 'Ainda faltam respostas.'); return; }
+        grupos.forEach(function (g, i) { var m = marcada(g), ok = +m.getAttribute('data-i') === x.q[i][2]; m.classList.add(ok ? 'bem' : 'mal'); if (!ok) mal.push(i + 1); });
+        if (mal.length) {
+          diz('errada', '✗ ' + (x.q.length === 1 ? 'Não é essa a resposta.' : mal.length > 1 ? 'Há erros nas perguntas ' + mal.slice(0, -1).join(', ') + ' e ' + mal[mal.length - 1] + '.' : 'Há um erro na pergunta ' + mal[0] + '.') + ' Pergunte outra vez ao colega.');
+          return;
+        }
+        fecha(true); diz('certa', '✓ Muito bem!');
+      });
+      bM.addEventListener('click', function () {
+        grupos.forEach(function (g, i) { limpaMarcas(i); g.querySelectorAll(BT).forEach(function (y, j) { var s = j === x.q[i][2]; y.setAttribute('aria-pressed', s ? 'true' : 'false'); if (s) y.classList.add('bem'); }); });
+        fecha(true); diz('', 'Soluções mostradas.');
+      });
+      bL.addEventListener('click', function () {
+        fecha(false); diz('', '');
+        grupos.forEach(function (g, i) { limpaMarcas(i); g.querySelectorAll(BT).forEach(function (y) { y.setAttribute('aria-pressed', 'false'); }); });
+      });
+    }
+
+    function onde(sec, t) { sec.appendChild(el('p', 'sit-onde', (D.titulo ? D.titulo + ' · ' : '') + (D.casos.length > 1 ? 'Número ' + (esc.n + 1) + ' · ' : '') + t)); }   /* em que número e papel está: os botões ficam fora do ecrã */
+    /* volta aos botões, sem nada escolhido: ninguém abre por engano o papel que tinha no número anterior */
+    function outro() {
+      var um = D.casos.length === 1, b = botao('sit-ver sit-outro', um ? '↑ Trocar de papel' : '↑ Escolher outro número');
+      b.addEventListener('click', function () {
+        esc.n = um ? 0 : null; esc.papel = null; raiz.querySelectorAll('.sit-num button, .sit-papel button').forEach(function (y) { y.classList.remove('sel'); y.setAttribute('aria-pressed', 'false'); });
+        mostrar(); raiz.querySelector(um ? '.sit-papel' : '.sit-num').scrollIntoView({ behavior: ver, block: 'center' });
+      });
+      return b;
+    }
+    function papel(c, p, sec) {
+      var x = c[p], P = p.toUpperCase();
+      onde(sec, 'Aluno ' + P);
+      function frases() { var f = el('div', 'sit-col'); f.appendChild(el('p', 'fr-t', 'Exemplos de frases')); f.appendChild(lista('ul', 'fr-l', x.frases)); sec.appendChild(f); }
+      if (x.imgs) {   /* cada passo com os seus ecrãs por baixo; os inícios das frases ficam antes dos passos */
+        sec.appendChild(caixa({ cx: x.cx })); frases();
+        var cp = caixa({ cx: [], passos: x.passos, depois: x.depois }); cp.querySelectorAll('.sit-passos > li').forEach(function (li, i) { if ((x.imgs[i] || []).length) li.appendChild(ecras(x.imgs[i])); }); sec.appendChild(cp);
+      } else sec.appendChild(caixa(x));
+      if (x.figs) sec.appendChild(window.SIT_CORPO.figuras(x.figs));
+      if (x.mapa) sec.appendChild(window.SIT_MAPA.mapa(x.mapa, 'da'));
+      if (x.foto) sec.appendChild(foto(x.foto));
+      if (x.agenda) { var g = el('div', 'agd'); g.appendChild(el('p', 'agd-t', x.agenda[0])); x.agenda[1].forEach(function (v) { g.appendChild(el('p', 'agd-v', '<b>' + v[0] + '</b><span>' + v[1] + '</span>')); }); if (x.agenda[2]) g.appendChild(el('p', 'agd-n', x.agenda[2])); sec.appendChild(g); }
+      if (x.dados) sec.appendChild(quadro(x.dados));
+      if (x.html) sec.appendChild(el('div', 'sit-html', x.html));
+      if (x.frases && !x.imgs) frases();
+      if (x.ecras) sec.appendChild(ecras(x.ecras));   /* depois dos exemplos de frases, para os inícios das frases ficarem perto dos passos */
+      var aj = el('div', 'ajudas'); sec.appendChild(aj);
+      aj.appendChild(ajuda('Ver uma ajuda', 'Esconder a ajuda', sohPapel(c, P)));
+      aj.appendChild(ajuda('Ver o diálogo', 'Esconder o diálogo', dialogo(c.dlg, c.nomes)));   /* os dois alunos têm sempre o diálogo completo à mão (Sofia, 24 dez. 2026) */
+      if (x.corpo) window.SIT_CORPO.medico(c, x, sec, { ajuda: ajuda, dialogo: dialogo, ver: ver });
+      else if (x.q) perguntas(c, x, sec);
+      sec.appendChild(el('p', 'sit-fim', 'No fim da conversa, troquem de papel' + (D.casos.length > 1 ? ' e escolham outro número.' : '.')));
+      sec.appendChild(outro());
+    }
+
+    /* treino de quem está sozinho: lê a fala do outro, lê o passo, responde em voz alta e vê uma resposta */
+    function sozinho(c, sec) {
+      var eu = D.eu, nos = [], k = 0;
+      onde(sec, 'Sozinho(a)');
+      sec.appendChild(caixa({ cx: c.s.cx.concat(['Leia o que diz ' + (c.outro || D.outro) + '. Depois, leia o passo e responda em voz alta. Toque em «Ver a resposta». Há outras respostas corretas.']) }));
+      if (c.s.figs) sec.appendChild(window.SIT_CORPO.figuras(c.s.figs));
+      if (c.s.mapa) sec.appendChild(window.SIT_MAPA.mapa(c.s.mapa, 'da'));
+      if (c.s.dados) sec.appendChild(quadro(c.s.dados));
+      if (c.s.ecras) sec.appendChild(ecras(c.s.ecras));
+      if (c.s.html) sec.appendChild(el('div', 'sit-html', c.s.html));
+      var fr = c.s.frases || c[eu.toLowerCase()].frases; if (fr) { var cf = el('div', 'sit-col'); cf.appendChild(el('p', 'fr-t', 'Exemplos de frases')); cf.appendChild(lista('ul', 'fr-l', fr)); sec.appendChild(cf); }   /* quem está sozinho tem os mesmos inícios de frase que na aula */
+      var g = el('div', 'sit-dlg gd'); g.setAttribute('aria-live', 'polite'); sec.appendChild(g);
+      (c.s.dlg || c.dlg).forEach(function (f, i) {   /* s.dlg: o diálogo do treino, quando é partido em falas mais curtas */
+        if (f[0] !== eu) { nos.push(fala((c.nomesS || D.nomesS || c.nomes || D.nomes)[f[0]], f[1])); if (c.s.foto && c.s.foto[2] === i) nos.push(foto(c.s.foto, 'sit-med peq')); return; }
+        var w = el('div', 'gd-a'); if (c.s.imgs && c.s.imgs[k] && c.s.imgs[k].length) w.appendChild(ecras(c.s.imgs[k])); w.appendChild(el('p', 'gd-pista', c.s.passos[k++]));
+        w.appendChild(el('p', 'fl fa', '<b class="qn">Eu:</b> <button type="button" class="gd-ver">Ver a resposta</button><span class="gd-txt" hidden>' + f[1] + '</span>'));
+        nos.push(w);
+      });
+      nos.push(el('p', 'gd-fim', D.casos.length > 1 ? 'Muito bem! Escolha outro número.' : 'Muito bem!'));
+      var rp = el('div', 'gd-fimrep', '<button type="button" class="gd-ver rep">Treinar outra vez</button>'); if (D.casos.length > 1) rp.appendChild(outro()); nos.push(rp);
+      nos.forEach(function (n) { n.hidden = true; g.appendChild(n); });
+      function abre(i) { for (; i < nos.length; i++) { nos[i].hidden = false; if (nos[i].classList.contains('gd-a')) return nos[i]; } return nos[nos.length - 1]; }
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('.gd-ver'); if (!b) return;
+        if (b.classList.contains('rep')) { mostrar(); conteudo.scrollIntoView({ behavior: ver, block: 'start' }); return; }
+        var a = b.closest('.gd-a'); b.remove(); a.querySelector('.gd-txt').hidden = false;
+        var u = abre(nos.indexOf(a) + 1), r = u.getBoundingClientRect();
+        if (r.bottom > innerHeight - 12) window.scrollBy({ top: Math.min(r.bottom - innerHeight + 24, a.querySelector('.gd-pista').getBoundingClientRect().top - 12), behavior: ver });
+      });
+      abre(0);
+    }
+
+    var ex = raiz.querySelector('.sit-exemplo');
+    if (ex && D.exemplos) D.exemplos.forEach(function (e) { ex.appendChild(ajuda('Ver um exemplo: ' + e[0], 'Esconder o exemplo: ' + e[0], (e[3] ? [el('p', 'ctx', '<i>' + e[3] + '</i>')] : []).concat(dialogo(e[1], e[2])))); });
+    else if (ex) { var a = ajuda('Ver um exemplo', 'Esconder o exemplo', (D.exemploCtx ? [el('p', 'ctx', '<i>' + D.exemploCtx + '</i>')] : []).concat(dialogo(D.exemplo))); ex.appendChild(a); }
+
+    var esc = { n: D.casos.length > 1 ? null : 0, papel: null };
+    function mostrar() {
+      conteudo.innerHTML = ''; aviso.textContent = '';
+      if (esc.n === null || !esc.papel) {
+        conteudo.hidden = true;
+        if (esc.papel) aviso.textContent = 'Escolha também um número.';
+        else if (esc.n !== null) aviso.textContent = (D.casos.length > 1 ? 'Escolha também' : 'Escolha') + ': Aluno A, Aluno B ou Sozinho(a).';
+        return;
+      }
+      conteudo.hidden = false;
+      var sec = el('section', 'bloco'), c = D.casos[esc.n];
+      if (esc.papel === 's') sozinho(c, sec); else papel(c, esc.papel, sec);
+      conteudo.appendChild(sec);
+    }
+    [['.sit-num', 'n', 'data-n'], ['.sit-papel', 'papel', 'data-papel']].forEach(function (z) {
+      var bts = raiz.querySelectorAll(z[0] + ' button');
+      bts.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute(z[2]); if (z[1] === 'n') v = +v;
+          if (esc[z[1]] === v) return;   /* tocar outra vez no que já está escolhido não apaga nada */
+          esc[z[1]] = v;
+          bts.forEach(function (y) { var on = y === b; y.classList.toggle('sel', on); y.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          mostrar();
+          if (!conteudo.hidden) conteudo.scrollIntoView({ behavior: ver, block: 'start' });
+        });
+      });
+    });
+  });
+})();
+</script>
+<script id="volt-js">
+(function () {
+  'use strict';
+  function subir() {
+    var nav = document.querySelector('nav.tabs');
+    var y = nav ? nav.getBoundingClientRect().top + window.pageYOffset - 12 : 0;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    var ativa = document.querySelector('nav.tabs .tab-btn[aria-selected="true"]');
+    if (ativa) { try { ativa.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function montar() {
+    var paineis = document.querySelectorAll('[role="tabpanel"]');
+    for (var i = 0; i < paineis.length; i++) {
+      if (paineis[i].querySelector(':scope > .volt-inicio')) continue;
+      var d = document.createElement('div');
+      d.className = 'volt-inicio';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = '↑ Voltar ao início';
+      b.addEventListener('click', subir);
+      d.appendChild(b);
+      paineis[i].appendChild(d);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar);
+  else montar();
+})();
+</script>
 </body>
 </html>
