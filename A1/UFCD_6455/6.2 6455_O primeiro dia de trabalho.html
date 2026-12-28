@@ -1604,17 +1604,16 @@ section.exercicio.ml-modo{margin:0 !important;padding:0 !important;border:0 !imp
 @media(min-width:760px){.ex-tit .tt-item{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}}
 </style>
 <style id="gl-img-css">
-/* Imagem ao lado da tradução, na caixa «Vocabulário» (só com o inglês à vista) */
+/* Imagem por baixo da palavra e da tradução, na caixa «Vocabulário» (só com o inglês à vista) */
 .gl-foto{display:none;}
-.glossario.aberto .gl-foto{display:block;flex:none;width:120px;height:120px;object-fit:cover;border-radius:8px;background:#fff;}
-.glossario.aberto .gl[data-img]{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;}
-.glossario.aberto .gl[data-img] .gl-w{min-width:0;}
-@media (min-width:760px){
-.glossario.aberto .gl-lista:has(.gl[data-img] + .gl[data-img]){display:grid;grid-template-columns:1fr 1fr;column-gap:32px;}
-.glossario.aberto .gl-lista:has(.gl[data-img] + .gl[data-img]) .gl:not([data-img]){grid-column:1 / -1;}
-.glossario.aberto .gl[data-img]{justify-content:flex-start;}
-.glossario.aberto .gl[data-img] .gl-w{flex:0 1 230px;}
-}
+.glossario.aberto .gl-lista:has(.gl[data-img]){display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));grid-auto-flow:dense;column-gap:16px;}
+.glossario.aberto .gl:not([data-img]){grid-column:1 / -1;}
+.glossario.aberto .gl[data-img]{display:flex;flex-direction:column;padding:10px 0;border-bottom:0;}
+.glossario.aberto .gl[data-img] .gl-en{display:block;}
+.glossario.aberto .gl[data-img] .gl-en::before{content:none;}
+.glossario.aberto .gl-foto{display:block;box-sizing:border-box;width:100%;max-width:180px;height:auto;aspect-ratio:1;object-fit:cover;margin-top:auto;padding:5px;border:1px solid var(--border);border-radius:8px;background:#fff;}
+.glossario.aberto .gl[data-img] .gl-w{padding-bottom:6px;}
+@media (min-width:760px){.glossario.aberto .gl-lista:has(.gl[data-img]){grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}}
 </style>
 </head>
 <body class="notranslate">
@@ -2896,7 +2895,7 @@ document.addEventListener('click', function (e) {
   [].forEach.call(g.querySelectorAll('.gl[data-img]'), function (p) {
     var src = window.IMG && window.IMG[p.getAttribute('data-img')];
     if (!src || p.querySelector('.gl-foto')) return;
-    var im = document.createElement('img'); im.className = 'gl-foto'; im.alt = ''; im.width = 120; im.height = 120; im.src = src; p.appendChild(im);
+    var im = document.createElement('img'); im.className = 'gl-foto'; im.alt = ''; im.width = 180; im.height = 180; im.src = src; p.appendChild(im);
   });
 }, true);
 </script>
